@@ -1,18 +1,20 @@
 ---
-layout: page
-title: "Load firmware using ESP Web Tools"
+layout: post
+title: "Flash firmware using ESP Web Tools"
 meta-title: "ESP Web Tools"
-subtitle: "... Load firmware using ESP Web Tools"
+subtitle: "... Flash firmware using ESP Web Tools"
 bigimg:
   - "/img/2024-04-10-What-Is-a-Sandbox-Environment/banner.webp"
 image: "/img/2024-04-10-What-Is-a-Sandbox-Environment/avatar.webp"
 tags: [esp web tools, Web serial, bluetooth]
 category: Programming MCU
-# gh-repo: bangnguyendev/Documents
-# gh-badge: [star, watch, fork, follow]
+# gh-repo: bangnguyendev/flash-esp-web-bangnguyendev
+# gh-badge: [fork]
 # author: "BangNguyen"
-comments: true
+# comments: true
 ---
+Web Serial is available in Google Chrome and Microsoft Edge browsers. Android support should be possible but has not been implemented yet.
+
 <!-- Sử dụng cho button class="action action--button" -->
 <link rel="stylesheet" href="/dist/css/main-bio.css"> 
 
@@ -28,6 +30,9 @@ comments: true
       <optgroup label="ARGB Led - WSxxxx">
         <option value="/dist/json/manifest_ESP8266_ESP32_ARGB.json">ARGB Led - WSxxxx - v1.0.0</option>
       </optgroup>
+      <optgroup label="Ươm mầm lập trình nhí">
+        <option value="/dist/json/manifest_UOMMAMLAPTRINHNHI.json">UMLTN - Yolo Bit - v1.12.0</option>
+      </optgroup>
     </select>
   </div>
   Plug in your ESP to a USB port. <br>We will install <span style="font-weight: bold;" id="verstr"></span> to it.<br>
@@ -37,9 +42,7 @@ comments: true
   </esp-web-install-button>
 </div>
 
-
-
-
+### Introducing ESP Web Tools
 
 >User friendly tools to manage **ESP8266** and **ESP32** devices in the browser:
 >
@@ -65,7 +68,7 @@ npm i flash-esp-web-bangnguyendev
 
 -----------------------------
 
-#### Adding ESP Web Tools to your website
+### Adding ESP Web Tools to your website
 
 ```html
 <script
@@ -81,7 +84,7 @@ npm i flash-esp-web-bangnguyendev
 
 -----------------------------
 
-#### How it works
+### How it works
 
 **ESP Web Tools** works by combining **Web Serial**, **Improv Wi-Fi** (optional), and a manifest which describes the firmware. 
 
@@ -89,7 +92,7 @@ npm i flash-esp-web-bangnguyendev
 
 Web Serial is **available** in `Google Chrome` and `Microsoft Edge` browsers. Android support should be possible but has not been implemented yet.
 
-#### Configuring Wi-Fi
+### Configuring Wi-Fi
 
 **ESP Web Tools** supports the `Improv` Wi-Fi serial standard. This is an open standard to allow configuring Wi-Fi via the serial port.
 
@@ -101,7 +104,7 @@ At any time in the future a user can use ESP Web Tools to find the device link o
 
 -----------------------------
 
-#### Thank you ESP Web Tools team
+### Thank you ESP Web Tools team
 
 - *ESP Web Tools is a project by [ESPHome](https://esphome.io/).*
 

@@ -1,15 +1,13 @@
 ---
 layout: post
-title: "Size Cơ bản | Gậy Led Magic - Đạo cụ VISUAL POI"
-meta-title: "VISUAL POI - CLASSIC"
-# subtitle: "... Connect device to the Wi-Fi network"
+title: "Size MINI | Gậy Led Magic - Đạo cụ VISUAL POI"
+meta-title: "Happy Poi - MINI"
+# # subtitle: "... Connect device to the Wi-Fi network"
 bigimg:
   - "/img/poi-tools/visual-poi-banner.jpg"
-image: "/img/poi-tools/visual-poi/poi2.jpg"
+image: "/img/poi-tools/visual-poi/poi1.jpg"
 tags: hsl, happy, smart, light, visual, led, poi
 category: VISUAL POI PIXEL
-
-
 # author: "BangNguyen"
 # comments: true
 ---
@@ -22,8 +20,8 @@ category: VISUAL POI PIXEL
 
 
 <div class="post-img-post">
-  <img src="/img/poi-tools/visual-poi/Visual-Poi-V5-CLASSIC-catalog-image-1024x820.jpg">
-  <p>Sự lựa chọn tối ưu - CLASSIC</p>
+  <img src="/img/poi-tools/visual-poi/Visual-Poi-V5-MINI-catalog-1024x819.jpg">
+  <p>Sự lựa chọn tối ưu - MINI</p>
 </div>
 
 
@@ -60,7 +58,10 @@ Bạn muốn biến những buổi trình diễn thành một màn biểu diễn
 
 ✅ **Chế độ hiển thị đa dạng**: Hình ảnh tĩnh, động, sóng nhạc, hiệu ứng đặc biệt.
 
+!["Ảnh poi"](/img/poi-tools/visual-poi/poi4.jpg)
+
 ---
+
 
 <h2>🚀 Thông số kĩ thuật</h2>
 <div class="specification">
@@ -68,7 +69,7 @@ Bạn muốn biến những buổi trình diễn thành một màn biểu diễn
         <div class="icon-spec">
           <img src="/img/img-common/dimension-icon-110x110px.png" alt="Visual Poi V5 Family">
         </div>
-        <p><strong>Chiều dài ống:</strong><span style="float: right;"> 40 cm</span></p>
+        <p><strong>Chiều dài ống:</strong><span style="float: right;"> 27 cm</span></p>
         <p><strong>Đường kính ống:</strong><span style="float: right;"> 25 mm</span></p>
         <p><strong>Trọng lượng:</strong><span style="float: right;"> 177 g</span></p>
     </div>
@@ -76,15 +77,15 @@ Bạn muốn biến những buổi trình diễn thành một màn biểu diễn
         <div class="icon-spec">
           <img src="/img/img-common/led-icon-110x110px.png" alt="Visual Poi V5 Family">
         </div>
-        <p><strong>Độ phân giải:</strong><span style="float: right;"> 160 px</span></p>
-        <p><strong>Số lượng LED:</strong><span style="float: right;" >320</span></p>
+        <p><strong>Độ phân giải:</strong><span style="float: right;"> 80 px</span></p>
+        <p><strong>Số lượng LED:</strong><span style="float: right;" > 160</span></p>
         <p><strong>Độ sáng:</strong><span style="float: right;"> 1100 lm</span></p>
     </div>
     <div class="box-spec">
         <div class="icon-spec">
           <img src="/img/img-common/gear_icon-110x110px.png" alt="Visual Poi V5 Family">
         </div>
-        <p><strong>Độ dài vệt sáng:</strong><span style="float: right;"> 350 mm</span> </p>
+        <p><strong>Độ dài vệt sáng:</strong><span style="float: right;"> 175 mm</span> </p>
         <p><strong>Tốc độ Render:</strong><span style="float: right;"> 1:1</span></p>
         <p><strong>Color depth:</strong><span style="float: right;"> 12 bit / color</span></p>
     </div>
@@ -92,14 +93,11 @@ Bạn muốn biến những buổi trình diễn thành một màn biểu diễn
         <div class="icon-spec">
           <img src="/img/img-common/battery_time_icon-110x110px.png" alt="Visual Poi V5 Family">
         </div>
-        <p><strong>Thời lượng pin:</strong><span style="float: right;"> ~1.5 h</span></p>
-        <p><strong>Chế độ sáng tối đa:</strong><span style="float: right;"> 20 min</span></p>
-        <p><strong>Thời gian sạc:</strong><span style="float: right;"> 1.5 h</span></p>
+        <p><strong>Thời lượng pin:</strong><span style="float: right;"> ~2 h</span></p>
+        <p><strong>Chế độ sáng tối đa:</strong><span style="float: right;"> 25 min</span></p>
+        <p><strong>Thời gian sạc:</strong><span style="float: right;"> 50 min</span></p>
     </div>
 </div>
-
-
-!["Ảnh poi"](/img/poi-tools/visual-poi/poi4.jpg)
 
 
 ---
@@ -134,4 +132,3 @@ Bạn muốn biến những buổi trình diễn thành một màn biểu diễn
 Hãy để ánh sáng kể câu chuyện của bạn! 💡✨
 
 📩 Liên hệ ngay để được tư vấn & đặt hàng!
-

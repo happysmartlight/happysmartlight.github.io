@@ -1,13 +1,13 @@
 ---
 layout: post
-title: "Size MAXI | Gậy Led Magic - Đạo cụ VISUAL POI"
-meta-title: "VISUAL POI - MAXI"
+title: "Múa vòng điệu nghệ - Đạo cụ VISUAL HOOP"
+meta-title: "Happy Hoop"
 # subtitle: "... Connect device to the Wi-Fi network"
 bigimg:
-  - "/img/poi-tools/visual-poi-banner.jpg"
-image: "/img/poi-tools/visual-poi/poi7.jpg"
+  - "/img/poi-tools/Visual-Hoop-banner.jpg"
+image: "/img/poi-tools/visual-hoop/visual-hoop.jpg"
 tags: hsl, happy, smart, light, visual, led, poi
-category: VISUAL POI PIXEL
+category: VISUAL HOOP PIXEL
 
 
 # author: "BangNguyen"
@@ -15,23 +15,11 @@ category: VISUAL POI PIXEL
 ---
 # 🌟 Đạo Cụ LED Visual Tạo Hiệu Ứng POV – Đỉnh Cao Trình Diễn Ánh Sáng!
 
-<div class="post-img-post">
-  <img src="/img/poi-tools/visual-poi/Visual-Poi-V5-family-1024x683.jpg" alt="Visual Poi V5 Family">
-  <p>Các kích thước HSL cung cấp sẳn</p>
-</div>
-
-
-<div class="post-img-post">
-  <img src="/img/poi-tools/visual-poi/Visual-Poi-V5-MAXI-catalog-image-1024x819.jpg">
-  <p>Sự lựa chọn tối ưu - MAXI</p>
-</div>
-
-
 ## 🎭 Mang Nghệ Thuật Ánh Sáng Vào Trình Diễn
 
 Bạn muốn biến những buổi trình diễn thành một màn biểu diễn ánh sáng mãn nhãn? **Đạo cụ LED Visual tạo hiệu ứng POV** từ **Happy Smart Light** chính là lựa chọn hoàn hảo để mang lại trải nghiệm thị giác độc đáo, đẳng cấp chuyên nghiệp!
 
-!["Ảnh poi"](/img/poi-tools/visual-poi/poi2.jpg)
+!["Ảnh hoop"](/img/poi-tools/Visual-Hoop-banner.jpg)
 
 ---
 
@@ -45,7 +33,8 @@ Bạn muốn biến những buổi trình diễn thành một màn biểu diễn
 
 🔹 **Tùy chỉnh nội dung dễ dàng** qua phần mềm chuyên dụng, hỗ trợ nhiều định dạng hình ảnh.
 
-!["Ảnh poi"](/img/poi-tools/visual-poi/poi1.jpg)
+
+!["Ảnh hoop"](/img/poi-tools/visual-hoop/20210115_VisualHoop_016.jpg)
 
 ---
 
@@ -60,7 +49,8 @@ Bạn muốn biến những buổi trình diễn thành một màn biểu diễn
 
 ✅ **Chế độ hiển thị đa dạng**: Hình ảnh tĩnh, động, sóng nhạc, hiệu ứng đặc biệt.
 
-!["Ảnh poi"](/img/poi-tools/visual-poi/poi4.jpg)
+!["Ảnh hoop"](/img/poi-tools/visual-hoop/20210115_VisualHoop_079-495x495.jpg)
+!["Ảnh hoop"](/img/poi-tools/visual-hoop/Flowmies-Visual-Hoop-1-495x495.jpg)
 
 ---
 
@@ -100,7 +90,6 @@ Bạn muốn biến những buổi trình diễn thành một màn biểu diễn
     </div>
 </div>
 
-
 ---
 
 ## 🎶 Ứng Dụng Tuyệt Vời
@@ -112,8 +101,6 @@ Bạn muốn biến những buổi trình diễn thành một màn biểu diễn
 🎆 **Trình diễn thương hiệu & quảng bá**: Hiển thị logo, thông điệp một cách ấn tượng.
 
 🎪 **Chụp ảnh & quay video nghệ thuật**: Hiệu ứng POV tạo khung hình lung linh đầy sáng tạo.
-
-!["Ảnh poi"](/img/poi-tools/visual-poi/poi6.jpg)
 
 ---
 
@@ -133,3 +120,4 @@ Bạn muốn biến những buổi trình diễn thành một màn biểu diễn
 Hãy để ánh sáng kể câu chuyện của bạn! 💡✨
 
 📩 Liên hệ ngay để được tư vấn & đặt hàng!
+

@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Tài liệu liên quan giúp khách lẻ sử dụng"
-meta-title: "Tự học"
+title: "Đào tạo chuyên sâu các kỹ năng về điều khiển LED"
+meta-title: "Đào tạo Offline"
 ## subtitle: "... Connect device to the Wi-Fi network"
 bigimg:
   - "/img/controller-chip/banner.png"

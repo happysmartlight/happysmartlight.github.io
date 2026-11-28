@@ -2,13 +2,13 @@
   "schema": 1,
   "channel": "stable",
   "latest": {
-    "version": "4.2.0",
-    "version_label": "v4.2.0 - November 2026",
+    "version": "4.2.1",
+    "version_label": "v4.2.1 - November 2026",
     "release_date": "2026-11-28",
-    "release_notes": "✏ Tab Vẽ sơ đồ tự do — xoay và nhân bản (công cụ Chọn, khoanh vùng LED trước):\n- Nút \"Xoay ▾\": xoay 90° trái / phải, 180°, hoặc \"Xoay tuỳ ý…\" (Ctrl+R): kéo tay nắm tròn hoặc gõ góc, giữ\nShift để bắt mỗi 15°, đổi được tâm xoay. Góc lẻ thì bóng thành bóng đặt tự do, thứ tự dây giữ nguyên.\n- Nút \"Nhân bản ▾\": \"Mảng thẳng…\" (nhiều bản cách đều, kéo mũi tên để chỉnh), \"Mảng tròn…\" (nan quạt, tia mặt\ntrời quanh một tâm), \"Dọc theo đường…\" (rải bản sao theo đường cong, đường vẽ mới hoặc một nét LED đã vẽ).\n- Xem trước mờ trên khung vẽ, so 3 cách nối dây giữa các bản sao (số chỗ dây nhảy, chiều dài dây), Enter áp\ndụng, một Ctrl+Z là hoàn tác. Không bao giờ đè bóng đã có: bóng trùng ô được báo rõ.\n- Hướng dẫn: mẹo, phím tắt (Ctrl+R, Ctrl+[ / Ctrl+]) và cách làm nan quạt, chữ chạy theo vòm.",
+    "release_notes": "🎬 Tab Timecode — kéo hiệu ứng / bảng màu / preset xuống track:\n- Clip nằm đúng chỗ thả chuột, không còn nhảy về đầu track hay về sát clip đứng trước. Timeline dài thả ở\nphút thứ 3 là clip nằm ở phút thứ 3.\n- Thả sát cuối clip đứng trước (hoặc sát đầu track) thì clip tự dính liền vào đó; thả vào cột tên mạch là\nnối vào cuối hàng.\n- Thả vào khoảng giữa 2 mốc \"T\" còn trống: clip vẫn lấp đầy khoảng đó. Khoảng đã có clip: clip nằm theo chỗ\nthả và không vượt qua mốc \"T\".\n- Clip kế tiếp chắn đường thì clip mới tự ngắn lại cho vừa chỗ trống.",
     "min_supported_version": "3.5.0",
-    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_Setup_4.2.0.exe",
-    "size": 198887124,
-    "sha256": "66733707677bf19b7fe66146031f4c32b5fb307694d5bb89e4220e3cdc32ce46"
+    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_Setup_4.2.1.exe",
+    "size": 198889852,
+    "sha256": "182763a6749ebb990ee2bd72697e93af15a5606cd041a822736285ac50fdd724"
   }
 }

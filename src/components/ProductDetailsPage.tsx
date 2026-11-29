@@ -186,7 +186,8 @@ export default function ProductDetailsPage({ productId, onBack, onQuoteRequested
       model3d: "hsl2x-pro",
       wiringDiagrams: [
         { label: "Sơ đồ chân (Pinout)", url: "/img/products/hsl2x-pro/pinout_diagram.svg" },
-        { label: "Kết nối 2 cổng ARGB", url: "/img/products/hsl2x-pro/wiring_standard.svg" },
+        { label: "Kết nối 2 cổng ARGB", url: "/img/products/hsl2x-pro/hsl2x-wiring-2port.webp" },
+        { label: "Kết nối LED 4 dây (SPI)", url: "/img/products/hsl2x-pro/hsl2x-wiring-spi.webp" },
         { label: "Nguồn cho LED 5V", url: "/img/products/hsl2x-pro/hsl2x-power-5v.webp" },
         { label: "Nguồn cho LED 12V / 24V", url: "/img/products/hsl2x-pro/hsl2x-power-12v.webp" }
       ]
@@ -1235,8 +1236,9 @@ export default function ProductDetailsPage({ productId, onBack, onQuoteRequested
           </div>
         </div>
 
-        {/* Hướng dẫn cấp nguồn cho dải LED 5V và 12V / 24V (sơ đồ dựng từ mô hình 3D của bo) */}
-        {productId === "hsl4x" && (
+        {/* Hướng dẫn cấp nguồn cho dải LED 5V và 12V / 24V (sơ đồ động dựng từ mô hình 3D của bo). Dùng chung cho 4X và 2X PRO:
+            hai sơ đồ nguồn nằm ở vị trí 3 và 4 trong wiringDiagrams của cả hai sản phẩm. */}
+        {(productId === "hsl4x" || productId === "hsl2x-pro") && (
           <div className="p-6 sm:p-8 bg-glass border border-white/10 rounded-3xl mb-16 space-y-8" id="detail-voltage-wiring-guide">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/5 pb-4">
               <h3 className="font-display font-bold text-lg sm:text-xl text-white flex items-center">
@@ -1249,7 +1251,7 @@ export default function ProductDetailsPage({ productId, onBack, onQuoteRequested
             </div>
 
             <p className="font-sans text-xs text-slate-400 leading-relaxed max-w-3xl font-light">
-              Mạch HSL 4X chạy điện <strong className="text-white">5V</strong>. Dải LED 5V dùng chung nguồn với mạch; dải LED <strong className="text-white">12V / 24V</strong> lấy điện từ nguồn riêng của LED, mạch chỉ nối dây tín hiệu và GND. Làm theo sơ đồ tương ứng dưới đây.
+              Mạch {productId === "hsl4x" ? "HSL 4X" : "HSL 2X PRO"} chạy điện <strong className="text-white">5V</strong>. Dải LED 5V dùng chung nguồn với mạch; dải LED <strong className="text-white">12V / 24V</strong> lấy điện từ nguồn riêng của LED, mạch chỉ nối dây tín hiệu và GND. Làm theo sơ đồ tương ứng dưới đây.
             </p>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -1281,7 +1283,7 @@ export default function ProductDetailsPage({ productId, onBack, onQuoteRequested
                     <li className="flex items-start">
                       <span className="text-emerald-400 font-mono font-bold mr-2">3.</span>
                       <span>
-                        <strong className="text-slate-200">Dữ liệu điều khiển:</strong> Hàn dây <strong className="text-white">DATA (DIN)</strong> của dải LED vào một trong các điểm <strong className="text-white">P15 – P18</strong>.
+                        <strong className="text-slate-200">Dữ liệu điều khiển:</strong> Hàn dây <strong className="text-white">DATA (DIN)</strong> của dải LED vào một trong các điểm <strong className="text-white">{productId === "hsl4x" ? "P15 – P18" : "P15, P16"}</strong>.
                       </span>
                     </li>
                     <li className="flex items-start">
@@ -1300,8 +1302,8 @@ export default function ProductDetailsPage({ productId, onBack, onQuoteRequested
                     setIsZoomed(true);
                   }}>
                     <img
-                      src="/img/products/hsl4x/hsl4x-power-5v.webp"
-                      alt="Sơ đồ cấp nguồn cho dải LED 5V với mạch HSL 4X"
+                      src={productId === "hsl4x" ? "/img/products/hsl4x/hsl4x-power-5v.webp" : "/img/products/hsl2x-pro/hsl2x-power-5v.webp"}
+                      alt="Sơ đồ động: cấp nguồn cho dải LED 5V"
                       loading="lazy"
                       decoding="async"
                       className="w-full h-auto object-cover rounded-lg group-hover:scale-[1.02] transition-transform duration-300"
@@ -1355,7 +1357,7 @@ export default function ProductDetailsPage({ productId, onBack, onQuoteRequested
                     <li className="flex items-start">
                       <span className="text-yellow-400 font-mono font-bold mr-2">5.</span>
                       <span>
-                        <strong className="text-slate-200">Dữ liệu điều khiển:</strong> Hàn dây <strong className="text-white">DATA (DIN)</strong> của dải LED vào một trong các điểm <strong className="text-white">P15 – P18</strong>.
+                        <strong className="text-slate-200">Dữ liệu điều khiển:</strong> Hàn dây <strong className="text-white">DATA (DIN)</strong> của dải LED vào một trong các điểm <strong className="text-white">{productId === "hsl4x" ? "P15 – P18" : "P15, P16"}</strong>.
                       </span>
                     </li>
                   </ul>
@@ -1368,8 +1370,8 @@ export default function ProductDetailsPage({ productId, onBack, onQuoteRequested
                     setIsZoomed(true);
                   }}>
                     <img
-                      src="/img/products/hsl4x/hsl4x-power-12v.webp"
-                      alt="Sơ đồ cấp nguồn cho dải LED 12V / 24V với mạch HSL 4X"
+                      src={productId === "hsl4x" ? "/img/products/hsl4x/hsl4x-power-12v.webp" : "/img/products/hsl2x-pro/hsl2x-power-12v.webp"}
+                      alt="Sơ đồ động: cấp nguồn cho dải LED 12V / 24V"
                       loading="lazy"
                       decoding="async"
                       className="w-full h-auto object-cover rounded-lg group-hover:scale-[1.02] transition-transform duration-300"

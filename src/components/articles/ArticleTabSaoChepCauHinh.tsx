@@ -282,7 +282,7 @@ export default function ArticleTabSaoChepCauHinh() {
             </ul>
             <AreaHeading icon={<FileJson className={iconClass} />}>Mẫu có gì</AreaHeading>
             <p className="text-xs text-slate-400">
-              Khung tóm tắt cho biết ngay mẫu lấy từ đâu (dòng mạch, VID, giờ đọc hoặc ngày lưu file) và có gì: số cổng và chân GPIO, số LED mỗi cổng, loại LED và thứ tự màu, giới hạn nguồn, số nút bấm, tên WiFi, các Usermod. Mẫu có đặt IP tĩnh thì hiện chip vàng <Chip tone="warn">IP tĩnh …</Chip> để bạn để ý: IP tĩnh không bao giờ được chép sang mạch khác.
+              Khung tóm tắt cho biết ngay mẫu lấy từ đâu (dòng mạch, VID, giờ đọc hoặc ngày lưu file) và có gì: số cổng và chân GPIO, số LED mỗi cổng, loại LED và thứ tự màu, giới hạn nguồn, số nút bấm, tên WiFi, các Usermod. Mẫu có đặt IP tĩnh thì hiện chip vàng <Chip tone="warn">IP tĩnh …</Chip> để bạn để ý: IP tĩnh không bao giờ được chép sang mạch khác. Mẫu có cổng dài hơn 1.024 LED thì hiện chip vàng <Chip tone="warn">⚡ Ultra Power HSL · cổng …</Chip>: mạch nhận mẫu sẽ chạy chế độ Ultra Power HSL, chip nóng hơn một chút nên cần tản nhiệt.
             </p>
             <ul className="text-xs text-slate-400 space-y-1.5">
               <Point title="Lưu ra file…">lưu cấu hình mẫu thành file cfg.json trên máy, mở lại cho công trình sau.</Point>
@@ -369,7 +369,7 @@ export default function ArticleTabSaoChepCauHinh() {
 
         <AreaHeading icon={<AlertTriangle className="w-4 h-4 text-amber-400" />}>Mạch khác dòng không tick được</AreaHeading>
         <p className="text-xs text-slate-400">
-          Mẫu dùng nhiều cổng hơn, dùng chân GPIO mà mạch không có, hoặc mỗi cổng dài hơn số LED mạch chịu được, thì hàng báo <Chip tone="warn">Khác dòng mạch</Chip>, ô tick bị khoá và khung vàng ghi rõ lý do. Ví dụ mẫu lấy từ mạch 4X (4 cổng) không gửi phần LED cho mạch 2X Pro (2 cổng). Nút bấm cũng vậy: mẫu gán nút vào chân mà mạch không có thì không gửi được phần Nút bấm.
+          Mẫu dùng nhiều cổng hơn, dùng chân GPIO mà mạch không có, có cổng dài hơn số LED mạch chịu được (2.048 LED mỗi cổng), hoặc tổng số LED vượt mức của mạch (4X, 2X Pro: 4.096 LED), thì hàng báo <Chip tone="warn">Khác dòng mạch</Chip>, ô tick bị khoá và khung vàng ghi rõ lý do. Ví dụ mẫu lấy từ mạch 4X (4 cổng) không gửi phần LED cho mạch 2X Pro (2 cổng). Nút bấm cũng vậy: mẫu gán nút vào chân mà mạch không có thì không gửi được phần Nút bấm.
         </p>
         <Shot file="04-khac-dong-mach.webp" open={open} />
         <p className="text-xs text-slate-400">

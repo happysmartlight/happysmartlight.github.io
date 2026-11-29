@@ -342,7 +342,8 @@ export default function ArticleTabVeSoDoTuDo() {
         <ul className="text-xs text-slate-400 space-y-1.5">
           <Point title="Mỗi cổng một dòng">ví dụ “Cổng 1 · 148 LED · số 0 – 147”. Bấm vào dòng để chọn mọi LED của cổng đó. Trên khung vẽ, LED đầu mỗi cổng có nhãn “Cổng 1 · dây vào ở đây”.</Point>
           <Point title="Cổng mới từ LED đang chọn">các LED đang chọn (giữ thứ tự dây của chúng) thành một cổng mới ở cuối dây. <strong className={strong}>Gộp cổng</strong> nối cổng cuối vào cổng đứng trước.</Point>
-          <Point title="So với mạch đang tick">chip <strong className={strong}>Vừa</strong> khi cổng nằm trong mức cho phép (và khớp số LED mạch đang tick đặt cho cổng đó), <strong className={strong}>Mạch đặt …</strong> khi mạch đang đặt số khác, <strong className={strong}>Quá …</strong> khi cổng nhiều LED hơn mức tối đa mỗi cổng của mạch (thường 1.024 LED).</Point>
+          <Point title="So với mạch đang tick">chip <strong className={strong}>Vừa</strong> khi cổng nằm trong mức cho phép (và khớp số LED mạch đang tick đặt cho cổng đó), <strong className={strong}>Mạch đặt …</strong> khi mạch đang đặt số khác, <strong className={strong}>Quá …</strong> khi cổng nhiều LED hơn mức tối đa mỗi cổng của mạch (2.048 LED, mạch 2X đời cũ 1.024 LED).</Point>
+          <Point title="Ultra Power">chip vàng khi cổng dài hơn 1.024 LED: mạch chạy ở chế độ Ultra Power HSL, chip nóng hơn một chút nên cần thiết kế tản nhiệt hoặc dán miếng nhôm tản nhiệt lên chip ESP32-S3, và cổng dài chạy chậm hơn (khoảng 15 khung hình/giây ở 2.048 LED). Dòng vàng dưới các cổng ghi rõ cổng nào. Muốn mượt thì chia ra nhiều cổng, mỗi cổng tối đa 1.024 LED.</Point>
           <Point title="Mạch cần đặt">dòng vàng ghi số LED từng cổng, ví dụ “cổng 1 = 148 LED, cổng 2 = 64 LED”. Bấm <strong className={strong}>Chép</strong> rồi đặt đúng số đó ở tab Cấu hình phần cứng. Tab Vẽ sơ đồ tự do không tự sửa cấu hình của mạch.</Point>
           <Point title="Dây và nguồn">dòng nhỏ ước lượng chiều dài dây và công suất nguồn, tính cho dây 60 LED/m, LED 5 V. Chỉ để tham khảo.</Point>
         </ul>
@@ -438,7 +439,7 @@ export default function ArticleTabVeSoDoTuDo() {
         <ul className="text-xs text-slate-400 space-y-1.5">
           <Point title="Một cạnh dài quá 512 ô">ngang hoặc dọc.</Point>
           <Point title="Tổng số ô quá 16.384">ngang × dọc của lưới.</Point>
-          <Point title="Lưới lớn hơn sức chứa của mạch">số cổng × số LED mỗi cổng, ví dụ 2X Pro có 2 cổng × 1.024 LED.</Point>
+          <Point title="Lưới lớn hơn sức chứa của mạch">mạch 4X, 16X, 2X Pro nhận lưới tới 16.384 ô; dòng mạch bộ nhớ nhỏ (2X đời cũ) chỉ nhận số cổng × 1.024 ô.</Point>
           <Point title="Sơ đồ cần nhiều LED hơn mạch đang đặt">LED thừa trên sơ đồ sẽ không bao giờ sáng.</Point>
           <Point title="File sơ đồ lớn hơn chỗ trống">trong bộ nhớ của mạch.</Point>
         </ul>
@@ -446,6 +447,9 @@ export default function ArticleTabVeSoDoTuDo() {
         <Callout icon={<AlertTriangle className="w-5 h-5 text-amber-400" />} variant="warning">
           <p>
             Giới hạn tính theo <strong className="text-amber-300">số ô của lưới</strong> (khung bao ngang × dọc), không theo số LED. Hai hình đặt cách nhau 500 ô thì lưới rộng hơn 500 ô dù chỉ có vài trăm LED. Hãy dồn các phần của sơ đồ lại gần nhau; với file OneLED thì nhập lại với độ phân giải thấp hơn.
+          </p>
+          <p className="mt-2">
+            Lưới trên 8.192 ô vẫn gửi được, nhưng nhãn trên cùng chuyển màu vàng: mạch tính màu cho mọi ô mỗi khung hình, kể cả ô trống, nên hiệu ứng nặng chạy chậm hơn (đo trên mạch 4X: lưới 16.384 ô còn khoảng 10 – 28 khung hình/giây, bình thường 43).
           </p>
         </Callout>
 

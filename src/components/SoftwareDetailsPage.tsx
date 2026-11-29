@@ -193,7 +193,7 @@ const TOOL_TABS: ToolTab[] = [
   {
     icon: Wrench,
     name: "Cấu hình phần cứng",
-    desc: "Đặt số cổng, GPIO, số LED, loại LED, nguồn và nút bấm theo đúng giới hạn của từng dòng mạch, đổi tên mạch mà không phải khởi động lại. Cập nhật firmware OTA cho nhiều mạch cùng lúc, mỗi mạch một thanh tiến độ; dọn bộ nhớ mà vẫn giữ WiFi và cấu hình.",
+    desc: "Đặt số cổng, GPIO, số LED (tới 2.048 LED mỗi cổng, có báo chế độ Ultra Power HSL), loại LED, nguồn và nút bấm theo đúng giới hạn của từng dòng mạch, đổi tên mạch mà không phải khởi động lại. Cập nhật firmware OTA cho nhiều mạch cùng lúc, mỗi mạch một thanh tiến độ; dọn bộ nhớ mà vẫn giữ WiFi và cấu hình.",
     shot: 1,
     links: [{ to: "/post-news/nap-firmware-cau-hinh-wifi-argb-hsl/", label: "Nạp firmware & cấu hình WiFi" }],
   },

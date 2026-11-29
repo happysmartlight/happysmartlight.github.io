@@ -57,7 +57,7 @@ export default function Products({ onQuoteRequested, onViewProductDetails }: Pro
       ],
       specs: [
         { label: "Vi xử lý", value: "ESP32-S3 Dual-Core 240MHz" },
-        { label: "Số lượng LED", value: "Tối đa 4.096 LED (4 cổng × 1.024)" },
+        { label: "Số lượng LED", value: "Tối đa 4.096 LED (mỗi cổng tới 2.048)" },
         { label: "Điện áp", value: "DC 5V qua USB Type-C hoặc điểm hàn +5V / GND" },
         { label: "Cổng ra LED", value: "P15, P16 (mặt sau) · P17, P18 (mặt trước)" },
         { label: "Bộ nhớ", value: "Flash 8 MB · PSRAM 8 MB" },

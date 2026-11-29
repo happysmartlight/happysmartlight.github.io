@@ -96,7 +96,7 @@ export default function ProductDetailsPage({ productId, onBack, onQuoteRequested
       heroSpecs: [
         { label: "Chip xử lý", value: "ESP32-S3 Dual Core LX7 240MHz, Flash 8MB + PSRAM 8MB" },
         { label: "Số cổng ARGB", value: "2 cổng độc lập (P15, P16), tín hiệu ra mức 5V" },
-        { label: "Tải pixel tối đa", value: "2,048 Pixels @ 30 FPS / 1,024 @ 60 FPS" },
+        { label: "Tải pixel tối đa", value: "4,096 Pixels @ 15 FPS (Ultra Power HSL) / 2,048 @ 30 FPS / 1,024 @ 60 FPS" },
         { label: "Giao thức truyền", value: "ARGB HSL Sync (Độc quyền) / xLights DDP / Art-Net" },
         { label: "Cấu trúc bo mạch", value: "PCB 4 lớp chất liệu cao cấp, bền bỉ và ổn định tín hiệu" },
         { label: "Anten rời tầm xa", value: "Anten rời truyền nhận sóng cực xa và ổn định" },
@@ -117,7 +117,8 @@ export default function ProductDetailsPage({ productId, onBack, onQuoteRequested
           list: [
             { label: "Bộ chuyển mức Logic (Level Shifter)", value: "IC chuyển mức chuẩn công nghiệp, nâng tín hiệu 3.3V lên mức 5V" },
             { label: "Chống nhiễu tín hiệu", value: "Điện trở nối tiếp 100 Ohm trên mỗi cổng, hạn chế sóng phản xạ" },
-            { label: "Loại LED hỗ trợ", value: "WS2812B, WS2811, SK6812; LED 2 dây tín hiệu như SK9822 (P15 là DATA, P16 là CLK)" }
+            { label: "Loại LED hỗ trợ", value: "WS2812B, WS2811, SK6812; LED 2 dây tín hiệu như SK9822 (P15 là DATA, P16 là CLK)" },
+            { label: "Số LED mỗi cổng", value: "Tới 1.024 LED mỗi cổng ở chế độ thường. Từ 1.025 đến 2.048 LED một cổng là chế độ Ultra Power HSL: tối đa 4.096 LED cho 2 cổng, chip nóng hơn một chút nên cần thiết kế tản nhiệt hoặc dán miếng nhôm tản nhiệt lên chip ESP32-S3; cổng dài chạy chậm hơn (khoảng 15 khung hình/giây ở 2.048 LED)." }
           ]
         },
         {
@@ -263,12 +264,12 @@ export default function ProductDetailsPage({ productId, onBack, onQuoteRequested
       name: "Bộ Điều Khiển ARGB Happy Smart Light 4X",
       price: "930.000 VND",
       tagline: "Bộ điều khiển ARGB 4 cổng, tới 4.096 LED cho pixel matrix, trống led matrix, cờ led matrix sự kiện",
-      description: "Bộ điều khiển 4 cổng LED dành cho các công trình nhiều điểm sáng như Trống LED matrix, Cờ LED matrix sự kiện hay các mảng matrix pixel lớn. Mạch dùng chip ESP32-S3 (Flash 8 MB, PSRAM 8 MB), điều khiển tối đa 4.096 LED chia cho 4 cổng P15 – P18. Mỗi cổng có IC chuyển mức nâng tín hiệu lên 5V và điện trở nối tiếp 100 Ohm, giúp tín hiệu ổn định, sắc nét. Mạch cấp nguồn 5V qua USB Type-C hoặc điểm hàn, có cổng anten rời và lỗ bắt vít để gắn cố định.",
+      description: "Bộ điều khiển 4 cổng LED dành cho các công trình nhiều điểm sáng như Trống LED matrix, Cờ LED matrix sự kiện hay các mảng matrix pixel lớn. Mạch dùng chip ESP32-S3 (Flash 8 MB, PSRAM 8 MB), điều khiển tối đa 4.096 LED chia cho 4 cổng P15 – P18 (mỗi cổng tới 1.024 LED, tới 2.048 LED ở chế độ Ultra Power HSL). Mỗi cổng có IC chuyển mức nâng tín hiệu lên 5V và điện trở nối tiếp 100 Ohm, giúp tín hiệu ổn định, sắc nét. Mạch cấp nguồn 5V qua USB Type-C hoặc điểm hàn, có cổng anten rời và lỗ bắt vít để gắn cố định.",
       badge: "4 Cổng · 4.096 LED",
       glowColor: "purple",
       heroSpecs: [
         { label: "Vi điều khiển", value: "ESP32-S3 Dual Core LX7 240MHz · Flash 8 MB · PSRAM 8 MB" },
-        { label: "Số lượng LED điều khiển", value: "Tối đa 4.096 LED, chia cho 4 cổng (1.024 LED mỗi cổng)" },
+        { label: "Số lượng LED điều khiển", value: "Tối đa 4.096 LED cho cả mạch: 4 cổng × 1.024 LED, hoặc tới 2.048 LED một cổng ở chế độ Ultra Power HSL" },
         { label: "Cổng ra LED", value: "4 cổng độc lập: P15, P16 (mặt sau) và P17, P18 (mặt trước), tín hiệu ra mức 5V" },
         { label: "Điện áp hoạt động", value: "DC 5V qua USB Type-C hoặc điểm hàn +5V / GND" },
         { label: "LED 12V / 24V", value: "Dùng nguồn riêng của LED; mạch chỉ nối dây tín hiệu và GND" },
@@ -293,6 +294,7 @@ export default function ProductDetailsPage({ productId, onBack, onQuoteRequested
             { label: "4 cổng LED độc lập", value: "P15, P16 ở mặt sau; P17, P18 ở mặt trước. Mỗi mặt có đủ điểm hàn +5V và GND." },
             { label: "Level Shifter IC chuyên dụng", value: "Nâng tín hiệu từ 3.3V lên mức 5V trên cả 4 cổng, kèm điện trở nối tiếp 100 Ohm hạn chế sóng phản xạ." },
             { label: "Loại LED hỗ trợ", value: "LED 3 dây WS2812B, WS2811, SK6812 (4 cổng). LED 4 dây SK9822, APA102 (2 cổng: P15 dữ liệu + P16 xung nhịp, P17 dữ liệu + P18 xung nhịp)." },
+            { label: "Chế độ Ultra Power HSL", value: "Một cổng dài hơn 1.024 LED (tới 2.048 LED, tổng cả mạch vẫn 4.096 LED): chip nóng hơn một chút, cần thiết kế tản nhiệt hoặc dán miếng nhôm tản nhiệt lên chip ESP32-S3. Cổng dài chạy chậm hơn: khoảng 21 khung hình/giây ở 1.500 LED, 15 khung hình/giây ở 2.048 LED (1.024 LED khoảng 28)." },
             { label: "Ứng dụng thi công chuyên biệt", value: "Chuyên dụng thi công Trống LED Matrix, Cờ LED Matrix, các dự án Pixel Matrix mật độ dày" }
           ]
         },
@@ -316,7 +318,7 @@ export default function ProductDetailsPage({ productId, onBack, onQuoteRequested
       technicalPoints: [
         {
           title: "4 Cổng LED Độc Lập",
-          desc: "Bốn cổng P15 – P18 chạy riêng từng nhánh LED, mỗi cổng tới 1.024 bóng, tổng 4.096 LED. Điểm hàn bố trí ở cả hai mặt bo để đi dây gọn.",
+          desc: "Bốn cổng P15 – P18 chạy riêng từng nhánh LED, mỗi cổng tới 1.024 bóng (tới 2.048 bóng ở chế độ Ultra Power HSL, cần tản nhiệt cho chip), tổng 4.096 LED. Điểm hàn bố trí ở cả hai mặt bo để đi dây gọn.",
           icon: "cpu"
         },
         {

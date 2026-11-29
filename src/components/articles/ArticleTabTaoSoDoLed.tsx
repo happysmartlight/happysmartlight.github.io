@@ -42,8 +42,8 @@ const CHIPS: { chip: string; tone: string; desc: string }[] = [
 
 const LIMITS: { title: string; desc: string }[] = [
   { title: "Mỗi cạnh tối đa 512 ô", desc: "Ngang và Dọc, mỗi chiều không quá 512." },
-  { title: "Tổng tối đa 16 384 ô", desc: "Ngang × Dọc không quá 16 384, mức cao nhất firmware nhận." },
-  { title: "Không quá sức chứa của mạch", desc: "Số cổng × 1 024 LED mỗi cổng: mạch 2X Pro chạy tối đa 2 048 LED (2 cổng), mạch 4X tối đa 4 096 LED (4 cổng)." },
+  { title: "Tổng tối đa 16 384 ô", desc: "Ngang × Dọc không quá 16 384, mức cao nhất firmware nhận. Trên 8 192 ô Tool vẫn cho gửi nhưng nhắc hiệu ứng nặng sẽ chạy chậm, vì mạch tính màu cho mọi ô mỗi khung hình." },
+  { title: "Không quá sức chứa của mạch", desc: "Mạch 4X, 16X, 2X Pro nhận sơ đồ tới 16 384 ô. Dòng mạch bộ nhớ nhỏ (2X đời cũ) chỉ nhận số cổng × 1 024 ô. Số LED thật vẫn theo mạch: 4X và 2X Pro tối đa 4 096 LED, 16X tối đa 16 384 LED." },
   { title: "Không cần nhiều LED hơn mạch đang cấu hình", desc: "Số LED khai báo cho các cổng ở Tab Cấu hình phần cứng phải đủ cho sơ đồ. Mạch cấu hình nhiều LED hơn sơ đồ thì chỉ có cảnh báo vàng." },
   { title: "Vừa chỗ trống trong bộ nhớ mạch", desc: "File sơ đồ cộng thêm khoảng 16 kB dự phòng phải nhỏ hơn chỗ còn trống. Thiếu chỗ thì xoá bớt ảnh hoặc preset trên mạch." },
 ];
@@ -175,7 +175,7 @@ export default function ArticleTabTaoSoDoLed() {
           <Step n={1} title="Kích thước">
             <p>Gõ số cột vào ô <strong className={strong}>Ngang</strong>, số hàng vào ô <strong className={strong}>Dọc</strong>, hoặc bấm một cỡ có sẵn: 8×8, 16×16, 8×32, 16×32, 32×32. Góc phải thẻ ghi số LED sơ đồ cần.</p>
             <p>Nút <strong className={strong}>Theo mạch</strong> lấy đúng cỡ của mạch đang tick: cỡ sơ đồ mạch đang dùng, mạch chưa có sơ đồ thì chia số LED của mạch thành một hình chữ nhật gần vuông nhất (ví dụ 300 LED thành 20 × 15).</p>
-            <p>Dòng chữ xanh bên dưới cho biết sơ đồ được lớn tới đâu với các mạch đang tick, ví dụ “Tối đa 4096 ô cho mạch đang tick, mạch đang cấu hình 256 LED”. Ô nhập không cho gõ quá mức này, cỡ có sẵn nào quá mức thì bị mờ.</p>
+            <p>Dòng chữ xanh bên dưới cho biết sơ đồ được lớn tới đâu với các mạch đang tick, ví dụ “Tối đa 16384 ô cho mạch đang tick, mạch đang cấu hình 256 LED”. Ô nhập không cho gõ quá mức này, cỡ có sẵn nào quá mức thì bị mờ.</p>
           </Step>
           <Shot file="02-kich-thuoc.webp" open={open} size="sm" />
           <Step n={2} title="Đi dây">

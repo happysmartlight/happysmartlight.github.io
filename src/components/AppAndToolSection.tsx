@@ -204,13 +204,13 @@ export default function AppAndToolSection({ onViewPrivacy, onViewAppDetails, onV
                 </h3>
 
                 <p className="font-sans text-xs sm:text-sm text-slate-400 font-light leading-relaxed">
-                  Thiết kế riêng cho hệ sinh thái ARGB HSL. Tự động quy quét Bluetooth BLE dải siêu rộng, kết nối và cấu hình nhanh Wi-Fi qua AP mode, hỗ trợ hơn 180 hiệu ứng kịch bản chuyển động độc lập không phụ thuộc internet.
+                  Thiết kế riêng cho hệ sinh thái ARGB HSL. Tự tìm mạch trong mạng Wi-Fi, cài Wi-Fi cho mạch mới qua chế độ phát Wi-Fi (AP), hỗ trợ hơn 180 hiệu ứng kịch bản chuyển động độc lập không phụ thuộc internet.
                 </p>
 
                 <ul className="space-y-2 font-sans text-xs text-slate-300">
                   <li className="flex items-center">
                     <CheckCircle2 className="w-3.5 h-3.5 text-neon-pink-bright mr-2 shrink-0" />
-                    <span>BLE Auto-Scout & Ghép Nối 1-Chạm không cần mật khẩu</span>
+                    <span>Tự tìm mạch trong mạng Wi-Fi, không cần nhập địa chỉ IP</span>
                   </li>
                   <li className="flex items-center">
                     <CheckCircle2 className="w-3.5 h-3.5 text-neon-pink-bright mr-2 shrink-0" />

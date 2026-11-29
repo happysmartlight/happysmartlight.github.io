@@ -75,7 +75,7 @@ export default function About() {
     {
       icon: <Cpu className="w-6 h-6 text-neon-blue-bright" />,
       title: "Công Nghệ Hiện Đại",
-      desc: "Trang bị chip vi xử lý ARM 32-bit tốc độ cao, tích hợp bộ chuyển đổi mức logic điện áp (Level Shifter) chuẩn công nghiệp bảo vệ tín hiệu không bị suy hao trên dây dài.",
+      desc: "Trang bị chip ESP32-S3 hai nhân 240MHz, tích hợp bộ chuyển đổi mức logic điện áp (Level Shifter) chuẩn công nghiệp bảo vệ tín hiệu không bị suy hao trên dây dài.",
       color: "border-neon-blue/20 hover:border-neon-blue/50 group-hover:shadow-glow-blue/10",
       glow: "bg-neon-blue/5",
       bar: "bg-gradient-to-r from-neon-blue to-cyan-400",

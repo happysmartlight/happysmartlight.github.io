@@ -105,7 +105,7 @@ const APP_SCREENSHOTS: (ZoomGalleryItem & { desc: string })[] = [
   {
     url: "/img/app-mobile/Screenshot_2026-06-18-21-44-32-337_com.happysmartlight.argb.jpg",
     label: "Cài đặt & Ghép nối",
-    desc: "Cấu hình WiFi/Bluetooth BLE nhanh chóng.",
+    desc: "Cài Wi-Fi cho mạch nhanh chóng.",
     alt: "Màn hình cài đặt và ghép nối của ứng dụng ARGB HSL",
   },
 ];

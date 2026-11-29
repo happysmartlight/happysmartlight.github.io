@@ -81,7 +81,7 @@ function recommend(need: NeedId, scale: Scale): Recommendation {
         note:
           scale === "large"
             ? "Đội hình lớn nhiều gậy — nên đồng bộ AP nội bộ, mỗi gậy 1 bộ 2X PRO + pin LiPo."
-            : "Gậy POV cầm tay kết hợp bộ điều khiển 2X PRO nhỏ gọn, pin sạc trực tiếp.",
+            : "Gậy POV cầm tay kết hợp bộ điều khiển 2X PRO nhỏ gọn, kèm pin LiPo và mạch sạc mini.",
         accessories: ["Pin LiPo/Lithium + mạch sạc", "Anten rời tầm xa", "Đồng bộ nhóm qua Wifi AP"],
         accent: "pink",
       };

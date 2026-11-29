@@ -48,11 +48,11 @@ export default function Ecosystem() {
     {
       id: "wled",
       name: "ARGB HSL Mobile App",
-      type: "Điều khiển phân nhóm và cấu hình Wi-Fi/Bluetooth",
+      type: "Điều khiển phân nhóm và cấu hình qua Wi-Fi",
       useCase: "Thiết kế LED phòng ngủ, gầm tủ bếp, lắp ráp LED nội thất xe hơi, trang trí nhà thông minh hằng ngày trực tiếp thuận tiện.",
-      dataRate: "HSL Bluetooth BLE & WebSockets (~3Kbps)",
+      dataRate: "Wi-Fi · HTTP JSON API",
       latency: "< 5ms (Tối ưu phản xạ chuyển đổi kịch bản)",
-      desc: "Ứng dụng di động độc quyền thiết kế riêng cho hệ sinh thái ARGB HSL Việt Nam. Nhận diện BLE siêu tốc, tinh chỉnh màu sắc sRGB kịch bản rộng, hỗ trợ chia tới 16 phân vùng độc lập tùy biến kịch bản cực mượt.",
+      desc: "Ứng dụng di động độc quyền thiết kế riêng cho hệ sinh thái ARGB HSL Việt Nam. Tự tìm mạch trong mạng Wi-Fi, tinh chỉnh màu sắc sRGB kịch bản rộng, hỗ trợ chia tới 16 phân vùng độc lập tùy biến kịch bản cực mượt.",
       glowColor: "purple",
       particleColor: "rgba(168, 85, 247, 0.8)",
       flowDirection: "normal",
@@ -372,7 +372,7 @@ export default function Ecosystem() {
                     Wi-Fi Router 2.4GHz
                   </span>
                   <span className="text-[8px] font-mono text-emerald-400 uppercase">
-                    Truyền tải UDP / Bluetooth BLE
+                    Truyền tải UDP / HTTP
                   </span>
                 </div>
 

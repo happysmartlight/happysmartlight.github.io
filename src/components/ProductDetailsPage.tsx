@@ -180,12 +180,16 @@ export default function ProductDetailsPage({ productId, onBack, onQuoteRequested
         "v4.0.0-release: Chuyển đổi toàn diện sang độc quyền giao thức ARGB HSL và tích hợp app di động mới"
       ],
       images: [
-        "/img/products/hsl2x-pro/ARGB_HSL_2X_TOP.png",
-        "/img/products/hsl2x-pro/ARGB_HSL_2X_BOTTOM.png"
+        "/img/products/hsl2x-pro/hsl2x-3d-hero.webp",
+        "/img/products/hsl2x-pro/hsl2x-3d-side.webp",
+        "/img/products/hsl2x-pro/hsl2x-3d-top.webp",
+        "/img/products/hsl2x-pro/hsl2x-3d-bottom.webp",
+        "/img/products/hsl2x-pro/hsl2x-3d-pads.webp",
+        "/img/products/hsl2x-pro/hsl2x-3d-back.webp"
       ],
       model3d: "hsl2x-pro",
       wiringDiagrams: [
-        { label: "Sơ đồ chân (Pinout)", url: "/img/products/hsl2x-pro/pinout_diagram.svg" },
+        { label: "Sơ đồ chân (Pinout)", url: "/img/products/hsl2x-pro/hsl2x-pinout.webp" },
         { label: "Kết nối 2 cổng ARGB", url: "/img/products/hsl2x-pro/hsl2x-wiring-2port.webp" },
         { label: "Kết nối LED 4 dây (SPI)", url: "/img/products/hsl2x-pro/hsl2x-wiring-spi.webp" },
         { label: "Nguồn cho LED 5V", url: "/img/products/hsl2x-pro/hsl2x-power-5v.webp" },

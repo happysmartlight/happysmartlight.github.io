@@ -2,13 +2,13 @@
   "schema": 1,
   "channel": "stable",
   "latest": {
-    "version": "4.2.2",
-    "version_label": "v4.2.2 - November 2026",
+    "version": "4.2.3",
+    "version_label": "v4.2.3 - November 2026",
     "release_date": "2026-11-29",
-    "release_notes": "🌀 Tab Công cụ POI: gậy POI dùng được tới 160 LED mỗi cánh (trước đây tối đa 145). Ô \"Pixel LED\" nhận\n15-160 px. Ảnh vẫn phải vừa dung lượng của mạch: thanh dung lượng báo trước khi gửi, ảnh quá lớn thì app\ngợi ý số pixel vừa.",
+    "release_notes": "⚡ Mỗi port LED dùng được tới 2048 LED (trước đây 1024), đặt ở Tab Cấu hình phần cứng:\n- Port dài hơn 1024 LED chạy ở chế độ Ultra Power HSL: chip nóng hơn một chút, cần thiết kế tản nhiệt cho mạch\nhoặc dán miếng nhôm tản nhiệt lên chip ESP32-S3. Port dài cũng chạy chậm hơn (khoảng 21 khung/giây ở 1500 LED,\n15 khung/giây ở 2048 LED). App hiện thông báo ngay khi có port như vậy.\n- Tổng LED cả mạch: 4X 4096 LED, 2X Pro 4096 LED (trước đây 2048), 16X 16 384 LED. Vượt tổng thì app không cho\nlưu, vì mạch sẽ tự bỏ port cuối.\n- Tab Sao chép cấu hình, Tab Vẽ sơ đồ tự do và mạch ảo dùng cùng giới hạn mới.\n🗺 Sơ đồ LED (Tab Vẽ sơ đồ tự do, Tab Tạo sơ đồ LED): hình tròn, hình tự do có khung nhiều ô hơn số LED giờ gửi\nđược lên mạch 4X, 16X, 2X Pro, tới 16 384 ô. Sơ đồ trên 8 192 ô có cảnh báo hiệu ứng nặng chạy chậm; thông báo\nchặn ghi đúng \"ô\" thay vì \"LED\".",
     "min_supported_version": "3.5.0",
-    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_Setup_4.2.2.exe",
-    "size": 198877622,
-    "sha256": "4a80c7c472aa1df643ade606880a5a52f2723c6065569e325c1ad0366026d4a1"
+    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_Setup_4.2.3.exe",
+    "size": 198961462,
+    "sha256": "ad86cf1e855458f22d2aec05ea519af9272c93ed5192a8310ef9ab39bcce7a6d"
   }
 }

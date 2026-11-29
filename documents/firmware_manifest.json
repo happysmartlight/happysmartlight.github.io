@@ -3,12 +3,12 @@
   "channel": "stable",
   "instructions": "Moi file firmware co product, bootloaderSHA256 va build vid rieng. App doc /json/info.product de chon firmware, so khop bootloaderSHA256, sau do moi compare vid cua file da match. Thay url, size va sha256 bang file bin that truoc khi upload len server.",
   "latest": {
-    "notes": "Build 2611271 cho ESP32-S3 N8R8. Co 3 file rieng cho HW board ARGB HSL Controller 4X, ARGB HSL Controller 2X Pro va ARGB HSL Controller 16X.",
+    "notes": "Build 2611290 cho ESP32-S3 N8R8. Co 3 file rieng cho HW board ARGB HSL Controller 4X, ARGB HSL Controller 2X Pro va ARGB HSL Controller 16X.",
     "files": [
       {
         "version": "3.0.0",
-        "notes": "Build 2611271 cho ARGB HSL Controller 4X: Hieu ung Chu chay hien duoc tieng Viet co dau voi ca 5 co chu co san trong mach, khong can cai them font: go tieng Viet vao ten phan doan la chay; Chu chay: co chu mac dinh la co thu 4, vua ma tran 16x16 ma van du dau tieng Viet; Ten phan doan dai qua gioi han khong con bi cat giua mot chu co dau.",
-        "vid": 2611271,
+        "notes": "Build 2611290 cho ARGB HSL Controller 4X: Moi cong LED dung duoc toi 2048 LED tren mach 2X Pro, 4X, 16X (truoc day trang cai dat LED chi cho nhap 1024); Cong dai hon 1024 LED la che do Ultra Power HSL: chip nong hon mot chut, can thiet ke tan nhiet hoac dan mieng nhom tan nhiet len chip ESP32-S3; cong dai chay cham hon (khoang 15 khung hinh/giay o 2048 LED); Trang cai dat LED cua mach hien thong bao khi co cong o che do Ultra Power HSL; Tool ARGB HSL tu ban 4.2.3 dung cung gioi han.",
+        "vid": 2611290,
         "target": [
           "esp32s3",
           "esp32-s3",
@@ -21,12 +21,14 @@
         "hw_version": "v1.0.0",
         "repo": "any",
         "url": "https://raw.githubusercontent.com/happysmartlight/happysmartlight.github.io/refs/heads/master/documents/firmware/firmware-4x.bin",
-        "size": 1351664,
-        "sha256": "b530f5d2ab9a4c873c8644b0f1f794a1b387bb1123ce05c97e2b35e238a524e1"
+        "size": 1351984,
+        "sha256": "2a556cfecd06a2ecbfea19a14a028125bb0497eb649a722fec1eee68f154fc05"
       },
       {
+        "product": "ARGB HSL Controller",
+        "notes": "Build 2611290 cho ARGB HSL Controller: Moi cong LED dung duoc toi 2048 LED tren mach 2X Pro, 4X, 16X (truoc day trang cai dat LED chi cho nhap 1024); Cong dai hon 1024 LED la che do Ultra Power HSL: chip nong hon mot chut, can thiet ke tan nhiet hoac dan mieng nhom tan nhiet len chip ESP32-S3; cong dai chay cham hon (khoang 15 khung hinh/giay o 2048 LED); Trang cai dat LED cua mach hien thong bao khi co cong o che do Ultra Power HSL; Tool ARGB HSL tu ban 4.2.3 dung cung gioi han. Mach ARGB HSL Controller doi dau: sau khi cap nhat mach doi ten thanh ARGB HSL Controller 4X.",
         "version": "3.0.0",
-        "vid": 2611271,
+        "vid": 2611290,
         "target": [
           "esp32s3",
           "esp32-s3",
@@ -38,15 +40,13 @@
         "hw_version": "v1.0.0",
         "repo": "any",
         "url": "https://raw.githubusercontent.com/happysmartlight/happysmartlight.github.io/refs/heads/master/documents/firmware/firmware-4x.bin",
-        "size": 1351664,
-        "sha256": "b530f5d2ab9a4c873c8644b0f1f794a1b387bb1123ce05c97e2b35e238a524e1",
-        "product": "ARGB HSL Controller",
-        "notes": "Build 2611271 cho ARGB HSL Controller: Hieu ung Chu chay hien duoc tieng Viet co dau voi ca 5 co chu co san trong mach, khong can cai them font: go tieng Viet vao ten phan doan la chay; Chu chay: co chu mac dinh la co thu 4, vua ma tran 16x16 ma van du dau tieng Viet; Ten phan doan dai qua gioi han khong con bi cat giua mot chu co dau. Mach ARGB HSL Controller doi dau: sau khi cap nhat mach doi ten thanh ARGB HSL Controller 4X."
+        "size": 1351984,
+        "sha256": "2a556cfecd06a2ecbfea19a14a028125bb0497eb649a722fec1eee68f154fc05"
       },
       {
         "version": "3.0.0",
-        "notes": "Build 2611271 cho ARGB HSL Controller 2X Pro: Hieu ung Chu chay hien duoc tieng Viet co dau voi ca 5 co chu co san trong mach, khong can cai them font: go tieng Viet vao ten phan doan la chay; Chu chay: co chu mac dinh la co thu 4, vua ma tran 16x16 ma van du dau tieng Viet; Ten phan doan dai qua gioi han khong con bi cat giua mot chu co dau. POI HSL Studio can build 2611050 tro len.",
-        "vid": 2611271,
+        "notes": "Build 2611290 cho ARGB HSL Controller 2X Pro: Moi cong LED dung duoc toi 2048 LED tren mach 2X Pro, 4X, 16X (truoc day trang cai dat LED chi cho nhap 1024); Cong dai hon 1024 LED la che do Ultra Power HSL: chip nong hon mot chut, can thiet ke tan nhiet hoac dan mieng nhom tan nhiet len chip ESP32-S3; cong dai chay cham hon (khoang 15 khung hinh/giay o 2048 LED); Trang cai dat LED cua mach hien thong bao khi co cong o che do Ultra Power HSL; Tool ARGB HSL tu ban 4.2.3 dung cung gioi han. POI HSL Studio can build 2611050 tro len.",
+        "vid": 2611290,
         "target": [
           "esp32s3",
           "esp32-s3",
@@ -59,13 +59,13 @@
         "hw_version": "v1.0.0",
         "repo": "any",
         "url": "https://raw.githubusercontent.com/happysmartlight/happysmartlight.github.io/refs/heads/master/documents/firmware/firmware-2x-pro.bin",
-        "size": 1351568,
-        "sha256": "f0447c063055ceda0f725f75fb2dfbc8e30a5d53dd5a21d3aed2437ac9490b05"
+        "size": 1351888,
+        "sha256": "8b650b73390e74d3c84d2730a63c0735f28c91f06770f979906aba5a922a3734"
       },
       {
         "version": "3.0.0",
-        "notes": "Build 2611271 cho ARGB HSL Controller 16X: Hieu ung Chu chay hien duoc tieng Viet co dau voi ca 5 co chu co san trong mach, khong can cai them font: go tieng Viet vao ten phan doan la chay; Chu chay: co chu mac dinh la co thu 4, vua ma tran 16x16 ma van du dau tieng Viet; Ten phan doan dai qua gioi han khong con bi cat giua mot chu co dau.",
-        "vid": 2611271,
+        "notes": "Build 2611290 cho ARGB HSL Controller 16X: Moi cong LED dung duoc toi 2048 LED tren mach 2X Pro, 4X, 16X (truoc day trang cai dat LED chi cho nhap 1024); Cong dai hon 1024 LED la che do Ultra Power HSL: chip nong hon mot chut, can thiet ke tan nhiet hoac dan mieng nhom tan nhiet len chip ESP32-S3; cong dai chay cham hon (khoang 15 khung hinh/giay o 2048 LED); Trang cai dat LED cua mach hien thong bao khi co cong o che do Ultra Power HSL; Tool ARGB HSL tu ban 4.2.3 dung cung gioi han.",
+        "vid": 2611290,
         "target": [
           "esp32s3",
           "esp32-s3",
@@ -78,8 +78,8 @@
         "hw_version": "v1.0.0",
         "repo": "any",
         "url": "https://raw.githubusercontent.com/happysmartlight/happysmartlight.github.io/refs/heads/master/documents/firmware/firmware-16x.bin",
-        "size": 1356000,
-        "sha256": "5bd7aec83566b1e008f5d827a34e5ecd0f3ab3ef13241b1662b0dae726888c82"
+        "size": 1356336,
+        "sha256": "d99ec30fb1ed5d1b42012ffb63dda301d901ca7b466e01a238e1c3b53d092ab9"
       },
       {
         "version": "3.0.0",

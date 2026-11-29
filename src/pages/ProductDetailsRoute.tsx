@@ -11,7 +11,7 @@ const SITE = "https://happysmartlight.com";
 const PRODUCT_META: Record<string, { title: string; description: string; image: string; name: string; priceVnd: number | null }> = {
   "hsl2x-pro": {
     title: "Bộ Điều Khiển ARGB HSL 2X PRO — LED Pixel & POI | HSL",
-    description: "Bộ điều khiển LED pixel ARGB HSL 2X PRO: 2 cổng cách ly quang học, tải 4096 pixel, 60FPS không rách hình, PCB 4 lớp, pin sạc — tối ưu cho sân khấu & mạch POI.",
+    description: "Bộ điều khiển LED pixel ARGB HSL 2X PRO: chip ESP32-S3, 2 cổng ARGB độc lập, tối đa 2.048 LED, PCB 4 lớp, anten rời — tối ưu cho sân khấu & mạch POI. Xem mô hình 3D tương tác.",
     image: "/img/products/hsl2x-pro/ARGB_HSL_2X_TOP.png",
     name: "Bộ Điều Khiển ARGB Happy Smart Light 2X PRO",
     priceVnd: 850000,

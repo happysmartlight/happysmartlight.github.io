@@ -22,6 +22,7 @@ This file provides critical context, structure, styling guides, and rules for Cl
 │       ├── About.tsx
 │       ├── Products.tsx
 │       ├── ProductDetailsPage.tsx
+│       ├── /board3d      - Trình xem 3D bo mạch (tab "3D Tương Tác", three.js, lazy-load).
 │       ├── InteractiveAppShowcase.tsx
 │       ├── Ecosystem.tsx
 │       ├── DistributionService.tsx
@@ -75,3 +76,9 @@ If updating templates or footers, ALWAYS use these exact details:
 - **MST:** 3502535621
 - **Tech Address:** Tech Hub, Sảnh S6.03, Vinhomes Grand Park, P. Long Bình, TP. Hồ Chí Minh
 - **HQ Address:** Số 42 Hà Đức Trọng, P. Bà Rịa, TP. Hồ Chí Minh
+
+## 6. Trình xem 3D bo mạch (`src/components/board3d`)
+- `boards.ts`: mỗi mạch một mục (tệp GLB trong `public/models/`, kích thước, điểm chú thích). Thêm `model3d: "<khoá>"` vào dữ liệu sản phẩm trong `ProductDetailsPage.tsx` (và vào `PRODUCTS_WITH_3D`) để hiện tab. Link `/san-pham/<id>/#3d` mở thẳng tab 3D.
+- `engine.ts` (three.js thuần) + `Board3DViewer.tsx` (giao diện) chỉ được import qua `lazy()`; không import three.js ở nơi khác để gói chính không phình.
+- GLB cho web tạo bằng `scripts/prep_web_glb.mjs` của dự án `hsl-2x-pro-video`: **đã bỏ đường mạch và via** (chỉ còn pad, linh kiện, chữ in, phủ hàn). Không đưa GLB xuất thẳng từ KiCad lên `public/` vì tệp đó chứa layout PCB 4 lớp.
+- Chữ ở điểm chú thích chỉ ghi điều đã xác minh với phần cứng / firmware (xem `reports/technical-review.md` của dự án phim).

@@ -1,7 +1,10 @@
-import { useState, useEffect, useRef } from "react";
-import { ArrowLeft, Cpu, Columns, Layers, Radio, Sliders, Play, Check, Sparkles, Battery, Monitor, Code, Settings, AlertTriangle, Hammer, Zap, Wifi, Eye, X, ZoomIn, ZoomOut, ChevronLeft, ChevronRight, RotateCcw, Share2 } from "lucide-react";
+import { useState, useEffect, useRef, lazy, Suspense } from "react";
+import { ArrowLeft, Cpu, Columns, Layers, Radio, Sliders, Play, Check, Sparkles, Battery, Monitor, Code, Settings, AlertTriangle, Hammer, Zap, Wifi, Eye, X, ZoomIn, ZoomOut, ChevronLeft, ChevronRight, RotateCcw, Share2, Rotate3d, Loader2 } from "lucide-react";
 import { motion } from "motion/react";
 import { discountPercent } from "../price";
+
+// three.js nặng (~200 KB gzip) nên chỉ tải khi người xem mở tab 3D.
+const Board3DViewer = lazy(() => import("./board3d/Board3DViewer"));
 
 interface ProductDetailsPageProps {
   productId: string;
@@ -10,8 +13,11 @@ interface ProductDetailsPageProps {
   onNavigateToProduct: (id: string) => void;
 }
 
+/** Sản phẩm có mô hình 3D (khớp trường `model3d` bên dưới). */
+const PRODUCTS_WITH_3D = new Set(["hsl2x-pro"]);
+
 export default function ProductDetailsPage({ productId, onBack, onQuoteRequested, onNavigateToProduct }: ProductDetailsPageProps) {
-  const [activeView, setActiveView] = useState<"product" | "wiring">("product");
+  const [activeView, setActiveView] = useState<"product" | "model3d" | "wiring">("product");
   const [selectedImageIndex, setSelectedImageIndex] = useState<number>(0);
   const [selectedWiringIndex, setSelectedWiringIndex] = useState<number>(0);
   const [isZoomed, setIsZoomed] = useState<boolean>(false);
@@ -26,8 +32,14 @@ export default function ProductDetailsPage({ productId, onBack, onQuoteRequested
 
   // Scroll to top on load & reset state
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    setActiveView("product");
+    // Link dạng /san-pham/hsl2x-pro/#3d mở thẳng tab 3D (để gửi khách xem mô hình).
+    const open3d = window.location.hash === "#3d" && PRODUCTS_WITH_3D.has(productId);
+    if (open3d) {
+      requestAnimationFrame(() => document.getElementById("detail-visual-chassis")?.scrollIntoView({ block: "center" }));
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    setActiveView(open3d ? "model3d" : "product");
     setSelectedImageIndex(0);
     setSelectedWiringIndex(0);
     setIsZoomed(false);
@@ -68,6 +80,8 @@ export default function ProductDetailsPage({ productId, onBack, onQuoteRequested
     connectionSteps: { step: string; title: string; desc: string }[];
     changelog: string[];
     images?: string[];
+    /** Khoá mô hình 3D trong board3d/boards.ts — có thì hiện tab "3D Tương Tác". */
+    model3d?: string;
     wiringDiagram?: string;
     wiringDiagrams?: { label: string; url: string }[];
   }> = {
@@ -76,58 +90,57 @@ export default function ProductDetailsPage({ productId, onBack, onQuoteRequested
       price: "850.000 VND",
       originalPrice: "1.200.000 VND",
       tagline: "Ông vua phân phối tín hiệu LED pixel đa cực cho sân khấu, nội thất và mạch POI chuyên dụng",
-      description: "Thoát ly hoàn toàn khỏi giới hạn của firmware cũ, dòng 2X PRO được kỹ sư Happy Smart Light tái kiến trúc nguyên bản phần cứng lẫn firmware dựa trên cốt lõi giao thức truyền thông ARGB HSL độc quyền. Phiên bản này được tối ưu đặc biệt hỗ trợ thiết kế mạch POI biểu diễn nghệ thuật mạnh mẽ, hoạt động với điện áp 5V ổn định và tương thích hoàn hảo với các cell pin Lithium 3.7V - 4.2V tiện dụng cho thiết bị di động. Ưu điểm cốt lõi: PCB 4 lớp chất liệu cao cấp, anten rời truyền nhận sóng cực xa và ổn định, thiết kế nhỏ gọn phù hợp mọi đạo cụ cần tối ưu kích thước, hỗ trợ pin LiPo/Lithium và sạc trực tiếp tiện lợi.",
+      description: "Thoát ly hoàn toàn khỏi giới hạn của firmware cũ, dòng 2X PRO được kỹ sư Happy Smart Light tái kiến trúc nguyên bản phần cứng lẫn firmware dựa trên cốt lõi giao thức truyền thông ARGB HSL độc quyền. Phiên bản này được tối ưu đặc biệt hỗ trợ thiết kế mạch POI biểu diễn nghệ thuật mạnh mẽ, hoạt động với điện áp 5V ổn định qua cổng USB Type-C hoặc điểm hàn trên mạch. Ưu điểm cốt lõi: PCB 4 lớp chất liệu cao cấp, anten rời truyền nhận sóng cực xa và ổn định, thiết kế nhỏ gọn phù hợp mọi đạo cụ cần tối ưu kích thước. Đạo cụ dùng pin chỉ cần gắn thêm một mạch sạc mini.",
       badge: "Flagship POI",
       glowColor: "yellow",
       heroSpecs: [
-        { label: "Chip xử lý", value: "Dual Core LX7 240MHz + Wi-Fi Co-Processor" },
-        { label: "Số cổng ARGB", value: "2 cổng cách ly vật lý quang học độc lập" },
+        { label: "Chip xử lý", value: "ESP32-S3 Dual Core LX7 240MHz, Flash 8MB + PSRAM 8MB" },
+        { label: "Số cổng ARGB", value: "2 cổng độc lập (P15, P16), tín hiệu ra mức 5V" },
         { label: "Tải pixel tối đa", value: "2,048 Pixels @ 30 FPS / 1,024 @ 60 FPS" },
         { label: "Giao thức truyền", value: "ARGB HSL Sync (Độc quyền) / xLights DDP / Art-Net" },
         { label: "Cấu trúc bo mạch", value: "PCB 4 lớp chất liệu cao cấp, bền bỉ và ổn định tín hiệu" },
         { label: "Anten rời tầm xa", value: "Anten rời truyền nhận sóng cực xa và ổn định" },
-        { label: "Nguồn linh hoạt", value: "Hỗ trợ pin LiPo/Lithium, hỗ trợ sạc trực tiếp" },
-        { label: "Thiết kế nhỏ gọn", value: "Tối ưu kích thước, phù hợp mọi đạo cụ cần gọn nhẹ" }
+        { label: "Nguồn cấp", value: "DC 5V qua USB Type-C hoặc điểm hàn +5V / GND" },
+        { label: "Thiết kế nhỏ gọn", value: "37,5 × 20 mm, phù hợp mọi đạo cụ cần gọn nhẹ" }
       ],
       fullSpecs: [
         {
           category: "Thông số Nguồn & Điện áp",
           list: [
-            { label: "Điện áp danh định đầu vào", value: "DC 5V (Tương thích hoàn hảo cell pin Lithium 3.7V - 4.2V cho các dự án di động/POI)" },
-            { label: "Dòng chịu tải bo mạch tối đa", value: "15A liên tục, tích hợp cầu chì đồng thau chống cháy nổ" },
-            { label: "Mạch lọc nhiễu nguồn", value: "Tụ phân cực rắn Nhật Bản ESR siêu thấp 470uF ngăn sụt dòng đột ngột" }
+            { label: "Điện áp danh định đầu vào", value: "DC 5V, cấp qua cổng USB Type-C hoặc hai điểm hàn +5V / GND" },
+            { label: "Bảo vệ nguồn", value: "Cầu chì tự phục hồi 0,5A cho phần điều khiển, diode chống cấp ngược cực" },
+            { label: "Lưu ý khi cắm USB", value: "Điểm hàn +5V nối thẳng với nguồn của cổng USB: ngắt nguồn ngoài trước khi cắm USB" }
           ]
         },
         {
           category: "Cổng giao tiếp & Tín hiệu",
           list: [
-            { label: "Bộ chuyển mức Logic (Level Shifter)", value: "Sử dụng IC chuyển mức chuẩn công nghiệp 3.3V lên đúng 5.0V" },
-            { label: "Băng tải nhiễu tín hiệu", value: "Trở kháng đường truyền triệt tiêu 33 Ohm hạn chế sóng phản xạ đuôi" },
-            { label: "Cổng ra phụ trợ", value: "Khả năng tối ưu siêu gọn nhẹ gá lắp trực tiếp vào khung sườn POI" }
+            { label: "Bộ chuyển mức Logic (Level Shifter)", value: "IC chuyển mức chuẩn công nghiệp, nâng tín hiệu 3.3V lên mức 5V" },
+            { label: "Chống nhiễu tín hiệu", value: "Điện trở nối tiếp 100 Ohm trên mỗi cổng, hạn chế sóng phản xạ" },
+            { label: "Loại LED hỗ trợ", value: "WS2812B, WS2811, SK6812; LED 2 dây tín hiệu như SK9822 (P15 là DATA, P16 là CLK)" }
           ]
         },
         {
           category: "Khả năng truyền thông không dây",
           list: [
             { label: "Anten rời tầm xa", value: "Anten rời truyền nhận sóng cực xa và ổn định, giữ kết nối tốt cả trong môi trường nhiễu hoặc khoảng cách lớn" },
-            { label: "Công nghệ BLE Antenna", value: "Chíp BLE v4.2 cự ly tầm gần quét cực tốc dưới 3 mét" },
-            { label: "Modem Wi-Fi nội bộ", value: "Trạm thu sóng IP độc lập 2.4Ghz, hỗ trợ mã hóa WPA2/WPA3 Personal" }
+            { label: "Wi-Fi", value: "Wi-Fi 2.4GHz tích hợp trong chip ESP32-S3, cổng anten IPEX" },
+            { label: "Cài đặt lần đầu", value: "Mạch mới tự phát Wi-Fi ARGB-AP; kết nối rồi mở địa chỉ 4.3.2.1 để cài đặt, hoặc gửi Wi-Fi qua USB bằng Tool ARGB HSL" }
           ]
         },
         {
           category: "Cấu trúc phần cứng & Nguồn",
           list: [
-            { label: "PCB 4 lớp cao cấp", value: "Bo mạch PCB 4 lớp chất liệu cao cấp cho độ bền cơ học, tản nhiệt và độ ổn định tín hiệu cao" },
-            { label: "Thiết kế siêu nhỏ gọn", value: "Tối ưu kích thước tối đa, phù hợp gá lắp vào mọi đạo cụ cần gọn nhẹ như gậy POI, trang phục biểu diễn" },
-            { label: "Nguồn pin LiPo/Lithium", value: "Hỗ trợ pin LiPo/Lithium 3.7V - 4.2V cho thiết bị di động" },
-            { label: "Sạc trực tiếp tiện lợi", value: "Hỗ trợ sạc trực tiếp ngay trên mạch, không cần tháo pin" },
-            { label: "Chuẩn đóng vỏ", value: "Vỏ kim loại nhôm CNC anode cao cấp, chống bám vân tay tản nhiệt tốt" }
+            { label: "PCB 4 lớp cao cấp", value: "Bo mạch PCB 4 lớp chất liệu cao cấp cho độ bền cơ học và độ ổn định tín hiệu cao" },
+            { label: "Thiết kế siêu nhỏ gọn", value: "37,5 × 20 mm, dày 1,6 mm: gá lắp vừa mọi đạo cụ cần gọn nhẹ như gậy POI, trang phục biểu diễn" },
+            { label: "Dùng với pin", value: "Mạch không tự sạc pin. Đạo cụ nhỏ gắn thêm một mạch sạc mini; đạo cụ lớn dùng nguồn hoặc pin lớn cấp riêng, sạc riêng" },
+            { label: "Nút nhấn", value: "RST, BTN trên mạch và hai điểm hàn BTN / GND_BTN để gắn nút nhấn rời" }
           ]
         }
       ],
       architectures: [
-        "Sơ đồ chân ra: GND | D1 (Cổng 1) | D2 (Cổng 2) | VCC (Cấp nguồn 5V ổn định)",
-        "Thiết đặt nút bấm: Nhấn giữ 3s Reset phát Wifi / Nhấn 1 lần chuyển hiệu ứng ARGB HSL ngoại tuyến"
+        "Sơ đồ chân ra: +5V | P15 (Cổng 1) | P16 (Cổng 2) | GND",
+        "Nút BTN: giữ hơn 5 giây rồi thả để mạch phát Wi-Fi ARGB-AP / giữ hơn 10 giây sẽ xoá sạch cài đặt / nhấn ngắn, nhấn giữ, nhấn đôi tự gán chức năng"
       ],
       technicalPoints: [
         {
@@ -137,12 +150,12 @@ export default function ProductDetailsPage({ productId, onBack, onQuoteRequested
         },
         {
           title: "Hỗ Trợ Làm Mạch POI Biểu Diễn",
-          desc: "Sơ mạch 2X PRO cực kỳ nhỏ gọn, dễ dàng gá lắp vào các ống gậy POI, hỗ trợ tối đa việc cấp nguồn bằng pin sạc 3.7V - 4.2V vô cùng linh hoạt.",
+          desc: "Sơ mạch 2X PRO cực kỳ nhỏ gọn, dễ dàng gá lắp vào các ống gậy POI. Có sẵn hai điểm hàn nút nhấn rời để đặt nút ở vị trí thuận tay trên đạo cụ.",
           icon: "cpu"
         },
         {
-          title: "Tản Nhiệt Anode Nguyên Khối",
-          desc: "Được đúc gọt CNC từ hợp kim nhôm cao cấp giúp vi xử lý duy trì nhiệt độ dưới 48°C ngay cả khi truyền dữ liệu đầy công suất 2 cổng liên tục 24/7.",
+          title: "Hai Cổng LED Độc Lập, Tín Hiệu 5V",
+          desc: "IC chuyển mức nâng tín hiệu từ 3.3V lên mức 5V, mỗi cổng có điện trở nối tiếp 100 Ohm hạn chế sóng phản xạ. Dùng được WS2812B, WS2811, SK6812 và LED 2 dây tín hiệu như SK9822.",
           icon: "layers"
         },
         {
@@ -151,26 +164,26 @@ export default function ProductDetailsPage({ productId, onBack, onQuoteRequested
           icon: "radio"
         },
         {
-          title: "Nhỏ Gọn & Nguồn Pin Linh Hoạt",
-          desc: "Thiết kế siêu nhỏ gọn tối ưu kích thước, phù hợp gá lắp vào mọi đạo cụ cần gọn nhẹ. Hỗ trợ pin LiPo/Lithium và sạc trực tiếp ngay trên mạch, cực tiện cho thiết bị di động.",
+          title: "Nhỏ Gọn & Cấp Nguồn Linh Hoạt",
+          desc: "Thiết kế siêu nhỏ gọn tối ưu kích thước, phù hợp gá lắp vào mọi đạo cụ cần gọn nhẹ. Cấp 5V qua USB Type-C hoặc điểm hàn; đạo cụ dùng pin gắn thêm một mạch sạc mini.",
           icon: "settings"
         }
       ],
       connectionSteps: [
-        { step: "01", title: "Cấp Nguồn Cho Thiết bị", desc: "Đấu nối nguồn DC 5V (hoặc từ cell pin sạc Lithium 3.7V - 4.2V) phù hợp trực tiếp vào rắc vặn vít VCC và GND trên mạch." },
-        { step: "02", title: "Kết Nối LED Pixel/POI", desc: "Hàn dây tín hiệu (Data) vào cổng D1 hoặc D2 trên mạch. Bọc gen co nhiệt để phòng tránh đoản mạch làm cháy dải led." },
-        { step: "03", title: "Scan BLE và nạp Wifi", desc: "Mở app ARGB HSL trên điện thoại Android bấm 'Tìm thiết bị'. Chọn 2X PRO sẵn có và nạp tên+mật khẩu Wi-Fi nhà bạn." },
+        { step: "01", title: "Cấp Nguồn Cho Thiết bị", desc: "Cấp nguồn DC 5V qua cổng USB Type-C, hoặc hàn dây nguồn vào hai điểm +5V và GND trên mạch." },
+        { step: "02", title: "Kết Nối LED Pixel/POI", desc: "Hàn dây tín hiệu (Data) vào điểm P15 hoặc P16 trên mạch. Bọc gen co nhiệt để phòng tránh đoản mạch làm cháy dải led." },
+        { step: "03", title: "Kết Nối Wi-Fi", desc: "Mạch mới tự phát Wi-Fi ARGB-AP: kết nối rồi mở địa chỉ 4.3.2.1 để nhập tên và mật khẩu Wi-Fi của bạn, hoặc gửi Wi-Fi qua USB bằng Tool ARGB HSL." },
         { step: "04", title: "Kích Hoạt & Trình Diễn", desc: "Giờ bạn có thể thoải mái chọn hàng trăm hiệu ứng có sẵn hoặc mở máy PC sử dụng thiết kế timeline kịch bản nhạc trên xLights phát sóng đồng bộ mượt mà." }
       ],
       changelog: [
-        "v4.3.0-release: Nâng cấp bo mạch PCB 4 lớp cao cấp, anten rời tầm xa, thiết kế nhỏ gọn hơn, hỗ trợ pin LiPo/Lithium và sạc trực tiếp.",
-        "v4.2.1-stable: Tối ưu mạch sạc pin và tương thích cell pin 3.7-4.2V cho POI",
+        "v4.3.0-release: Nâng cấp bo mạch PCB 4 lớp cao cấp, anten rời tầm xa, thiết kế nhỏ gọn hơn.",
         "v4.0.0-release: Chuyển đổi toàn diện sang độc quyền giao thức ARGB HSL và tích hợp app di động mới"
       ],
       images: [
         "/img/products/hsl2x-pro/ARGB_HSL_2X_TOP.png",
         "/img/products/hsl2x-pro/ARGB_HSL_2X_BOTTOM.png"
       ],
+      model3d: "hsl2x-pro",
       wiringDiagrams: [
         { label: "Sơ đồ chân (Pinout)", url: "/img/products/hsl2x-pro/pinout_diagram.svg" },
         { label: "Kết nối 2 cổng ARGB", url: "/img/products/hsl2x-pro/wiring_standard.svg" },
@@ -737,7 +750,7 @@ export default function ProductDetailsPage({ productId, onBack, onQuoteRequested
                     role="tab"
                     aria-selected={activeView === "product"}
                     onClick={() => setActiveView("product")}
-                    className={`px-4 py-2 rounded-lg text-xs font-mono uppercase tracking-wider transition-all duration-200 cursor-pointer ${
+                    className={`px-2.5 sm:px-4 py-2 rounded-lg text-[10px] sm:text-xs font-mono uppercase tracking-wider whitespace-nowrap transition-all duration-200 cursor-pointer ${
                       activeView === "product"
                         ? "bg-white/10 text-white font-semibold shadow-sm"
                         : "text-slate-400 hover:text-slate-200"
@@ -745,12 +758,27 @@ export default function ProductDetailsPage({ productId, onBack, onQuoteRequested
                   >
                     Ảnh Sản Phẩm
                   </button>
+                  {selectedProduct.model3d && (
+                    <button
+                      role="tab"
+                      aria-selected={activeView === "model3d"}
+                      onClick={() => setActiveView("model3d")}
+                      className={`px-2.5 sm:px-4 py-2 rounded-lg text-[10px] sm:text-xs font-mono uppercase tracking-wider whitespace-nowrap transition-all duration-200 cursor-pointer flex items-center gap-1.5 ${
+                        activeView === "model3d"
+                          ? "bg-white/10 text-white font-semibold shadow-sm"
+                          : "text-neon-blue-bright hover:text-white"
+                      }`}
+                    >
+                      <Rotate3d className="w-3.5 h-3.5" />
+                      3D Tương Tác
+                    </button>
+                  )}
                   {(selectedProduct.wiringDiagram || selectedProduct.wiringDiagrams) && (
                     <button
                       role="tab"
                       aria-selected={activeView === "wiring"}
                       onClick={() => setActiveView("wiring")}
-                      className={`px-4 py-2 rounded-lg text-xs font-mono uppercase tracking-wider transition-all duration-200 cursor-pointer ${
+                      className={`px-2.5 sm:px-4 py-2 rounded-lg text-[10px] sm:text-xs font-mono uppercase tracking-wider whitespace-nowrap transition-all duration-200 cursor-pointer ${
                         activeView === "wiring"
                           ? "bg-white/10 text-white font-semibold shadow-sm"
                           : "text-slate-400 hover:text-slate-200"
@@ -810,6 +838,22 @@ export default function ProductDetailsPage({ productId, onBack, onQuoteRequested
                         ))}
                       </div>
                     </div>
+                  ) : activeView === "model3d" && selectedProduct.model3d ? (
+                    <Suspense
+                      fallback={
+                        <div className="w-full flex-1 min-h-[300px] flex flex-col items-center justify-center gap-2.5 text-[10px] font-mono text-slate-300" role="status">
+                          <Loader2 className="w-5 h-5 animate-spin text-neon-blue-bright" />
+                          <span>Đang tải trình xem 3D…</span>
+                        </div>
+                      }
+                    >
+                      <Board3DViewer
+                        board={selectedProduct.model3d}
+                        name={selectedProduct.name}
+                        fallbackImage={selectedProduct.images[0]}
+                        activeChipClass={glow.chip}
+                      />
+                    </Suspense>
                   ) : (
                     <div className="w-full flex flex-col items-center justify-between flex-1 h-full">
                       <div className="absolute top-2 right-3 flex items-center space-x-1.5 opacity-40 font-mono text-[8px] z-10">

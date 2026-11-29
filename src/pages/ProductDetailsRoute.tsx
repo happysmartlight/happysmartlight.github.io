@@ -24,8 +24,8 @@ const PRODUCT_META: Record<string, { title: string; description: string; image: 
     priceVnd: null,
   },
   hsl4x: {
-    title: "Bộ Điều Khiển ARGB HSL 4X — 4 Cổng, 4.096 LED | HSL",
-    description: "Happy Smart Light 4X: bộ điều khiển ARGB 4 cổng, chip ESP32-S3, tối đa 4.096 LED pixel cho matrix, trống LED, cờ LED sự kiện. Cấp nguồn 5V qua USB Type-C, anten rời.",
+    title: "Bộ Điều Khiển ARGB HSL 4X — 4 Cổng, 8.192 LED | HSL",
+    description: "Happy Smart Light 4X: bộ điều khiển ARGB 4 cổng, chip ESP32-S3, tối đa 8.192 LED pixel cho matrix, trống LED, cờ LED sự kiện. Cấp nguồn 5V qua USB Type-C, anten rời.",
     image: "/img/products/hsl4x/hsl4x-og.jpg",
     name: "Bộ Điều Khiển ARGB Happy Smart Light 4X",
     priceVnd: 930000,

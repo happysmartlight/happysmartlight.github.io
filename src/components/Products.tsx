@@ -47,9 +47,9 @@ export default function Products({ onQuoteRequested, onViewProductDetails }: Pro
       id: "hsl4x",
       name: "Bộ Điều Khiển ARGB Happy Smart Light 4X",
       price: "930.000 VND",
-      description: "Bộ điều khiển ARGB 4 cổng, điều khiển tối đa 4.096 LED pixel. Chuyên dụng cho matrix pixel, trống led matrix, cờ led matrix sự kiện. Chip ESP32-S3 (Flash 8 MB, PSRAM 8 MB), cấp nguồn 5V qua USB Type-C hoặc điểm hàn, anten rời, có lỗ bắt vít.",
+      description: "Bộ điều khiển ARGB 4 cổng, điều khiển tối đa 8.192 LED pixel. Chuyên dụng cho matrix pixel, trống led matrix, cờ led matrix sự kiện. Chip ESP32-S3 (Flash 8 MB, PSRAM 8 MB), cấp nguồn 5V qua USB Type-C hoặc điểm hàn, anten rời, có lỗ bắt vít.",
       features: [
-        "Điều khiển tối đa 4.096 LED pixel, chia cho 4 cổng",
+        "Điều khiển tối đa 8.192 LED pixel, chia cho 4 cổng (trên 1.024 LED một cổng là chế độ Ultra Power HSL)",
         "4 cổng ra LED ARGB độc lập (P15 – P18), tín hiệu ra mức 5V",
         "Mạch chạy 5V; LED 12V / 24V dùng nguồn riêng của LED, nối chung GND",
         "Cầu chì tự phục hồi và diode chống ngược cực cho phần điều khiển, IC chuyển mức Level Shifter tín hiệu ổn định sắc nét",
@@ -57,14 +57,14 @@ export default function Products({ onQuoteRequested, onViewProductDetails }: Pro
       ],
       specs: [
         { label: "Vi xử lý", value: "ESP32-S3 Dual-Core 240MHz" },
-        { label: "Số lượng LED", value: "Tối đa 4.096 LED (mỗi cổng tới 2.048)" },
+        { label: "Số lượng LED", value: "Tối đa 8.192 LED (mỗi cổng tới 2.048)" },
         { label: "Điện áp", value: "DC 5V qua USB Type-C hoặc điểm hàn +5V / GND" },
         { label: "Cổng ra LED", value: "P15, P16 (mặt sau) · P17, P18 (mặt trước)" },
         { label: "Bộ nhớ", value: "Flash 8 MB · PSRAM 8 MB" },
         { label: "Bảo vệ mạch", value: "Cầu chì tự phục hồi 0.5A và diode chống ngược cực cho phần điều khiển" },
       ],
       protocols: ["ARGB HSL Protocol", "xLights DDP", "LedFx Engine", "Art-Net", "E1.31"],
-      badge: "4 Cổng · 4.096 LED",
+      badge: "4 Cổng · 8.192 LED",
       glowColor: "dual",
     },
     {

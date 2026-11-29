@@ -125,7 +125,7 @@ export default function About() {
       icon: LayoutGrid,
       iconColor: "text-slate-300",
       numClass: "text-white",
-      value: 4096,
+      value: 8192,
       decimals: 0,
       suffix: "+",
       label: "Số Điểm LED Độc Lập / Mạch 4X",

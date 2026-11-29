@@ -2,13 +2,13 @@
   "schema": 1,
   "channel": "stable",
   "latest": {
-    "version": "4.2.3",
-    "version_label": "v4.2.3 - November 2026",
+    "version": "4.2.4",
+    "version_label": "v4.2.4 - November 2026",
     "release_date": "2026-11-29",
-    "release_notes": "⚡ Mỗi port LED dùng được tới 2048 LED (trước đây 1024), đặt ở Tab Cấu hình phần cứng:\n- Port dài hơn 1024 LED chạy ở chế độ Ultra Power HSL: chip nóng hơn một chút, cần thiết kế tản nhiệt cho mạch\nhoặc dán miếng nhôm tản nhiệt lên chip ESP32-S3. Port dài cũng chạy chậm hơn (khoảng 21 khung/giây ở 1500 LED,\n15 khung/giây ở 2048 LED). App hiện thông báo ngay khi có port như vậy.\n- Tổng LED cả mạch: 4X 4096 LED, 2X Pro 4096 LED (trước đây 2048), 16X 16 384 LED. Vượt tổng thì app không cho\nlưu, vì mạch sẽ tự bỏ port cuối.\n- Tab Sao chép cấu hình, Tab Vẽ sơ đồ tự do và mạch ảo dùng cùng giới hạn mới.\n🗺 Sơ đồ LED (Tab Vẽ sơ đồ tự do, Tab Tạo sơ đồ LED): hình tròn, hình tự do có khung nhiều ô hơn số LED giờ gửi\nđược lên mạch 4X, 16X, 2X Pro, tới 16 384 ô. Sơ đồ trên 8 192 ô có cảnh báo hiệu ứng nặng chạy chậm; thông báo\nchặn ghi đúng \"ô\" thay vì \"LED\".",
+    "release_notes": "⚡ Mạch 4X dùng đủ 4 port × 2048 = 8192 LED (trước đây tổng tối đa 4096). Cần firmware mạch mới nhất (build\n2611293, cập nhật ở Tab Cấu hình phần cứng). Mạch còn firmware cũ giữ tổng 4096 LED, vì firmware cũ tự bỏ port\ncuối khi tổng vượt 5000.\n- Port dài hơn 1024 LED vẫn chạy ở chế độ Ultra Power HSL: chip nóng hơn một chút, cần thiết kế tản nhiệt cho\nmạch hoặc dán miếng nhôm tản nhiệt lên chip ESP32-S3; port dài chạy chậm hơn (khoảng 15 khung/giây ở 2048 LED).\nApp và trang cài đặt LED của mạch vẫn hiện thông báo này.\n- 2X Pro giữ 4096 LED (2 port × 2048), 16X giữ 16 384 LED.",
     "min_supported_version": "3.5.0",
-    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_Setup_4.2.3.exe",
-    "size": 198961462,
-    "sha256": "ad86cf1e855458f22d2aec05ea519af9272c93ed5192a8310ef9ab39bcce7a6d"
+    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_Setup_4.2.4.exe",
+    "size": 198978294,
+    "sha256": "2bfebd9290d19be0bf7a488fb7fa0d4d4d485410971f8b154076fd7e1d9150f0"
   }
 }

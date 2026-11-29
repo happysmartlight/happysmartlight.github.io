@@ -2,13 +2,13 @@
   "schema": 1,
   "channel": "stable",
   "latest": {
-    "version": "4.2.1",
-    "version_label": "v4.2.1 - November 2026",
-    "release_date": "2026-11-28",
-    "release_notes": "🎬 Tab Timecode — kéo hiệu ứng / bảng màu / preset xuống track:\n- Clip nằm đúng chỗ thả chuột, không còn nhảy về đầu track hay về sát clip đứng trước. Timeline dài thả ở\nphút thứ 3 là clip nằm ở phút thứ 3.\n- Thả sát cuối clip đứng trước (hoặc sát đầu track) thì clip tự dính liền vào đó; thả vào cột tên mạch là\nnối vào cuối hàng.\n- Thả vào khoảng giữa 2 mốc \"T\" còn trống: clip vẫn lấp đầy khoảng đó. Khoảng đã có clip: clip nằm theo chỗ\nthả và không vượt qua mốc \"T\".\n- Clip kế tiếp chắn đường thì clip mới tự ngắn lại cho vừa chỗ trống.",
+    "version": "4.2.2",
+    "version_label": "v4.2.2 - November 2026",
+    "release_date": "2026-11-29",
+    "release_notes": "🌀 Tab Công cụ POI: gậy POI dùng được tới 160 LED mỗi cánh (trước đây tối đa 145). Ô \"Pixel LED\" nhận\n15-160 px. Ảnh vẫn phải vừa dung lượng của mạch: thanh dung lượng báo trước khi gửi, ảnh quá lớn thì app\ngợi ý số pixel vừa.",
     "min_supported_version": "3.5.0",
-    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_Setup_4.2.1.exe",
-    "size": 198889852,
-    "sha256": "182763a6749ebb990ee2bd72697e93af15a5606cd041a822736285ac50fdd724"
+    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_Setup_4.2.2.exe",
+    "size": 198877622,
+    "sha256": "4a80c7c472aa1df643ade606880a5a52f2723c6065569e325c1ad0366026d4a1"
   }
 }

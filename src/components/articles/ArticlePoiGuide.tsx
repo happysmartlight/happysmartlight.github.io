@@ -296,7 +296,7 @@ export default function ArticlePoiGuide() {
           </table>
         </div>
         <p className="text-[11px] text-slate-500">
-          Bảng trên tính theo dung lượng bộ nhớ. Giới hạn thực tế mỗi gậy là <strong className="text-slate-300">59 ảnh POI</strong> (preset ID 1-59) và mỗi file ảnh tối đa <strong className="text-slate-300">63 KB</strong> (~145 pixel). Riêng POI HSL Studio trên mạch 2X Pro firmware build 2611050 trở lên được tới <strong className="text-slate-300">512 KB</strong> mỗi ảnh, đủ cho ảnh 160 × 160 pixel.
+          Bảng trên tính theo dung lượng bộ nhớ. Giới hạn thực tế mỗi gậy là <strong className="text-slate-300">59 ảnh POI</strong> (preset ID 1-59). Mạch 2X Pro firmware build 2611050 trở lên (mức Công cụ POI yêu cầu) nhận mỗi ảnh tới <strong className="text-slate-300">512 KB</strong>, đủ cho ảnh 160 × 160 pixel. Mạch còn firmware cũ chỉ nhận 63 KB mỗi ảnh: hãy cập nhật firmware.
         </p>
       </section>
 

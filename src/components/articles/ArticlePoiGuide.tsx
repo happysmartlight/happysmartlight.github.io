@@ -14,6 +14,7 @@ const STORAGE_TABLE = [
   { pixel: "72 × 72", size: "~15.2 KB", max: "262 ảnh" },
   { pixel: "100 × 100", size: "~29.3 KB", max: "136 ảnh" },
   { pixel: "145 × 145", size: "~61.8 KB", max: "64 ảnh" },
+  { pixel: "160 × 160", size: "~75.1 KB", max: "53 ảnh" },
 ];
 
 
@@ -109,7 +110,7 @@ export default function ArticlePoiGuide() {
               LED chuyên dụng POI
             </h3>
             <p className="text-xs text-slate-400">
-              Tối đa <strong className="text-neon-pink-bright">145 LED cho mỗi mặt</strong> đạo cụ POI. Bắt buộc sử dụng LED tần số cao chuyên dụng.
+              Tối đa <strong className="text-neon-pink-bright">160 LED cho mỗi mặt</strong> đạo cụ POI. Bắt buộc sử dụng LED tần số cao chuyên dụng.
             </p>
             <div className="mt-2 rounded-lg overflow-hidden border border-white/10">
               <ZoomableImage src="/img/post-news/poi/LED.jpg" alt="LED chuyên dụng POI" className="w-full object-cover" onClick={() => openGuidePhoto("/img/post-news/poi/LED.jpg")} />
@@ -295,7 +296,7 @@ export default function ArticlePoiGuide() {
           </table>
         </div>
         <p className="text-[11px] text-slate-500">
-          Bảng trên tính theo dung lượng bộ nhớ. Giới hạn thực tế mỗi gậy là <strong className="text-slate-300">59 ảnh POI</strong> (preset ID 1-59) và mỗi file ảnh tối đa <strong className="text-slate-300">63 KB</strong> (~145 pixel). Riêng POI HSL Studio trên mạch 2X Pro firmware build 2611050 trở lên được tới <strong className="text-slate-300">512 KB</strong> mỗi ảnh.
+          Bảng trên tính theo dung lượng bộ nhớ. Giới hạn thực tế mỗi gậy là <strong className="text-slate-300">59 ảnh POI</strong> (preset ID 1-59) và mỗi file ảnh tối đa <strong className="text-slate-300">63 KB</strong> (~145 pixel). Riêng POI HSL Studio trên mạch 2X Pro firmware build 2611050 trở lên được tới <strong className="text-slate-300">512 KB</strong> mỗi ảnh, đủ cho ảnh 160 × 160 pixel.
         </p>
       </section>
 

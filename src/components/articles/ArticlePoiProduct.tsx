@@ -66,7 +66,7 @@ const FAQS = [
   },
   {
     q: "Giá đạo cụ POI Happy Smart Light là bao nhiêu?",
-    a: "Giá bán thay đổi theo cấu hình LED, số lượng pixel mỗi mặt (tối đa 145 LED/mặt) và thời giá linh kiện tại thời điểm đặt hàng. Liên hệ Happy Smart Light qua hotline/Zalo 0784 140 494 để được tư vấn báo giá chính xác theo nhu cầu biểu diễn.",
+    a: "Giá bán thay đổi theo cấu hình LED, số lượng pixel mỗi mặt (tối đa 160 LED/mặt) và thời giá linh kiện tại thời điểm đặt hàng. Liên hệ Happy Smart Light qua hotline/Zalo 0784 140 494 để được tư vấn báo giá chính xác theo nhu cầu biểu diễn.",
   },
 ];
 
@@ -167,7 +167,7 @@ export default function ArticlePoiProduct() {
           ))}
         </div>
         <p className="text-[11px] text-slate-500">
-          Cấu hình LED tối đa <strong className="text-slate-300">145 LED mỗi mặt</strong> đạo cụ, thiết lập qua phần mềm{" "}
+          Cấu hình LED tối đa <strong className="text-slate-300">160 LED mỗi mặt</strong> đạo cụ, thiết lập qua phần mềm{" "}
           <Link to="/post-news/su-dung-poi-voi-argb-hsl/" className="text-neon-pink-bright hover:underline">
             ARGB HSL Tool
           </Link>; nạp ảnh nhanh bằng app{" "}

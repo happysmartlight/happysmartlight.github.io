@@ -230,7 +230,8 @@ export function createBoardEngine(opts: BoardEngineOptions): BoardEngine {
     const mask = new MeshPhysicalMaterial({ color: "#f4f3ee", roughness: 0.42, clearcoat: 0.35, clearcoatRoughness: 0.4 });
     const silk = new MeshStandardMaterial({ color: "#0b0b0d", roughness: 0.7, metalness: 0, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
     const substrate = new MeshStandardMaterial({ color: "#e9e6da", roughness: 0.8, metalness: 0 });
-    const ledOn = new MeshStandardMaterial({ color: "#3bff7a", emissive: "#22ff66", emissiveIntensity: 5, roughness: 0.4 });
+    const ledColor = config.powerLedColor ?? "#22ff66";
+    const ledOn = new MeshStandardMaterial({ color: ledColor, emissive: ledColor, emissiveIntensity: 5, roughness: 0.4 });
     const old = new Set<Material>();
     const hsl = { h: 0, s: 0, l: 0 };
 

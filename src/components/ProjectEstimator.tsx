@@ -57,7 +57,7 @@ interface NeedOption {
 const NEEDS: NeedOption[] = [
   { id: "poi", label: "Biểu diễn POI / Múa LED", sub: "Gậy, đạo cụ cầm tay, nhóm múa POV", icon: Wand2, accent: "pink" },
   { id: "strip", label: "Dải LED trang trí / Đồng bộ nhạc", sub: "Nhà, quán, sân khấu nhỏ, react audio", icon: Lightbulb, accent: "yellow" },
-  { id: "matrix-event", label: "Ma trận / Trống / Cờ LED sự kiện", sub: "4.000–5.000 pixel, công suất lớn", icon: Grid3x3, accent: "dual" },
+  { id: "matrix-event", label: "Ma trận / Trống / Cờ LED sự kiện", sub: "Tới 4.096 pixel, 4 cổng LED", icon: Grid3x3, accent: "dual" },
   { id: "panel", label: "Panel LED Cabin chuyên nghiệp", sub: "Tấm panel/cabin, màn hình LED", icon: MonitorPlay, accent: "blue" },
 ];
 
@@ -86,14 +86,14 @@ function recommend(need: NeedId, scale: Scale): Recommendation {
         accent: "pink",
       };
     case "strip": {
-      // Dải LED lớn -> nâng cấp lên 4X để chịu dòng & số pixel cao.
+      // Dải LED lớn -> nâng cấp lên 4X để có 4 cổng & số pixel cao.
       const big = scale === "large";
       return {
         mainId: big ? "hsl4x" : "hsl2x-pro",
         comboIds: big ? ["hsl4x"] : ["hsl2x-pro"],
         heading: big ? "Combo Dải LED Công Suất Lớn" : "Combo Dải LED Trang Trí",
         note: big
-          ? "Dải LED dài/nhiều điểm sáng — dùng bộ 4X chịu dòng tới 30A, kèm nguồn công suất lớn."
+          ? "Dải LED dài/nhiều điểm sáng — dùng bộ 4X 4 cổng, tới 4.096 LED, kèm nguồn công suất lớn cho LED."
           : "Dải LED vừa phải — bộ 2X PRO đồng bộ nhạc (LedFx/xLights), 2 cổng ARGB độc lập.",
         accessories: [
           big ? "Nguồn 5V công suất lớn (theo tổng pixel)" : "Nguồn 5V theo chiều dài dải",
@@ -108,8 +108,8 @@ function recommend(need: NeedId, scale: Scale): Recommendation {
         mainId: "hsl4x",
         comboIds: ["hsl4x"],
         heading: "Combo Sự Kiện Công Suất Cao",
-        note: "Trống/cờ/ma trận LED sự kiện — bộ 4X tối ưu 4.000–5.000 pixel, 4 cổng ra độc lập, khe ETH & SD.",
-        accessories: ["Nguồn công suất lớn 5V/12V/24V", "Module ETH + thẻ nhớ SD", "Cầu đấu đồng gánh tải tới 30A"],
+        note: "Trống/cờ/ma trận LED sự kiện — bộ 4X điều khiển tới 4.096 pixel, 4 cổng ra độc lập.",
+        accessories: ["Nguồn công suất lớn cho LED (LED 12V/24V dùng nguồn riêng)", "Anten rời tầm xa", "Tiêm nguồn (power injection) cho mảng LED lớn"],
         accent: "dual",
       };
     case "panel":

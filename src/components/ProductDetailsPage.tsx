@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, lazy, Suspense } from "react";
-import { ArrowLeft, Cpu, Columns, Layers, Radio, Sliders, Play, Check, Sparkles, Battery, Monitor, Code, Settings, AlertTriangle, Hammer, Zap, Wifi, Eye, X, ZoomIn, ZoomOut, ChevronLeft, ChevronRight, RotateCcw, Share2, Rotate3d, Loader2 } from "lucide-react";
+import { ArrowLeft, Cpu, Layers, Radio, Sliders, Play, Check, Sparkles, Battery, Monitor, Code, Settings, AlertTriangle, Hammer, Zap, Wifi, Eye, X, ZoomIn, ZoomOut, ChevronLeft, ChevronRight, RotateCcw, Share2, Rotate3d, Loader2 } from "lucide-react";
 import { motion } from "motion/react";
 import { discountPercent } from "../price";
 
@@ -14,7 +14,7 @@ interface ProductDetailsPageProps {
 }
 
 /** Sản phẩm có mô hình 3D (khớp trường `model3d` bên dưới). */
-const PRODUCTS_WITH_3D = new Set(["hsl2x-pro"]);
+const PRODUCTS_WITH_3D = new Set(["hsl2x-pro", "hsl4x"]);
 
 export default function ProductDetailsPage({ productId, onBack, onQuoteRequested, onNavigateToProduct }: ProductDetailsPageProps) {
   const [activeView, setActiveView] = useState<"product" | "model3d" | "wiring">("product");
@@ -187,8 +187,8 @@ export default function ProductDetailsPage({ productId, onBack, onQuoteRequested
       wiringDiagrams: [
         { label: "Sơ đồ chân (Pinout)", url: "/img/products/hsl2x-pro/pinout_diagram.svg" },
         { label: "Kết nối 2 cổng ARGB", url: "/img/products/hsl2x-pro/wiring_standard.svg" },
-        { label: "Kết nối LED 5V", url: "/img/controller-chip/strip_led_5v.png" },
-        { label: "Kết nối LED 12V (Chung GND)", url: "/img/controller-chip/ket-noi-5v-12v.png" }
+        { label: "Nguồn cho LED 5V", url: "/img/products/hsl2x-pro/hsl2x-power-5v.webp" },
+        { label: "Nguồn cho LED 12V / 24V", url: "/img/products/hsl2x-pro/hsl2x-power-12v.webp" }
       ]
     },
     matrix: {
@@ -257,113 +257,114 @@ export default function ProductDetailsPage({ productId, onBack, onQuoteRequested
     hsl4x: {
       name: "Bộ Điều Khiển ARGB Happy Smart Light 4X",
       price: "930.000 VND",
-      tagline: "Bộ điều khiển ARGB công suất lớn gánh tải pixel matrix, trống led matrix, cờ led matrix sự kiện",
-      description: "Được thiết kế chuyên biệt chịu dòng cực lớn gánh tải các công trình LED chạy luồng phức tạp như Trống LED matrix, Cờ LED matrix sự kiện hay các mảng matrix pixel lớn. Được trang bị 4 cổng ra ARGB tích hợp diode cách ly chống dội ngược dòng và vi mạch Level Shifter nâng điện áp tín hiệu, thiết bị đảm bảo tín hiệu luôn ổn định, sắc nét và cực kỳ bền bỉ. Phiên bản mới nâng cấp X2 dung lượng bộ nhớ cho phép lưu trữ visual dài hơn, bổ sung vị trí hàn nút bấm riêng dễ thao tác, đồng thời hỗ trợ gắn thêm module Ethernet (ETH) và module thẻ nhớ SD để mở rộng kết nối và bộ nhớ.",
-      badge: "Công Suất Cực Cao",
+      tagline: "Bộ điều khiển ARGB 4 cổng, tới 4.096 LED cho pixel matrix, trống led matrix, cờ led matrix sự kiện",
+      description: "Bộ điều khiển 4 cổng LED dành cho các công trình nhiều điểm sáng như Trống LED matrix, Cờ LED matrix sự kiện hay các mảng matrix pixel lớn. Mạch dùng chip ESP32-S3 (Flash 8 MB, PSRAM 8 MB), điều khiển tối đa 4.096 LED chia cho 4 cổng P15 – P18. Mỗi cổng có IC chuyển mức nâng tín hiệu lên 5V và điện trở nối tiếp 100 Ohm, giúp tín hiệu ổn định, sắc nét. Mạch cấp nguồn 5V qua USB Type-C hoặc điểm hàn, có cổng anten rời và lỗ bắt vít để gắn cố định.",
+      badge: "4 Cổng · 4.096 LED",
       glowColor: "purple",
       heroSpecs: [
-        { label: "Điện áp hoạt động", value: "Mạch chạy mức 5V, điều khiển LED đa dải DC 5V / 12V / 24V / 48V" },
-        { label: "Số lượng LED điều khiển", value: "Tối ưu vận hành 4.000 - 5.000 LED pixel" },
-        { label: "Mạch ra an toàn", value: "4 cổng ra ARGB có diode chống dội ngược dòng" },
-        { label: "Chống đấu nhầm cực", value: "Bảo vệ chống chập nguồn khi đấu nhầm cực âm/dương" },
-        { label: "IC chuyển mức logic", value: "Level Shifter 3.3V lên 5V vuông vắn ổn định" },
-        { label: "Gánh tải tối đa", value: "Cầu đấu đồng khối mạ niken gánh tới 30A liên tục" },
-        { label: "Giám sát nhiệt độ", value: "Firmware mới báo nhiệt độ hoạt động của mạch theo thời gian thực" },
-        { label: "Bộ nhớ lưu visual", value: "Nâng cấp X2 dung lượng, lưu trữ kịch bản visual dài hơn" },
-        { label: "Khe cắm mở rộng", value: "Hỗ trợ gắn thêm module Ethernet (ETH) & module thẻ nhớ SD" }
+        { label: "Vi điều khiển", value: "ESP32-S3 Dual Core LX7 240MHz · Flash 8 MB · PSRAM 8 MB" },
+        { label: "Số lượng LED điều khiển", value: "Tối đa 4.096 LED, chia cho 4 cổng (1.024 LED mỗi cổng)" },
+        { label: "Cổng ra LED", value: "4 cổng độc lập: P15, P16 (mặt sau) và P17, P18 (mặt trước), tín hiệu ra mức 5V" },
+        { label: "Điện áp hoạt động", value: "DC 5V qua USB Type-C hoặc điểm hàn +5V / GND" },
+        { label: "LED 12V / 24V", value: "Dùng nguồn riêng của LED; mạch chỉ nối dây tín hiệu và GND" },
+        { label: "IC chuyển mức logic", value: "Level Shifter 3.3V lên 5V, điện trở nối tiếp 100 Ohm mỗi cổng" },
+        { label: "Bảo vệ phần điều khiển", value: "Cầu chì tự phục hồi 0.5A và diode chống ngược cực" },
+        { label: "Giám sát nhiệt độ", value: "Firmware báo nhiệt độ chip theo thời gian thực" },
+        { label: "Lắp đặt", value: "Lỗ bắt vít M2, cổng anten rời IPEX, kích thước 41,6 × 29,6 mm" }
       ],
       fullSpecs: [
         {
           category: "Thông số Nguồn & Điện áp",
           list: [
-            { label: "Mạch logic 5V, LED đa dải áp", value: "Mạch hoạt động ở mức 5V, điều khiển được LED ở nhiều dải điện áp DC khác nhau: 5V / 12V / 24V / 48V" },
-            { label: "Số lượng LED điều khiển", value: "Tối ưu vận hành mượt mà 4.000 - 5.000 LED pixel" },
-            { label: "Khả năng chịu tải", value: "Mạch đồng dày chịu tải lớn, gá đồng chịu dòng tải lên tới 30A" },
-            { label: "Chống chập nguồn đấu nhầm cực", value: "Mạch bảo vệ chống chập nguồn khi đấu nhầm cực âm/dương, kết hợp diode chống cắm ngược cực và cầu chì thông minh" }
+            { label: "Nguồn cấp cho mạch", value: "DC 5V qua cổng USB Type-C hoặc hàn vào điểm +5V / GND. Mặt sau có thêm hai điểm hàn nguồn lớn +5V và GND." },
+            { label: "Không quá 5V vào điểm +5V", value: "Điểm +5V nối thẳng với phần điều khiển và cổng USB. LED 12V / 24V phải dùng nguồn riêng của LED, chỉ nối dây tín hiệu và GND về mạch." },
+            { label: "Dải LED dài, nhiều bóng", value: "Cấp nguồn riêng cho LED theo tổng số bóng và luôn nối chung GND với mạch." },
+            { label: "Bảo vệ phần điều khiển", value: "Cầu chì tự phục hồi 0.5A và diode chống ngược cực bảo vệ nhánh điều khiển. Ngắt nguồn ngoài trước khi cắm USB." }
           ]
         },
         {
-          category: "Cổng ra & Bảo vệ tín hiệu",
+          category: "Cổng ra & Tín hiệu",
           list: [
-            { label: "Diode chống dội ngược dòng", value: "Trang bị diode chống dội ngược dòng điện cảm ứng từ cuộn LED công suất lớn về MCU" },
-            { label: "Level Shifter IC chuyên dụng", value: "Nâng mức tín hiệu lên 5V công nghiệp chuẩn chỉnh trên cả 4 cổng độc lập" },
+            { label: "4 cổng LED độc lập", value: "P15, P16 ở mặt sau; P17, P18 ở mặt trước. Mỗi mặt có đủ điểm hàn +5V và GND." },
+            { label: "Level Shifter IC chuyên dụng", value: "Nâng tín hiệu từ 3.3V lên mức 5V trên cả 4 cổng, kèm điện trở nối tiếp 100 Ohm hạn chế sóng phản xạ." },
+            { label: "Loại LED hỗ trợ", value: "LED 3 dây WS2812B, WS2811, SK6812 (4 cổng). LED 4 dây SK9822, APA102 (2 cổng: P15 dữ liệu + P16 xung nhịp, P17 dữ liệu + P18 xung nhịp)." },
             { label: "Ứng dụng thi công chuyên biệt", value: "Chuyên dụng thi công Trống LED Matrix, Cờ LED Matrix, các dự án Pixel Matrix mật độ dày" }
           ]
         },
         {
-          category: "Bộ nhớ & Khả năng mở rộng (Bản nâng cấp)",
+          category: "Bộ nhớ, Kết nối & Lắp đặt",
           list: [
-            { label: "Bộ nhớ visual X2", value: "Dung lượng lưu trữ tăng gấp đôi, chứa được kịch bản hiệu ứng/visual dài hơn ngay trên thiết bị" },
-            { label: "Module Ethernet (ETH) tùy chọn", value: "Khe cắm gắn thêm module mạng LAN có dây cho kết nối ổn định, độ trễ thấp khi trình chiếu sự kiện lớn" },
-            { label: "Module thẻ nhớ SD tùy chọn", value: "Khe gắn thêm module thẻ nhớ SD để mở rộng dung lượng lưu trữ visual offline" },
-            { label: "Vị trí hàn nút bấm riêng", value: "Pad hàn nút nhấn bố trí độc lập, gọn gàng và dễ thao tác hàn, thuận tiện tùy biến" },
-            { label: "Giám sát nhiệt độ (firmware mới)", value: "Phiên bản phần mềm mới của mạch báo nhiệt độ hoạt động theo thời gian thực, giúp theo dõi và vận hành an toàn" }
+            { label: "Bộ nhớ", value: "Flash 8 MB và PSRAM 8 MB, lưu preset, hình ảnh và kịch bản hiệu ứng ngay trên thiết bị" },
+            { label: "Wi-Fi & anten rời", value: "Wi-Fi 2.4GHz, cổng anten rời IPEX cho sóng xa và ổn định" },
+            { label: "Cài đặt lần đầu", value: "Mạch mới tự phát Wi-Fi ARGB-AP, mở địa chỉ 4.3.2.1 để nhập Wi-Fi; hoặc gửi Wi-Fi qua USB bằng Tool ARGB HSL" },
+            { label: "Nút bấm", value: "Nút BTN và RST ở mặt trước. Giữ BTN hơn 5 giây rồi thả để mạch phát lại Wi-Fi ARGB-AP; giữ hơn 10 giây mạch xoá sạch cài đặt." },
+            { label: "Giám sát nhiệt độ", value: "Firmware báo nhiệt độ chip theo thời gian thực, giúp theo dõi và vận hành an toàn" },
+            { label: "Lắp đặt", value: "PCB 4 lớp 41,6 × 29,6 mm, có lỗ bắt vít M2 để gắn cố định" }
           ]
         }
       ],
       architectures: [
-        "Sơ đồ chân ra: GND | D1-D4 (4 cổng dữ liệu ARGB độc lập) | VCC (LED đa dải +5V / +12V / +24V / +48V)",
-        "Bảo vệ dòng ngược: Diode chống ngược cực nguồn, chống chập nguồn khi đấu nhầm cực và mạch xả tải an toàn tránh chập cháy",
-        "Mở rộng: Khe cắm module ETH (Ethernet) & module thẻ nhớ SD, kèm pad hàn nút bấm riêng dễ thao tác"
+        "Sơ đồ chân ra: mặt trước +5V | P17 | P18 | GND · mặt sau +5V | P15 | P16 | GND",
+        "Nguồn: USB Type-C hoặc điểm hàn +5V / GND (5V). Cầu chì tự phục hồi 0.5A và diode chống ngược cực cho phần điều khiển",
+        "Tín hiệu: IC chuyển mức 3.3V lên 5V, điện trở nối tiếp 100 Ohm trên cả 4 cổng"
       ],
       technicalPoints: [
         {
-          title: "4 Cổng Ra Chống Dội Ngược",
-          desc: "Tăng cường bảo vệ vi xử lý trước hiện tượng dòng điện cảm ứng dội ngược từ các cuộn LED công suất lớn, tránh chập cháy.",
+          title: "4 Cổng LED Độc Lập",
+          desc: "Bốn cổng P15 – P18 chạy riêng từng nhánh LED, mỗi cổng tới 1.024 bóng, tổng 4.096 LED. Điểm hàn bố trí ở cả hai mặt bo để đi dây gọn.",
           icon: "cpu"
         },
         {
           title: "IC Chuyển Mức Level Shifter",
-          desc: "Đảm bảo tín hiệu logic xung 5V vuông vức chuẩn công nghiệp trên cả 4 cổng ra, giúp LED pixel chạy ổn định không bị nhiễu hay chớp sai màu.",
+          desc: "Tín hiệu ra mức 5V trên cả 4 cổng, kèm điện trở nối tiếp 100 Ohm, giúp LED pixel chạy ổn định, hạn chế nhiễu và chớp sai màu.",
           icon: "code"
         },
         {
-          title: "Chịu Dòng Tải Cực Cao",
-          desc: "Mạch đồng dày chịu tải lớn kết hợp với cầu đấu chịu dòng cao giúp thiết bị gánh được lượng bóng LED matrix khổng lồ mà không bị nóng hay sụt áp.",
+          title: "LED 3 Dây Và LED 4 Dây",
+          desc: "Dùng được WS2812B, WS2811, SK6812 trên cả 4 cổng. Với LED 4 dây như SK9822, mạch chạy 2 cổng: P15 dữ liệu + P16 xung nhịp, P17 dữ liệu + P18 xung nhịp.",
           icon: "layers"
         },
         {
-          title: "Bộ Nhớ X2 & Khe Mở Rộng",
-          desc: "Bản nâng cấp gấp đôi bộ nhớ để lưu visual dài hơn, đồng thời mở thêm khe cắm module Ethernet (ETH) và module thẻ nhớ SD, kèm vị trí hàn nút bấm riêng dễ thao tác.",
+          title: "ESP32-S3, Flash 8 MB, PSRAM 8 MB",
+          desc: "Chip hai nhân 240MHz với bộ nhớ lớn để lưu preset, hình ảnh và kịch bản hiệu ứng ngay trên mạch.",
           icon: "database"
         },
         {
-          title: "Điện Áp Đa Dải & Chống Đấu Nhầm Cực",
-          desc: "Mạch chạy ở mức logic 5V nhưng điều khiển được LED ở nhiều dải điện áp DC (5V/12V/24V/48V), tối ưu cho 4.000-5.000 LED pixel. Tích hợp bảo vệ chống chập nguồn khi đấu nhầm cực.",
+          title: "Nguồn 5V, LED 12V/24V Dùng Nguồn Riêng",
+          desc: "Mạch chạy 5V qua USB Type-C hoặc điểm hàn. Với LED 12V / 24V, cấp nguồn riêng cho LED và chỉ nối tín hiệu cùng GND về mạch; không đưa quá 5V vào điểm +5V.",
           icon: "settings"
         },
         {
           title: "Giám Sát Nhiệt Độ Thời Gian Thực",
-          desc: "Phiên bản phần mềm mới của mạch báo nhiệt độ hoạt động theo thời gian thực, giúp theo dõi tình trạng vận hành và đảm bảo an toàn cho công trình.",
+          desc: "Firmware của mạch báo nhiệt độ chip theo thời gian thực, giúp theo dõi tình trạng vận hành và đảm bảo an toàn cho công trình.",
           icon: "radio"
         }
       ],
       connectionSteps: [
-        { step: "01", title: "Cấp Nguồn Công Suất Lớn", desc: "Sử dụng nguồn DC 5V-24V chất lượng tốt gá vào cầu đấu chịu tải. Đảm bảo dây nguồn đủ tiết diện lớn để tránh tổn hao điện áp." },
-        { step: "02", title: "Đấu Nối 4 Cổng LED", desc: "Hàn dây tín hiệu từ các mảng matrix, trống led hoặc cờ led vào các cổng từ D1 đến D4. Mỗi cổng có thể chạy độc lập các nhánh khác nhau." },
-        { step: "03", title: "Cấu Hình Qua App", desc: "Quét thiết bị qua Bluetooth, nạp Wifi và phân chia số lượng bóng LED (Pixel Count) trên mỗi cổng thông qua giao diện quản trị web/app." },
+        { step: "01", title: "Cấp Nguồn 5V Cho Mạch", desc: "Cấp DC 5V qua cổng USB Type-C, hoặc hàn dây nguồn vào điểm +5V và GND. Dải LED dài thì cấp nguồn riêng cho LED và nối chung GND." },
+        { step: "02", title: "Đấu Nối 4 Cổng LED", desc: "Hàn dây tín hiệu từ các mảng matrix, trống led hoặc cờ led vào các điểm P15 – P18. Mỗi cổng chạy độc lập một nhánh LED." },
+        { step: "03", title: "Kết Nối Wi-Fi & Cấu Hình", desc: "Mạch mới tự phát Wi-Fi ARGB-AP: kết nối rồi mở 4.3.2.1 để nhập Wi-Fi. Sau đó mở Tool ARGB HSL, Tab Cấu hình phần cứng, chọn loại LED, chân và số LED cho từng port." },
         { step: "04", title: "Đồng Bộ Trình Chiếu", desc: "Kết nối xLights hoặc LedFx để đồng bộ dữ liệu trình chiếu mượt mà trực quan hoặc chạy kịch bản offline lập trình sẵn." }
       ],
       changelog: [
-        "v4.1.0-release: Nâng cấp X2 bộ nhớ lưu visual dài hơn, thêm vị trí hàn nút bấm riêng, hỗ trợ module ETH & module thẻ nhớ SD, firmware mới báo nhiệt độ hoạt động và chống chập nguồn khi đấu nhầm cực.",
-        "v4.0.0-release: Phiên bản 4 cổng chuyên dụng cho Matrix & Sự kiện, tích hợp diode chống dội ngược dòng.",
-        "v3.0.0-design: Bản thử nghiệm phần cứng chịu tải 30A liên tục an toàn"
+        "ARGB IPEX V2.0: chip ESP32-S3 (Flash 8 MB, PSRAM 8 MB), 4 cổng LED P15 – P18, USB Type-C, cổng anten rời IPEX, lỗ bắt vít.",
+        "Firmware: báo nhiệt độ chip theo thời gian thực."
       ],
       images: [
-        "/img/products/hsl4x/ARGB_HSL_4.png",
-        "/img/products/hsl4x/ARGB_HSL_5.png",
-        "/img/products/hsl4x/ARGB_HSL_TOP.png",
-        "/img/products/hsl4x/ARGB_HSL_BOTTOM.png",
-        "/img/products/hsl4x/ARGB_HSL_2.png",
-        "/img/products/hsl4x/ARGB_HSL_3.png"
+        "/img/products/hsl4x/hsl4x-3d-hero.webp",
+        "/img/products/hsl4x/hsl4x-3d-side.webp",
+        "/img/products/hsl4x/hsl4x-3d-top.webp",
+        "/img/products/hsl4x/hsl4x-3d-bottom.webp",
+        "/img/products/hsl4x/hsl4x-3d-pads.webp",
+        "/img/products/hsl4x/hsl4x-3d-back.webp"
       ],
+      model3d: "hsl4x",
       wiringDiagrams: [
-        { label: "Sơ đồ chân (Pinout)", url: "/img/products/hsl4x/pinout_diagram.svg" },
-        { label: "Kết nối 4 cổng ARGB", url: "/img/products/hsl4x/wiring_standard.svg" },
-        { label: "Kết nối 2 cổng SPI", url: "/img/products/hsl4x/wiring_spi.svg" },
-        { label: "Kết nối LED 5V", url: "/img/controller-chip/strip_led_5v.png" },
-        { label: "Kết nối LED 12V (Hạ áp)", url: "/img/controller-chip/strip_led_12v.png" },
-        { label: "Kết nối LED 12V (Chung GND)", url: "/img/controller-chip/ket-noi-5v-12v.png" }
+        { label: "Sơ đồ chân (Pinout)", url: "/img/products/hsl4x/hsl4x-pinout.webp" },
+        { label: "Kết nối 4 cổng ARGB", url: "/img/products/hsl4x/hsl4x-wiring-4port.webp" },
+        { label: "Kết nối LED 4 dây (SPI)", url: "/img/products/hsl4x/hsl4x-wiring-spi.webp" },
+        { label: "Nguồn cho LED 5V", url: "/img/products/hsl4x/hsl4x-power-5v.webp" },
+        { label: "Nguồn cho LED 12V / 24V", url: "/img/products/hsl4x/hsl4x-power-12v.webp" }
       ]
     },
     poi: {
@@ -1234,21 +1235,21 @@ export default function ProductDetailsPage({ productId, onBack, onQuoteRequested
           </div>
         </div>
 
-        {/* Detailed Connection Guide (5V & 12V LED strips) */}
+        {/* Hướng dẫn cấp nguồn cho dải LED 5V và 12V / 24V (sơ đồ dựng từ mô hình 3D của bo) */}
         {productId === "hsl4x" && (
           <div className="p-6 sm:p-8 bg-glass border border-white/10 rounded-3xl mb-16 space-y-8" id="detail-voltage-wiring-guide">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/5 pb-4">
               <h3 className="font-display font-bold text-lg sm:text-xl text-white flex items-center">
                 <Zap className="w-5 h-5 text-yellow-400 mr-3 animate-pulse" />
-                Hướng Dẫn Đấu Nối Nguồn Chi Tiết (LED 5V & 12V)
+                Hướng Dẫn Cấp Nguồn Cho LED 5V Và LED 12V / 24V
               </h3>
               <span className="text-[10px] font-mono bg-purple-500/20 text-purple-300 border border-purple-500/30 px-3 py-1 rounded-full uppercase tracking-wider self-start md:self-auto">
-                Điện Áp Đa Dải
+                Mạch Chạy 5V
               </span>
             </div>
 
             <p className="font-sans text-xs text-slate-400 leading-relaxed max-w-3xl font-light">
-              Mạch điều khiển ARGB LED có khả năng hỗ trợ cả dải đèn LED ARGB <strong className="text-white">5V</strong> và <strong className="text-white">12V</strong>. Tùy thuộc vào loại dải LED của bạn, hãy làm theo hướng dẫn đấu nối tương ứng dưới đây để đảm bảo an toàn phần cứng và tín hiệu truyền tải luôn ổn định.
+              Mạch HSL 4X chạy điện <strong className="text-white">5V</strong>. Dải LED 5V dùng chung nguồn với mạch; dải LED <strong className="text-white">12V / 24V</strong> lấy điện từ nguồn riêng của LED, mạch chỉ nối dây tín hiệu và GND. Làm theo sơ đồ tương ứng dưới đây.
             </p>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -1260,31 +1261,33 @@ export default function ProductDetailsPage({ productId, onBack, onQuoteRequested
                       <Check className="w-4 h-4" />
                     </div>
                     <h4 className="font-display font-bold text-sm text-white uppercase tracking-wide">
-                      Kết Nối Mạch Với Dãy LED 5V
+                      Dải LED 5V: Dùng Chung Nguồn Với Mạch
                     </h4>
                   </div>
-                  
-                  <p className="font-sans text-xs text-slate-400 mb-4 font-light leading-relaxed">
-                    Khi sử dụng dãy <strong className="text-white">LED 5V</strong>, quá trình đấu nối rất đơn giản vì nguồn cung cấp và điều khiển chỉ cần một loại điện áp 5V.
-                  </p>
 
                   <ul className="space-y-3 font-sans text-xs text-slate-400 font-light mb-6">
                     <li className="flex items-start">
                       <span className="text-emerald-400 font-mono font-bold mr-2">1.</span>
                       <span>
-                        <strong className="text-slate-200">Nguồn điện:</strong> Cấp nguồn <strong className="text-white">5V DC</strong> với dòng từ <strong className="text-white">1A đến 10A</strong> tùy vào tổng số lượng LED được sử dụng. Đảm bảo kết nối chân <strong className="text-white">VIN</strong> trên bo mạch nối với cực dương (+) của nguồn 5V (<strong className="text-white">V+/5V</strong>), chân <strong className="text-white">GND</strong> nối với cực âm (-) của nguồn 5V (<strong className="text-white">GND</strong>).
+                        <strong className="text-slate-200">Nguồn điện:</strong> Dùng nguồn <strong className="text-white">DC 5V</strong> có dòng đủ cho tổng số bóng LED. Cực dương nối vào điểm <strong className="text-white">+5V</strong> của mạch và dây +5V của dải LED, cực âm nối vào <strong className="text-white">GND</strong>.
                       </span>
                     </li>
                     <li className="flex items-start">
                       <span className="text-emerald-400 font-mono font-bold mr-2">2.</span>
                       <span>
-                        <strong className="text-slate-200">VLED chung:</strong> Vì bo mạch và dãy LED cùng sử dụng nguồn 5V, kết nối trực tiếp chân <strong className="text-white">VLED</strong> trên bo mạch với chân <strong className="text-white">V+/5V</strong> của nguồn điện để dùng chung cho cả bo mạch và dải LED.
+                        <strong className="text-slate-200">Cấp cho mạch:</strong> Hàn vào điểm <strong className="text-white">+5V / GND</strong>, hoặc cắm cổng USB Type-C. Ngắt nguồn ngoài trước khi cắm USB.
                       </span>
                     </li>
                     <li className="flex items-start">
                       <span className="text-emerald-400 font-mono font-bold mr-2">3.</span>
                       <span>
-                        <strong className="text-slate-200">Dữ liệu điều khiển:</strong> Đấu nối dây <strong className="text-white">DATA</strong> từ cổng ra của bo mạch tới chân <strong className="text-white">DATA IN</strong> của dãy LED để truyền tín hiệu điều khiển.
+                        <strong className="text-slate-200">Dữ liệu điều khiển:</strong> Hàn dây <strong className="text-white">DATA (DIN)</strong> của dải LED vào một trong các điểm <strong className="text-white">P15 – P18</strong>.
+                      </span>
+                    </li>
+                    <li className="flex items-start">
+                      <span className="text-emerald-400 font-mono font-bold mr-2">4.</span>
+                      <span>
+                        <strong className="text-slate-200">Dải LED dài:</strong> Đưa nguồn 5V thẳng từ bộ nguồn tới dải LED, bơm thêm nguồn ở cuối dải, và luôn nối chung GND với mạch.
                       </span>
                     </li>
                   </ul>
@@ -1296,9 +1299,11 @@ export default function ProductDetailsPage({ productId, onBack, onQuoteRequested
                     setSelectedWiringIndex(3);
                     setIsZoomed(true);
                   }}>
-                    <img 
-                      src="/img/controller-chip/strip_led_5v.png" 
-                      alt="Sơ đồ kết nối LED 5V" 
+                    <img
+                      src="/img/products/hsl4x/hsl4x-power-5v.webp"
+                      alt="Sơ đồ cấp nguồn cho dải LED 5V với mạch HSL 4X"
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-auto object-cover rounded-lg group-hover:scale-[1.02] transition-transform duration-300"
                     />
                     <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-300">
@@ -1310,45 +1315,47 @@ export default function ProductDetailsPage({ productId, onBack, onQuoteRequested
                 </div>
               </div>
 
-              {/* Phương án 2: LED 12V */}
+              {/* Phương án 2: LED 12V / 24V */}
               <div className="p-6 rounded-2xl bg-slate-900/30 border border-white/5 flex flex-col justify-between hover:border-yellow-500/20 transition-all duration-300">
                 <div>
                   <div className="flex items-center space-x-2.5 mb-4">
                     <div className="p-2 rounded-lg bg-yellow-500/10 border border-yellow-500/20 text-yellow-400">
-                      <Zap className="w-4 h-4 animate-pulse" />
+                      <Zap className="w-4 h-4" />
                     </div>
                     <h4 className="font-display font-bold text-sm text-white uppercase tracking-wide">
-                      Kết Nối Mạch Với Dãy LED 12V
+                      Dải LED 12V / 24V: Nguồn Riêng Cho LED
                     </h4>
                   </div>
-                  
-                  <p className="font-sans text-xs text-slate-400 mb-4 font-light leading-relaxed">
-                    Đối với dãy <strong className="text-white">LED 12V</strong>, cần đảm bảo cực âm <strong className="text-white">GND</strong> của nguồn điều khiển và <strong className="text-white">GND</strong> của dãy LED phải được nối chung.
-                  </p>
 
                   <ul className="space-y-3 font-sans text-xs text-slate-400 font-light mb-6">
                     <li className="flex items-start">
                       <span className="text-yellow-400 font-mono font-bold mr-2">1.</span>
                       <span>
-                        <strong className="text-slate-200">Sử dụng mạch giảm áp (12V xuống 5V):</strong> Cấp nguồn 5V cho bo mạch điều khiển thông qua chân <strong className="text-white">VIN</strong> và <strong className="text-white">GND</strong>. Đầu vào của mạch giảm áp kết nối với nguồn 12V.
+                        <strong className="text-slate-200">Nguồn của dải LED:</strong> Dải LED lấy điện trực tiếp từ nguồn <strong className="text-white">12V / 24V</strong>.
                       </span>
                     </li>
                     <li className="flex items-start">
                       <span className="text-yellow-400 font-mono font-bold mr-2">2.</span>
                       <span>
-                        <strong className="text-slate-200">Nguồn điện dãy LED:</strong> Dãy LED 12V được cấp điện trực tiếp từ nguồn 12V. Chân <strong className="text-white">VLED</strong> trên bo mạch ARGB HSL để trống (<strong className="text-yellow-500 font-semibold">KHÔNG KẾT NỐI</strong>).
+                        <strong className="text-slate-200">Nguồn của mạch:</strong> Mạch vẫn cần 5V: dùng <strong className="text-white">mạch hạ áp</strong> (12V / 24V xuống 5V) nối vào điểm <strong className="text-white">+5V</strong>, hoặc cấp riêng qua cổng USB Type-C.
                       </span>
                     </li>
                     <li className="flex items-start">
                       <span className="text-yellow-400 font-mono font-bold mr-2">3.</span>
                       <span>
-                        <strong className="text-slate-200">Kết nối chung GND (Rất quan trọng):</strong> GND của nguồn 12V, GND của mạch giảm áp, GND của bo mạch điều khiển, và GND của dãy LED đều phải được nối chung với nhau.
+                        <strong className="text-slate-200">Không nối 12V / 24V vào điểm +5V:</strong> điểm +5V chỉ nhận 5V (<strong className="text-red-400">KHÔNG KẾT NỐI</strong> dây nguồn 12V / 24V vào mạch).
                       </span>
                     </li>
                     <li className="flex items-start">
                       <span className="text-yellow-400 font-mono font-bold mr-2">4.</span>
                       <span>
-                        <strong className="text-slate-200">Dữ liệu điều khiển:</strong> Kết nối dây <strong className="text-white">DATA</strong> từ cổng ra của bo mạch tới chân <strong className="text-white">DATA IN</strong> của dãy LED.
+                        <strong className="text-slate-200">Nối chung GND (Rất quan trọng):</strong> GND của nguồn LED, mạch hạ áp, mạch điều khiển và dải LED phải được nối chung với nhau.
+                      </span>
+                    </li>
+                    <li className="flex items-start">
+                      <span className="text-yellow-400 font-mono font-bold mr-2">5.</span>
+                      <span>
+                        <strong className="text-slate-200">Dữ liệu điều khiển:</strong> Hàn dây <strong className="text-white">DATA (DIN)</strong> của dải LED vào một trong các điểm <strong className="text-white">P15 – P18</strong>.
                       </span>
                     </li>
                   </ul>
@@ -1360,14 +1367,16 @@ export default function ProductDetailsPage({ productId, onBack, onQuoteRequested
                     setSelectedWiringIndex(4);
                     setIsZoomed(true);
                   }}>
-                    <img 
-                      src="/img/controller-chip/strip_led_12v.png" 
-                      alt="Sơ đồ 12V dùng mạch giảm áp" 
+                    <img
+                      src="/img/products/hsl4x/hsl4x-power-12v.webp"
+                      alt="Sơ đồ cấp nguồn cho dải LED 12V / 24V với mạch HSL 4X"
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-auto object-cover rounded-lg group-hover:scale-[1.02] transition-transform duration-300"
                     />
                     <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-300">
                       <span className="text-xs font-mono text-white bg-black/80 px-3 py-1.5 rounded-lg border border-white/10 flex items-center">
-                        <ZoomIn className="w-3.5 h-3.5 mr-1.5" /> Phóng to sơ đồ hạ áp
+                        <ZoomIn className="w-3.5 h-3.5 mr-1.5" /> Phóng to sơ đồ
                       </span>
                     </div>
                   </div>
@@ -1375,7 +1384,7 @@ export default function ProductDetailsPage({ productId, onBack, onQuoteRequested
               </div>
             </div>
 
-            {/* Lưu ý kỹ thuật & Warning */}
+            {/* Lưu ý kỹ thuật */}
             <div className="p-5 rounded-2xl bg-amber-500/5 border-l-4 border-amber-500 space-y-3 font-sans text-xs">
               <div className="flex items-center space-x-2 text-amber-400 font-bold uppercase tracking-wider font-mono">
                 <AlertTriangle className="w-4 h-4 animate-pulse" />
@@ -1383,52 +1392,14 @@ export default function ProductDetailsPage({ productId, onBack, onQuoteRequested
               </div>
               <div className="text-slate-300 space-y-2 leading-relaxed">
                 <p>
-                  ⚡ <strong className="text-white">Với LED 12V:</strong> Bất kể sử dụng phương án nào, cực âm (<strong className="text-white">GND</strong>) của nguồn điều khiển bo mạch và cực âm (<strong className="text-white">GND</strong>) của dãy LED <strong className="text-amber-400 font-bold">bắt buộc phải được nối chung</strong> để hệ thống hoạt động ổn định và chính xác.
+                  ⚡ <strong className="text-white">Điểm +5V chỉ nhận 5V:</strong> điểm này nối thẳng với phần điều khiển và cổng USB Type-C. Đưa 12V / 24V vào sẽ làm hỏng mạch.
                 </p>
                 <p>
-                  ⚡ Nếu sử dụng <strong className="text-white">mạch giảm áp</strong>, đảm bảo mạch giảm áp có khả năng cung cấp đủ dòng 5V cho bo mạch điều khiển.
+                  ⚡ Nếu dùng <strong className="text-white">mạch hạ áp</strong>, chọn loại cấp đủ dòng 5V cho mạch điều khiển.
                 </p>
                 <p>
-                  📝 <strong className="text-white">Ghi chú:</strong> Hãy đảm bảo rằng tất cả các dải LED được nối chung GND nếu sử dụng nhiều dãy LED song song.
+                  📝 <strong className="text-white">Ghi chú:</strong> Khi dùng nhiều dải LED song song, tất cả phải nối chung GND với mạch để tín hiệu không bị chớp hay sai màu.
                 </p>
-              </div>
-            </div>
-
-            {/* Sơ đồ tổng quát chung cho cả LED 5V và 12V */}
-            <div className="pt-6 border-t border-white/5 space-y-4">
-              <div className="flex items-center space-x-2">
-                <Columns className="w-4 h-4 text-[#00e5ff]" />
-                <span className="text-xs font-mono text-slate-300 uppercase tracking-wider">
-                  Sơ Đồ Đấu Nối Tổng Quát Chung (LED 5V & 12V)
-                </span>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-                <div className="md:col-span-7 font-sans text-xs text-slate-400 space-y-2 font-light leading-relaxed">
-                  <p>
-                    Đây là sơ đồ tổng quan mô tả nguyên lý đấu nối chung giữa bo mạch điều khiển và dải LED. Sơ đồ minh họa rõ ràng các đường cấp nguồn dương (<strong className="text-emerald-400">V+</strong>), đường tín hiệu điều khiển (<strong className="text-white">DATA</strong>), và đặc biệt là cách đấu nối cực âm (<strong className="text-amber-400 font-bold">GND</strong>) chung của hệ thống.
-                  </p>
-                  <p>
-                    💡 <strong className="text-white">Nguyên tắc cốt lõi:</strong> Tất cả các cực âm (GND) của nguồn cấp, mạch giảm áp, bo mạch và dải LED phải được nối chung lại với nhau để tạo ra điện thế chuẩn đồng nhất, giúp tín hiệu không bị chớp hay sai màu.
-                  </p>
-                </div>
-                <div className="md:col-span-5">
-                  <div className="relative group overflow-hidden rounded-xl border border-white/5 bg-black/40 p-2 cursor-pointer" onClick={() => {
-                    setActiveView("wiring");
-                    setSelectedWiringIndex(5);
-                    setIsZoomed(true);
-                  }}>
-                    <img 
-                      src="/img/controller-chip/ket-noi-5v-12v.png" 
-                      alt="Sơ đồ đấu nối tổng quát 5V & 12V" 
-                      className="w-full h-auto object-cover rounded-lg group-hover:scale-[1.01] transition-transform duration-300"
-                    />
-                    <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-300">
-                      <span className="text-xs font-mono text-white bg-black/80 px-3 py-1.5 rounded-lg border border-white/10 flex items-center">
-                        <ZoomIn className="w-3.5 h-3.5 mr-1.5" /> Phóng to sơ đồ chung
-                      </span>
-                    </div>
-                  </div>
-                </div>
               </div>
             </div>
           </div>

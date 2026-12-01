@@ -7,7 +7,7 @@
     "version_label": "v1.8.3 - December 2026",
     "release_date": "2026-12-01",
     "release_notes": "🔒 Nạp firmware an toàn và ổn định hơn, hỗ trợ lô gậy POI mới.",
-    "min_supported_version": "1.0.0",
+    "min_supported_version": "1.8.3",
     "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_POI_HSL_Studio/POI_HSL_Studio_Setup_1.8.3.exe",
     "size": 169289627,
     "sha256": "ec666e0dfbdc6a7f9c6a655ce5f3978a4cbd1fe1470661299db9744bf703550a"

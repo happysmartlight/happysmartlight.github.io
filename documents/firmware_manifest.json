@@ -3,12 +3,12 @@
   "channel": "stable",
   "instructions": "Moi file firmware co product, bootloaderSHA256 va build vid rieng. App doc /json/info.product de chon firmware, so khop bootloaderSHA256, sau do moi compare vid cua file da match. Thay url, size va sha256 bang file bin that truoc khi upload len server.",
   "latest": {
-    "notes": "Build 2611293 cho ESP32-S3 N8R8. Co 3 file rieng cho HW board ARGB HSL Controller 4X, ARGB HSL Controller 2X Pro va ARGB HSL Controller 16X.",
+    "notes": "Build 2612011 cho ESP32-S3 N8R8. Co 3 file rieng cho HW board ARGB HSL Controller 4X, ARGB HSL Controller 2X Pro va ARGB HSL Controller 16X.",
     "files": [
       {
         "version": "3.0.0",
-        "notes": "Build 2611293 cho ARGB HSL Controller 4X: Mach 4X dung du 4 cong x 2048 = 8192 LED (truoc day tong toi da 5000: cong ket thuc qua 5000 bi mach tu bo khoi cau hinh); Ma tran dung bang panel tren mach 2X Pro, 4X toi 16384 o (truoc day 5000); Cong dai hon 1024 LED van la che do Ultra Power HSL: chip nong hon mot chut, can thiet ke tan nhiet hoac dan mieng nhom tan nhiet len chip ESP32-S3; cong dai chay cham hon (khoang 15 khung hinh/giay o 2048 LED); trang cai dat LED cua mach van hien thong bao nay; Mach bao tong LED toi da cho Tool ARGB HSL: tu ban 4.2.4, Tool cho luu 8192 LED tren 4X chay firmware nay.",
-        "vid": 2611293,
+        "notes": "Build 2612011 cho ARGB HSL Controller 4X: Cai thien do an toan va on dinh khi cap nhat firmware qua WiFi; Ho tro lo mach moi cua ARGB HSL Controller 2X Pro, 4X, 16X.",
+        "vid": 2612011,
         "target": [
           "esp32s3",
           "esp32-s3",
@@ -21,14 +21,19 @@
         "hw_version": "v1.0.0",
         "repo": "any",
         "url": "https://raw.githubusercontent.com/happysmartlight/happysmartlight.github.io/refs/heads/master/documents/firmware/firmware-4x.bin",
-        "size": 1352000,
-        "sha256": "731675f0e9e8a876b6dc7eb40644e26ff8d569c50d14cc81c648d8c0f10da61d"
+        "size": 1359872,
+        "sha256": "6a498173b724b06a6f6d566a1c9dd09458bddca3842aa1a501c6385e338b1153",
+        "signed": true,
+        "secureBootloaderSHA256": [
+          "6aa9f1171dac63dd5d801da1c61b1868c9d2d6cd0daf082134e5c19f3e0f1398",
+          "78c5012f30b7b9a4987cc95f7fd7a33c7952fdaf2b8e2313ff50cc77df9372c2"
+        ]
       },
       {
         "product": "ARGB HSL Controller",
-        "notes": "Build 2611293 cho ARGB HSL Controller: Mach 4X dung du 4 cong x 2048 = 8192 LED (truoc day tong toi da 5000: cong ket thuc qua 5000 bi mach tu bo khoi cau hinh); Ma tran dung bang panel tren mach 2X Pro, 4X toi 16384 o (truoc day 5000); Cong dai hon 1024 LED van la che do Ultra Power HSL: chip nong hon mot chut, can thiet ke tan nhiet hoac dan mieng nhom tan nhiet len chip ESP32-S3; cong dai chay cham hon (khoang 15 khung hinh/giay o 2048 LED); trang cai dat LED cua mach van hien thong bao nay; Mach bao tong LED toi da cho Tool ARGB HSL: tu ban 4.2.4, Tool cho luu 8192 LED tren 4X chay firmware nay. Mach ARGB HSL Controller doi dau: sau khi cap nhat mach doi ten thanh ARGB HSL Controller 4X.",
+        "notes": "Build 2612011 cho ARGB HSL Controller: Cai thien do an toan va on dinh khi cap nhat firmware qua WiFi; Ho tro lo mach moi cua ARGB HSL Controller 2X Pro, 4X, 16X. Mach ARGB HSL Controller doi dau: sau khi cap nhat mach doi ten thanh ARGB HSL Controller 4X.",
         "version": "3.0.0",
-        "vid": 2611293,
+        "vid": 2612011,
         "target": [
           "esp32s3",
           "esp32-s3",
@@ -40,13 +45,18 @@
         "hw_version": "v1.0.0",
         "repo": "any",
         "url": "https://raw.githubusercontent.com/happysmartlight/happysmartlight.github.io/refs/heads/master/documents/firmware/firmware-4x.bin",
-        "size": 1352000,
-        "sha256": "731675f0e9e8a876b6dc7eb40644e26ff8d569c50d14cc81c648d8c0f10da61d"
+        "size": 1359872,
+        "sha256": "6a498173b724b06a6f6d566a1c9dd09458bddca3842aa1a501c6385e338b1153",
+        "signed": true,
+        "secureBootloaderSHA256": [
+          "6aa9f1171dac63dd5d801da1c61b1868c9d2d6cd0daf082134e5c19f3e0f1398",
+          "78c5012f30b7b9a4987cc95f7fd7a33c7952fdaf2b8e2313ff50cc77df9372c2"
+        ]
       },
       {
         "version": "3.0.0",
-        "notes": "Build 2611293 cho ARGB HSL Controller 2X Pro: Mach 4X dung du 4 cong x 2048 = 8192 LED (truoc day tong toi da 5000: cong ket thuc qua 5000 bi mach tu bo khoi cau hinh); Ma tran dung bang panel tren mach 2X Pro, 4X toi 16384 o (truoc day 5000); Cong dai hon 1024 LED van la che do Ultra Power HSL: chip nong hon mot chut, can thiet ke tan nhiet hoac dan mieng nhom tan nhiet len chip ESP32-S3; cong dai chay cham hon (khoang 15 khung hinh/giay o 2048 LED); trang cai dat LED cua mach van hien thong bao nay; Mach bao tong LED toi da cho Tool ARGB HSL: tu ban 4.2.4, Tool cho luu 8192 LED tren 4X chay firmware nay. POI HSL Studio can build 2611050 tro len.",
-        "vid": 2611293,
+        "notes": "Build 2612011 cho ARGB HSL Controller 2X Pro: Cai thien do an toan va on dinh khi cap nhat firmware qua WiFi; Ho tro lo mach moi cua ARGB HSL Controller 2X Pro, 4X, 16X. POI HSL Studio can build 2611050 tro len.",
+        "vid": 2612011,
         "target": [
           "esp32s3",
           "esp32-s3",
@@ -59,13 +69,18 @@
         "hw_version": "v1.0.0",
         "repo": "any",
         "url": "https://raw.githubusercontent.com/happysmartlight/happysmartlight.github.io/refs/heads/master/documents/firmware/firmware-2x-pro.bin",
-        "size": 1351904,
-        "sha256": "dd58563602cb3b25ca01e9276c8a0e5a8905ea0abde76638233f2d860bd69432"
+        "size": 1359872,
+        "sha256": "5b0d6c32ead35a4043aac0ba2aa0a7922123e8abfee03feeab9ec7573514abc7",
+        "signed": true,
+        "secureBootloaderSHA256": [
+          "6aa9f1171dac63dd5d801da1c61b1868c9d2d6cd0daf082134e5c19f3e0f1398",
+          "78c5012f30b7b9a4987cc95f7fd7a33c7952fdaf2b8e2313ff50cc77df9372c2"
+        ]
       },
       {
         "version": "3.0.0",
-        "notes": "Build 2611293 cho ARGB HSL Controller 16X: Mach 4X dung du 4 cong x 2048 = 8192 LED (truoc day tong toi da 5000: cong ket thuc qua 5000 bi mach tu bo khoi cau hinh); Ma tran dung bang panel tren mach 2X Pro, 4X toi 16384 o (truoc day 5000); Cong dai hon 1024 LED van la che do Ultra Power HSL: chip nong hon mot chut, can thiet ke tan nhiet hoac dan mieng nhom tan nhiet len chip ESP32-S3; cong dai chay cham hon (khoang 15 khung hinh/giay o 2048 LED); trang cai dat LED cua mach van hien thong bao nay; Mach bao tong LED toi da cho Tool ARGB HSL: tu ban 4.2.4, Tool cho luu 8192 LED tren 4X chay firmware nay.",
-        "vid": 2611293,
+        "notes": "Build 2612011 cho ARGB HSL Controller 16X: Cai thien do an toan va on dinh khi cap nhat firmware qua WiFi; Ho tro lo mach moi cua ARGB HSL Controller 2X Pro, 4X, 16X.",
+        "vid": 2612011,
         "target": [
           "esp32s3",
           "esp32-s3",
@@ -78,8 +93,13 @@
         "hw_version": "v1.0.0",
         "repo": "any",
         "url": "https://raw.githubusercontent.com/happysmartlight/happysmartlight.github.io/refs/heads/master/documents/firmware/firmware-16x.bin",
-        "size": 1356352,
-        "sha256": "c45fa9e5ef5afda5d0f15bf13a4ca27001b9cb380ec0f0dbe982548543bbb4b2"
+        "size": 1363968,
+        "sha256": "76e6be0b493e6614d3fdaff6690fdd1210a5ddcd642d60c272acdefc7d823c6b",
+        "signed": true,
+        "secureBootloaderSHA256": [
+          "6aa9f1171dac63dd5d801da1c61b1868c9d2d6cd0daf082134e5c19f3e0f1398",
+          "78c5012f30b7b9a4987cc95f7fd7a33c7952fdaf2b8e2313ff50cc77df9372c2"
+        ]
       },
       {
         "version": "3.0.0",

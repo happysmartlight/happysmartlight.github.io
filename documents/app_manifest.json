@@ -2,13 +2,13 @@
   "schema": 1,
   "channel": "stable",
   "latest": {
-    "version": "4.3.0",
-    "version_label": "v4.3.0 - December 2026",
+    "version": "4.3.1",
+    "version_label": "v4.3.1 - December 2026",
     "release_date": "2026-12-01",
-    "release_notes": "✨ Tab Timecode — Trợ lý biên đạo (Claude Opus), nút \"✨ Trợ lý biên đạo\" ở chế độ Lập trình:\n- Gõ ý tưởng (vd \"điệp khúc bùng nổ, tông đỏ vàng, vũ công vào chữ V\"): trợ lý lên bản nháp hiệu ứng cho từng\nmạch, từng phân đoạn, bám nhịp và đoạn nhạc, kèm mốc đội hình.\n- Bản nháp hiện viền hồng đứt trên timeline, chưa ghi gì. Bỏ tick phần không muốn, chọn \"Chỉ lấp chỗ trống\"\nhoặc \"Thay clip đang có\", bấm Áp dụng; một lần Ctrl+Z là hoàn tác.\n- Dùng API key Anthropic của bạn (tạo ở platform.claude.com, mỗi lượt hỏi tính tiền vào tài khoản Anthropic của\nbạn). Key được mã hoá trên máy. Chỉ gửi mã mạch (D1, D2…), phân đoạn, danh sách hiệu ứng, nhịp nhạc và câu\nbạn gõ; không gửi IP, tên mạch, file nhạc. Mạch POI không biên đạo.\n🥁 Tab Timecode — phách nhạc: thêm nhạc là app tự dò nhịp (BPM) và các đoạn nhạc, vẽ vạch phách / ô nhịp trên\ntrack nhạc. Nút 🥁: bám phách khi kéo / thả clip, tạo mốc \"T\" ở đầu mỗi đoạn hoặc mỗi 1 / 2 / 4 ô nhịp.\n🎭 Live view — chế độ \"Sân khấu\" để dàn dựng đội hình:\n- Mọi mạch trên sân khấu nhìn từ trên (2D) hoặc nghiêng (2.5D), LED hiện đúng hình sơ đồ của từng mạch.\n- Kéo đặt, xoay mạch; chọn nhiều mạch để căn lề, dàn đều, đổi cỡ, làm cùng cỡ.\n- Lane \"Đội hình\" trên timeline Timecode: lưu đội hình rồi đặt mốc, khi phát sân khấu chuyển đội hình theo nhạc.\n- \"✨ Mẫu đội hình\": 15 kiểu (hàng ngang, so le, chữ V, tam giác, vòng tròn, trái tim, xoắn ốc…) tự co theo số\nmạch; ai vào chỗ nào được chọn để đi ít nhất và không đi sát nhau; xem thử trước khi áp dụng.\n🖥 Mạch ảo: nút \"🗑 Xoá\" ngay trên dải Mạch ảo; cũng xoá được bằng chuột phải thẻ mạch ảo hoặc phím Delete.\n🎬 Tab Timecode: mở lại dự án có clip theo phân đoạn trên mạch có trình phát show, bấm Phát là chạy ngay, không\ncòn ghi preset thừa cho từng clip.",
+    "release_notes": "🛠 Tab Timecode: hết dấu ⚠ \"preset không còn trên mạch\" báo nhầm trên mọi clip của mạch có trình phát show.\n- Mạch có trình phát show phát thẳng từ công thức của clip, không cần preset trên mạch, nên mở dự án, gán mạch\nảo vào mạch thật, mạch đổi IP hay xoá preset không còn làm hiện ⚠ và dòng nhắc \"Kiểm tra & ghi lại clip\".\n- Clip cũ không có công thức mà preset trên mạch đã mất vẫn có dấu ⚠ như trước (kéo lại clip đó).",
     "min_supported_version": "3.5.0",
-    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_Setup_4.3.0.exe",
-    "size": 205499213,
-    "sha256": "65f105392eba89647ad9ed060a46c266583278a31f97360b7c6c46d28fc1f466"
+    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_Setup_4.3.1.exe",
+    "size": 205655971,
+    "sha256": "25dbe5549d5b8c1a0e539c115dc4d78fbf0388c2e270fb9090a1494ae6b38d70"
   }
 }

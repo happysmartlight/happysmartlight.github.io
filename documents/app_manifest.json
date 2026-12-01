@@ -2,13 +2,13 @@
   "schema": 1,
   "channel": "stable",
   "latest": {
-    "version": "4.3.1",
-    "version_label": "v4.3.1 - December 2026",
+    "version": "4.3.2",
+    "version_label": "v4.3.2 - December 2026",
     "release_date": "2026-12-01",
-    "release_notes": "🛠 Tab Timecode: hết dấu ⚠ \"preset không còn trên mạch\" báo nhầm trên mọi clip của mạch có trình phát show.\n- Mạch có trình phát show phát thẳng từ công thức của clip, không cần preset trên mạch, nên mở dự án, gán mạch\nảo vào mạch thật, mạch đổi IP hay xoá preset không còn làm hiện ⚠ và dòng nhắc \"Kiểm tra & ghi lại clip\".\n- Clip cũ không có công thức mà preset trên mạch đã mất vẫn có dấu ⚠ như trước (kéo lại clip đó).",
+    "release_notes": "⚡ Cải tiến hiệu năng cập nhật firmware qua WiFi.",
     "min_supported_version": "3.5.0",
-    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_Setup_4.3.1.exe",
-    "size": 205655971,
-    "sha256": "25dbe5549d5b8c1a0e539c115dc4d78fbf0388c2e270fb9090a1494ae6b38d70"
+    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_Setup_4.3.2.exe",
+    "size": 205647961,
+    "sha256": "77e64d9fa150dae699fa24b0963f1112dfd8e9519f3ee0cd6f4e07b5409ad02b"
   }
 }

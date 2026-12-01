@@ -2,14 +2,14 @@
   "schema": 1,
   "channel": "stable",
   "latest": {
-    "version": "4.3.2",
-    "version_label": "v4.3.2 - December 2026",
+    "version": "4.4.0",
+    "version_label": "v4.4.0 - December 2026",
     "release_date": "2026-12-01",
-    "release_notes": "⚡ Cải tiến hiệu năng cập nhật firmware qua WiFi.",
+    "release_notes": "🔒 Cập nhật firmware an toàn và ổn định hơn, hỗ trợ lô mạch ARGB HSL Controller mới.",
     "arch": "arm64",
     "min_macos": "14.0",
-    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_4.3.2_arm64.dmg",
-    "size": 207656289,
-    "sha256": "a713cb170238734976e05fd85e8dedf55eab1c050082c0b29f13cc32f3e02f9b"
+    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_4.4.0_arm64.dmg",
+    "size": 206599008,
+    "sha256": "c8c1b647b892192853005a9ca56d6460dd4b860524af1b9c6bc31e89500acd15"
   }
 }

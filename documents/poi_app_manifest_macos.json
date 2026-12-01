@@ -2,14 +2,14 @@
   "schema": 1,
   "channel": "stable",
   "latest": {
-    "version": "1.8.1",
-    "version_label": "v1.8.1 - November 2026",
-    "release_date": "2026-11-21",
-    "release_notes": "🎞 Tab Timecode: preset nhiều lớp (vd chữ chạy + hiệu ứng hoà trộn lên trên) kéo xuống hàng tên\ngậy giờ chạy đủ các lớp như khi bấm preset trên web, mỗi lớp đúng vùng LED của nó trong preset.\n- Cần firmware 2611213 trở lên (nạp ở menu Công cụ → 🔌 Nạp Firmware). Gậy firmware cũ: bấm Phát\napp báo trước, gậy chỉ chạy lớp đầu như trước.\n- Clip đặt ở hàng phân đoạn vẫn chỉ chạy lớp đầu của preset (app nhắc khi bấm Phát).\n⏹ Hết bài hoặc bấm Dừng: gậy tắt đèn ngay, không còn nháy lại hiệu ứng cũ rồi mới tắt.\n- Cần firmware 2611214 trở lên; gậy firmware cũ tắt nhanh hơn nhưng có thể còn thoáng nháy.\n📺 Cửa sổ Live view và 🔦 Nháy thử phân đoạn: đúng ô theo ledmap cả khi vừa mở lại app.",
+    "version": "1.8.3",
+    "version_label": "v1.8.3 - December 2026",
+    "release_date": "2026-12-01",
+    "release_notes": "🔒 Nạp firmware an toàn và ổn định hơn, hỗ trợ lô gậy POI mới.",
     "arch": "arm64",
     "min_macos": "14.0",
-    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_POI_HSL_Studio/POI_HSL_Studio_macOS_1.8.1_arm64.dmg",
-    "size": 189417009,
-    "sha256": "9fc8f5a564d0fbc2d53042fd9621e08cd5346fa7c6e5663e40e658dcc92b0909"
+    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_POI_HSL_Studio/POI_HSL_Studio_macOS_1.8.3_arm64.dmg",
+    "size": 188366237,
+    "sha256": "2d605d4ca247ff282f0c44f492eeacc65bcc6bdbadcbc88e6a2eacd77fcd61df"
   }
 }

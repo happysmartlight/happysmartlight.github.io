@@ -3,13 +3,13 @@
   "channel": "stable",
   "instructions": "Manifest cap nhat RIENG cua POI HSL Studio (khong dung chung app_manifest.json cua Tool ARGB HSL). File that nam o happysmartlight.github.io/documents/poi_app_manifest.json, do tools/release_gui.py (app 'POI HSL Studio') tao/cap nhat tu dong: version/release notes lay tu poi_config.py, installer upload len release tag App_POI_HSL_Studio. File nay chi la mau cho lan release dau tien.",
   "latest": {
-    "version": "1.8.2",
-    "version_label": "v1.8.2 - November 2026",
-    "release_date": "2026-11-29",
-    "release_notes": "🌀 Gậy POI dùng được tới 160 LED mỗi cánh (trước đây tối đa 145). Ô \"Pixel LED\" nhận 15-160 px.\n- Ảnh vẫn phải vừa dung lượng của mạch: thanh dung lượng báo trước khi gửi, ảnh quá lớn thì app gợi ý\nsố pixel vừa.",
+    "version": "1.8.3",
+    "version_label": "v1.8.3 - December 2026",
+    "release_date": "2026-12-01",
+    "release_notes": "🔒 Nạp firmware an toàn và ổn định hơn, hỗ trợ lô gậy POI mới.",
     "min_supported_version": "1.0.0",
-    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_POI_HSL_Studio/POI_HSL_Studio_Setup_1.8.2.exe",
-    "size": 169282140,
-    "sha256": "b5f9b6b9e7b663e108f796c397b3b3e42674e8dc54d57926b3be2dbf5708ca7b"
+    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_POI_HSL_Studio/POI_HSL_Studio_Setup_1.8.3.exe",
+    "size": 169289627,
+    "sha256": "ec666e0dfbdc6a7f9c6a655ce5f3978a4cbd1fe1470661299db9744bf703550a"
   }
 }

@@ -2,13 +2,13 @@
   "schema": 1,
   "channel": "stable",
   "latest": {
-    "version": "4.2.4",
-    "version_label": "v4.2.4 - November 2026",
-    "release_date": "2026-11-29",
-    "release_notes": "⚡ Mạch 4X dùng đủ 4 port × 2048 = 8192 LED (trước đây tổng tối đa 4096). Cần firmware mạch mới nhất (build\n2611293, cập nhật ở Tab Cấu hình phần cứng). Mạch còn firmware cũ giữ tổng 4096 LED, vì firmware cũ tự bỏ port\ncuối khi tổng vượt 5000.\n- Port dài hơn 1024 LED vẫn chạy ở chế độ Ultra Power HSL: chip nóng hơn một chút, cần thiết kế tản nhiệt cho\nmạch hoặc dán miếng nhôm tản nhiệt lên chip ESP32-S3; port dài chạy chậm hơn (khoảng 15 khung/giây ở 2048 LED).\nApp và trang cài đặt LED của mạch vẫn hiện thông báo này.\n- 2X Pro giữ 4096 LED (2 port × 2048), 16X giữ 16 384 LED.",
+    "version": "4.3.0",
+    "version_label": "v4.3.0 - December 2026",
+    "release_date": "2026-12-01",
+    "release_notes": "✨ Tab Timecode — Trợ lý biên đạo (Claude Opus), nút \"✨ Trợ lý biên đạo\" ở chế độ Lập trình:\n- Gõ ý tưởng (vd \"điệp khúc bùng nổ, tông đỏ vàng, vũ công vào chữ V\"): trợ lý lên bản nháp hiệu ứng cho từng\nmạch, từng phân đoạn, bám nhịp và đoạn nhạc, kèm mốc đội hình.\n- Bản nháp hiện viền hồng đứt trên timeline, chưa ghi gì. Bỏ tick phần không muốn, chọn \"Chỉ lấp chỗ trống\"\nhoặc \"Thay clip đang có\", bấm Áp dụng; một lần Ctrl+Z là hoàn tác.\n- Dùng API key Anthropic của bạn (tạo ở platform.claude.com, mỗi lượt hỏi tính tiền vào tài khoản Anthropic của\nbạn). Key được mã hoá trên máy. Chỉ gửi mã mạch (D1, D2…), phân đoạn, danh sách hiệu ứng, nhịp nhạc và câu\nbạn gõ; không gửi IP, tên mạch, file nhạc. Mạch POI không biên đạo.\n🥁 Tab Timecode — phách nhạc: thêm nhạc là app tự dò nhịp (BPM) và các đoạn nhạc, vẽ vạch phách / ô nhịp trên\ntrack nhạc. Nút 🥁: bám phách khi kéo / thả clip, tạo mốc \"T\" ở đầu mỗi đoạn hoặc mỗi 1 / 2 / 4 ô nhịp.\n🎭 Live view — chế độ \"Sân khấu\" để dàn dựng đội hình:\n- Mọi mạch trên sân khấu nhìn từ trên (2D) hoặc nghiêng (2.5D), LED hiện đúng hình sơ đồ của từng mạch.\n- Kéo đặt, xoay mạch; chọn nhiều mạch để căn lề, dàn đều, đổi cỡ, làm cùng cỡ.\n- Lane \"Đội hình\" trên timeline Timecode: lưu đội hình rồi đặt mốc, khi phát sân khấu chuyển đội hình theo nhạc.\n- \"✨ Mẫu đội hình\": 15 kiểu (hàng ngang, so le, chữ V, tam giác, vòng tròn, trái tim, xoắn ốc…) tự co theo số\nmạch; ai vào chỗ nào được chọn để đi ít nhất và không đi sát nhau; xem thử trước khi áp dụng.\n🖥 Mạch ảo: nút \"🗑 Xoá\" ngay trên dải Mạch ảo; cũng xoá được bằng chuột phải thẻ mạch ảo hoặc phím Delete.\n🎬 Tab Timecode: mở lại dự án có clip theo phân đoạn trên mạch có trình phát show, bấm Phát là chạy ngay, không\ncòn ghi preset thừa cho từng clip.",
     "min_supported_version": "3.5.0",
-    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_Setup_4.2.4.exe",
-    "size": 198978294,
-    "sha256": "2bfebd9290d19be0bf7a488fb7fa0d4d4d485410971f8b154076fd7e1d9150f0"
+    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_Setup_4.3.0.exe",
+    "size": 205499213,
+    "sha256": "65f105392eba89647ad9ed060a46c266583278a31f97360b7c6c46d28fc1f466"
   }
 }

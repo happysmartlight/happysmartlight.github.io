@@ -95,7 +95,7 @@ export default function Products({ onQuoteRequested, onViewProductDetails }: Pro
       price: "Tùy thời giá linh kiện",
       description: "Gậy múa LED xiếc ảo ảnh POV cầm tay di động siêu bền, pin Lipo sạc tích hợp đồng bộ nhóm múa chuyên dùng sân khấu.",
       features: [
-        "Module dải LED SK9822 độ sáng cao (Tần suất PWM 4.7KHz)",
+        "Module dải Super LED APA102 độ sáng cao (Tần suất PWM 4.7KHz)",
         "Đồng bộ liên minh sóng Wifi nội bộ AP tự trị giữa các gậy múa liên kết",
         "Đồng hồ thời gian thực RTC pin sạc Type-C siêu trâu múa liên tục 5-8 giờ",
         "Lõi vỏ nhựa Polycarbonate bọc chống rạn vỡ chịu rơi ném va đập mạnh",

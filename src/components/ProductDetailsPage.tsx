@@ -382,7 +382,7 @@ export default function ProductDetailsPage({ productId, onBack, onQuoteRequested
       badge: "Nghệ Thuật Độc Bản",
       glowColor: "pink",
       heroSpecs: [
-        { label: "Mật độ bóng LED", value: "SK9822 siêu dày đặc (tần số quét PWM tới 4.7KHz)" },
+        { label: "Mật độ bóng LED", value: "Super LED APA102 siêu dày đặc (tần số quét PWM tới 4.7KHz)" },
         { label: "Tốc độ quay", value: "Nghệ nhân quay tay, chỉnh RPM cho từng ảnh bằng POI HSL Studio" },
         { label: "Bộ nguồn lưu trữ pin", value: "Pin sạc Lithium Cobalt Oxide 4200mAh chạy 5-8 giờ" },
         { label: "Sức chịu đựng va đập", value: "Ống kính bọc Polycarbonate chống rơi đập tầm cao 3 mét" }
@@ -411,7 +411,7 @@ export default function ProductDetailsPage({ productId, onBack, onQuoteRequested
       ],
       technicalPoints: [
         {
-          title: "LED SK9822 Tần Quét 4.7KHz",
+          title: "Super LED APA102 Tần Quét 4.7KHz",
           desc: "Chi phí cao hơn nhưng tần số PWM lớn hơn nhiều lần so với WS2812B. Nhờ đó hình ảnh múa POV hạn chế tối đa sọc quét dọc và vệt đen khi quay video phơi sáng dài.",
           icon: "sparkles"
         },

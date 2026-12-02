@@ -32,7 +32,10 @@ import type { BoardConfig } from "./boards";
 export type ViewName = "hero" | "front" | "back";
 
 export interface BoardEngine {
-  setView(view: ViewName): void;
+  /** "hero" | "front" | "back" hoặc id một góc nhìn thêm trong config.views. */
+  setView(view: string): void;
+  /** Đổi màu phủ hàn / chữ in theo id trong config.variants. */
+  setVariant(id: string): void;
   setExplode(on: boolean): void;
   /** Bật / tắt phóng to bằng con lăn (tắt khi chưa chạm vào khung để trang vẫn cuộn được). */
   setZoomEnabled(on: boolean): void;
@@ -136,7 +139,7 @@ export function createBoardEngine(opts: BoardEngineOptions): BoardEngine {
     [NEON_PINK, 0.8, [6, -2, 5]],
   ];
   for (const [color, intensity, pos] of rims) {
-    const light = new DirectionalLight(color, intensity);
+    const light = new DirectionalLight(color, intensity * (config.rimLight ?? 1));
     light.position.set(...pos);
     scene.add(light);
   }
@@ -150,8 +153,33 @@ export function createBoardEngine(opts: BoardEngineOptions): BoardEngine {
   controls.minPolarAngle = 0.04;
   controls.maxPolarAngle = Math.PI - 0.04;
   controls.minDistance = 1.5;
-  controls.autoRotate = !opts.reducedMotion;
+  controls.autoRotate = !opts.reducedMotion && config.autoRotate !== false;
   controls.autoRotateSpeed = 1.1;
+
+  /** Góc nhìn theo tên: góc thêm của bo (config.views) trước, rồi hero riêng của bo, rồi 3 góc mặc định. */
+  const viewOf = (name: string): { theta: number; phi: number; distance?: number; target?: readonly number[] } => {
+    const extra = config.views?.find((v) => v.id === name);
+    if (extra) return extra;
+    if (name === "hero" && config.hero) return config.hero;
+    return VIEWS[name as ViewName] ?? VIEWS.hero;
+  };
+
+  // Vật liệu lớp bo dùng chung cho mọi lưới, để đổi màu phiên bản (đen / trắng) chỉ cần đổi màu vật liệu.
+  const pad = new MeshStandardMaterial(config.padFinish ?? { color: "#f3cf74", metalness: 0.7, roughness: 0.42 });
+  const mask = new MeshPhysicalMaterial({ color: "#f4f3ee", roughness: 0.42, clearcoat: 0.35, clearcoatRoughness: 0.4 });
+  const silk = new MeshStandardMaterial({ color: "#0b0b0d", roughness: 0.7, metalness: 0, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+  const substrate = new MeshStandardMaterial({ color: "#e9e6da", roughness: 0.8, metalness: 0 });
+  const applyVariant = (id?: string) => {
+    const variant = config.variants?.find((v) => v.id === id) ?? config.variants?.[0];
+    if (!variant) return;
+    mask.color.set(variant.mask);
+    mask.roughness = variant.maskRoughness ?? 0.42;
+    mask.clearcoat = variant.maskClearcoat ?? 0.35;
+    mask.envMapIntensity = variant.maskEnv ?? 1;
+    silk.color.set(variant.silk);
+    if (variant.substrate) substrate.color.set(variant.substrate);
+  };
+  applyVariant();
 
   /** Khoảng cách để cả bo nằm gọn trong khung, kể cả khi đang tự xoay. */
   const fitDistance = () => {
@@ -172,15 +200,21 @@ export function createBoardEngine(opts: BoardEngineOptions): BoardEngine {
   let explodeT = 0;
   let explodeGoal = 0;
   let explodeValue = 0;
-  let cameraMove: { t0: number; dur: number; from: Spherical; to: Spherical; fromTarget: Vector3 } | null = null;
+  let cameraMove: { t0: number; dur: number; from: Spherical; to: Spherical; fromTarget: Vector3; toTarget: Vector3 } | null = null;
   const tmp = new Vector3();
   const spherical = new Spherical();
 
-  const placeCamera = (view: ViewName) => {
-    spherical.set(fit, VIEWS[view].phi, VIEWS[view].theta);
-    controls.target.set(0, 0, 0);
-    camera.position.setFromSpherical(spherical);
-    camera.lookAt(0, 0, 0);
+  /** Khoảng cách của góc nhìn, lùi ra khi khung hẹp hơn tỉ lệ đã canh (config.viewAspect). */
+  const viewDistance = (distance?: number) =>
+    distance === undefined ? fit : distance * Math.max(1, (config.viewAspect ?? camera.aspect) / camera.aspect);
+
+  const placeCamera = (view: string) => {
+    const v = viewOf(view);
+    spherical.set(viewDistance(v.distance), v.phi, v.theta);
+    if (v.target) controls.target.set(v.target[0], v.target[1], v.target[2]);
+    else controls.target.set(0, 0, 0);
+    camera.position.setFromSpherical(spherical).add(controls.target);
+    camera.lookAt(controls.target);
   };
 
   const resize = () => {
@@ -192,8 +226,10 @@ export function createBoardEngine(opts: BoardEngineOptions): BoardEngine {
     height = h;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    camera.updateProjectionMatrix();
     const nextFit = fitDistance();
+    // Bo dài (vd thanh LED 430 mm) cần mặt phẳng xa lùi theo, kẻo phần cuối bo bị cắt khi thu nhỏ hết cỡ.
+    camera.far = Math.max(80, nextFit * 1.5 + Math.hypot(halfW, halfH) * 2.2);
+    camera.updateProjectionMatrix();
     if (first) {
       fit = nextFit;
       placeCamera("hero");
@@ -226,10 +262,6 @@ export function createBoardEngine(opts: BoardEngineOptions): BoardEngine {
   });
 
   const build = (root: Object3D) => {
-    const pad = new MeshStandardMaterial({ color: "#f3cf74", metalness: 0.7, roughness: 0.42 });
-    const mask = new MeshPhysicalMaterial({ color: "#f4f3ee", roughness: 0.42, clearcoat: 0.35, clearcoatRoughness: 0.4 });
-    const silk = new MeshStandardMaterial({ color: "#0b0b0d", roughness: 0.7, metalness: 0, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
-    const substrate = new MeshStandardMaterial({ color: "#e9e6da", roughness: 0.8, metalness: 0 });
     const ledColor = config.powerLedColor ?? "#22ff66";
     const ledOn = new MeshStandardMaterial({ color: ledColor, emissive: ledColor, emissiveIntensity: 5, roughness: 0.4 });
     const old = new Set<Material>();
@@ -248,6 +280,10 @@ export function createBoardEngine(opts: BoardEngineOptions): BoardEngine {
       } else if (!/^C\d+$/.test(name) && hsl.s > 0.35 && hsl.h > 0.08 && hsl.h < 0.14 && hsl.l > 0.3) {
         material.metalness = 1;
         material.roughness = 0.3;
+      } else if (config.whitePlastic && hsl.s < 0.25 && hsl.l > 0.9) {
+        // Thân LED trắng là nhựa, không phải vỏ kim loại; ngả ấm một chút để không lẫn vào phủ hàn trắng.
+        material.color.set("#e8e1cf");
+        material.roughness = 0.45;
       } else if (hsl.s < 0.25 && hsl.l > 0.45) {
         material.metalness = 0.95;
         material.roughness = 0.34;
@@ -335,11 +371,11 @@ export function createBoardEngine(opts: BoardEngineOptions): BoardEngine {
 
   const stepCamera = (now: number) => {
     if (!cameraMove) return false;
-    const { t0, dur, from, to, fromTarget } = cameraMove;
+    const { t0, dur, from, to, fromTarget, toTarget } = cameraMove;
     const k = dur > 0 ? MathUtils.clamp((now - t0) / dur, 0, 1) : 1;
     const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
     spherical.set(MathUtils.lerp(from.radius, to.radius, e), MathUtils.lerp(from.phi, to.phi, e), MathUtils.lerp(from.theta, to.theta, e));
-    controls.target.copy(fromTarget).multiplyScalar(1 - e);
+    controls.target.lerpVectors(fromTarget, toTarget, e);
     camera.position.setFromSpherical(spherical).add(controls.target);
     camera.lookAt(controls.target);
     if (k >= 1) cameraMove = null;
@@ -389,10 +425,16 @@ export function createBoardEngine(opts: BoardEngineOptions): BoardEngine {
       controls.enableDamping = false;
       controls.update();
       controls.enableDamping = true;
+      const v = viewOf(view);
       const from = new Spherical().setFromVector3(tmp.copy(camera.position).sub(controls.target));
-      const delta = VIEWS[view].theta - from.theta;
-      const to = new Spherical(fit, VIEWS[view].phi, from.theta + Math.atan2(Math.sin(delta), Math.cos(delta)));
-      cameraMove = { t0: performance.now(), dur: opts.reducedMotion ? 0 : 850, from, to, fromTarget: controls.target.clone() };
+      const delta = v.theta - from.theta;
+      const to = new Spherical(viewDistance(v.distance), v.phi, from.theta + Math.atan2(Math.sin(delta), Math.cos(delta)));
+      const toTarget = v.target ? new Vector3(v.target[0], v.target[1], v.target[2]) : new Vector3();
+      cameraMove = { t0: performance.now(), dur: opts.reducedMotion ? 0 : 850, from, to, fromTarget: controls.target.clone(), toTarget };
+    },
+    setVariant(id) {
+      applyVariant(id);
+      dirty = true;
     },
     setExplode(on) {
       explodeGoal = on ? 1 : 0;
@@ -407,6 +449,7 @@ export function createBoardEngine(opts: BoardEngineOptions): BoardEngine {
       viewObserver.disconnect();
       controls.dispose();
       if (boardRoot) disposeTree(boardRoot);
+      [pad, mask, silk, substrate].forEach((m) => m.dispose());
       envTarget.dispose();
       renderer.dispose();
       canvas.remove();

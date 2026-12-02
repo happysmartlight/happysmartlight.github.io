@@ -24,6 +24,7 @@ const CUSTOM_ARTICLES: Record<string, React.LazyExoticComponent<React.ComponentT
   "post-news/luu-y-khi-su-dung-xlights-voi-argb-hsl": lazy(() => import("../components/articles/ArticleXLightsNotes")),
   "post-news/dao-cu-poi-led-happy-smart-light": lazy(() => import("../components/articles/ArticlePoiProduct")),
   "post-news/trang-phuc-led-robot-dance-happy-smart-light": lazy(() => import("../components/articles/ArticleLedManRobotDance")),
+  "post-news/thanh-led-super-led-apa102-hai-mat": lazy(() => import("../components/articles/ArticleThanhLedApa102")),
 };
 
 // Exported as `Component` for lazy loading (keeps collection JSON out of main bundle).

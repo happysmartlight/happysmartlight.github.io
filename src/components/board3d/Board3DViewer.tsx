@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Layers, Loader2, Maximize2, Minimize2, RotateCcw, Tag } from "lucide-react";
 import { BOARDS } from "./boards";
-import { createBoardEngine, type BoardEngine, type ViewName } from "./engine";
+import { createBoardEngine, type BoardEngine } from "./engine";
 
 interface Board3DViewerProps {
   /** Khoá trong BOARDS (vd "hsl2x-pro"). */
@@ -9,6 +9,8 @@ interface Board3DViewerProps {
   name: string;
   /** Ảnh hiện thay thế khi trình duyệt không chạy được 3D. */
   fallbackImage?: string;
+  /** Lời nhắn kèm ảnh thay thế. */
+  fallbackNote?: string;
   /** Lớp màu của nút đang bật, lấy theo màu sản phẩm. */
   activeChipClass: string;
 }
@@ -18,7 +20,13 @@ const CHIP_IDLE = "bg-slate-900/60 text-slate-300 border border-white/5 hover:te
 const ICON_BUTTON = "w-8 h-8 flex items-center justify-center rounded-lg bg-slate-950/80 border border-white/10 text-slate-200 hover:text-white hover:border-white/30 transition-colors cursor-pointer";
 
 /** Trình xem 3D tương tác cho bo mạch: kéo để xoay, phóng to, lật mặt, tách linh kiện, điểm chú thích. */
-export default function Board3DViewer({ board, name, fallbackImage, activeChipClass }: Board3DViewerProps) {
+export default function Board3DViewer({
+  board,
+  name,
+  fallbackImage,
+  fallbackNote = "Thiết bị này chưa hiển thị được mô hình 3D. Bạn xem ảnh ở tab Ảnh Sản Phẩm nhé.",
+  activeChipClass,
+}: Board3DViewerProps) {
   const config = BOARDS[board];
   const wrapRef = useRef<HTMLDivElement>(null);
   const hostRef = useRef<HTMLDivElement>(null);
@@ -34,6 +42,7 @@ export default function Board3DViewer({ board, name, fallbackImage, activeChipCl
   const [interacted, setInteracted] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [canFullscreen, setCanFullscreen] = useState(false);
+  const [variant, setVariant] = useState(config?.variants?.[0]?.id);
 
   useEffect(() => {
     const host = hostRef.current;
@@ -43,6 +52,7 @@ export default function Board3DViewer({ board, name, fallbackImage, activeChipCl
     setExploded(false);
     setSelected(null);
     setInteracted(false);
+    setVariant(config.variants?.[0]?.id);
     let engine: BoardEngine;
     try {
       engine = createBoardEngine({
@@ -93,9 +103,14 @@ export default function Board3DViewer({ board, name, fallbackImage, activeChipCl
     if (document.fullscreenElement) void document.exitFullscreen();
     else void wrapRef.current?.requestFullscreen().catch(() => undefined);
   };
-  const goTo = (view: ViewName) => {
+  const goTo = (view: string) => {
     setInteracted(true);
     engineRef.current?.setView(view);
+  };
+  const pickVariant = (id: string) => {
+    setVariant(id);
+    setInteracted(true);
+    engineRef.current?.setVariant(id);
   };
   const toggleExplode = () => {
     const next = !exploded;
@@ -116,7 +131,7 @@ export default function Board3DViewer({ board, name, fallbackImage, activeChipCl
   return (
     <div ref={wrapRef} className={isFullscreen ? "w-full h-full bg-[#020204] p-3 sm:p-5 flex flex-col" : "w-full flex flex-col flex-1"}>
       <div
-        className={`relative w-full overflow-hidden rounded-2xl border border-white/5 mt-2 select-none ${isFullscreen ? "flex-1 min-h-0" : "aspect-[4/3]"}`}
+        className={`relative w-full overflow-hidden rounded-2xl border border-white/5 mt-2 select-none ${isFullscreen ? "flex-1 min-h-0" : (config.frameClass ?? "aspect-[4/3]")}`}
         style={{ background: "radial-gradient(ellipse at 50% 42%, #18204a 0%, #0a0d22 52%, #020204 100%)" }}
         // Con lăn chỉ phóng to sau khi người xem đã chạm vào khung; rời chuột ra thì trang lại cuộn bình thường.
         onPointerDownCapture={() => engineRef.current?.setZoomEnabled(true)}
@@ -173,7 +188,7 @@ export default function Board3DViewer({ board, name, fallbackImage, activeChipCl
         {status === "error" && (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-4 text-center bg-slate-950">
             {fallbackImage && <img src={fallbackImage} alt={name} loading="lazy" decoding="async" className="max-h-[60%] w-auto object-contain" />}
-            <p className="text-[11px] text-slate-300 max-w-xs">Thiết bị này chưa hiển thị được mô hình 3D. Bạn xem ảnh ở tab Ảnh Sản Phẩm nhé.</p>
+            <p className="text-[11px] text-slate-300 max-w-xs">{fallbackNote}</p>
           </div>
         )}
 
@@ -212,15 +227,44 @@ export default function Board3DViewer({ board, name, fallbackImage, activeChipCl
         <button type="button" disabled={!ready} onClick={() => goTo("back")} className={`${CHIP} ${CHIP_IDLE} disabled:opacity-40`}>
           Mặt sau
         </button>
-        <button type="button" disabled={!ready} onClick={toggleExplode} aria-pressed={exploded} className={`${CHIP} ${exploded ? activeChipClass : CHIP_IDLE} disabled:opacity-40`}>
-          <Layers className="w-3 h-3" />
-          Tách linh kiện
-        </button>
+        {config.views?.map((v) => (
+          <button key={v.id} type="button" disabled={!ready} onClick={() => goTo(v.id)} className={`${CHIP} ${CHIP_IDLE} disabled:opacity-40`}>
+            {v.label}
+          </button>
+        ))}
+        {config.explode !== false && (
+          <button type="button" disabled={!ready} onClick={toggleExplode} aria-pressed={exploded} className={`${CHIP} ${exploded ? activeChipClass : CHIP_IDLE} disabled:opacity-40`}>
+            <Layers className="w-3 h-3" />
+            Tách linh kiện
+          </button>
+        )}
         <button type="button" disabled={!ready} onClick={() => setShowSpots((v) => !v)} aria-pressed={showSpots} className={`${CHIP} ${showSpots ? activeChipClass : CHIP_IDLE} disabled:opacity-40`}>
           <Tag className="w-3 h-3" />
           Chú thích
         </button>
       </div>
+
+      {config.variants && config.variants.length > 1 && (
+        <div className="flex flex-wrap justify-center items-center gap-1.5 mt-2 w-full" role="group" aria-label="Màu bo mạch">
+          <span className="text-[10px] font-mono text-slate-500 mr-1">Màu bo:</span>
+          {config.variants.map((v) => {
+            const active = variant === v.id;
+            return (
+              <button
+                key={v.id}
+                type="button"
+                disabled={!ready}
+                onClick={() => pickVariant(v.id)}
+                aria-pressed={active}
+                className={`${CHIP} ${active ? activeChipClass : CHIP_IDLE} disabled:opacity-40`}
+              >
+                <span className="w-3 h-3 rounded-full border border-white/40" style={{ background: v.mask }} />
+                {v.label}
+              </button>
+            );
+          })}
+        </div>
+      )}
 
       <div className="w-full mt-2.5 min-h-[46px] px-3 py-2 rounded-xl bg-slate-900/60 border border-white/5 text-left" aria-live="polite">
         {current ? (

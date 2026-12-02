@@ -16,6 +16,33 @@ export interface BoardHotspot {
   part?: string;
 }
 
+/** Một phiên bản màu bo (đổi màu phủ hàn / chữ in ngay trong trình xem). */
+export interface BoardVariant {
+  id: string;
+  label: string;
+  mask: string;
+  silk: string;
+  /** Màu cạnh phíp; bỏ trống = giữ màu mặc định. */
+  substrate?: string;
+  /** Độ nhám / lớp bóng của phủ hàn (mặc định 0.42 / 0.35). Phủ đen nên nhám hơn để không ám màu đèn neon. */
+  maskRoughness?: number;
+  maskClearcoat?: number;
+  /** Độ phản chiếu môi trường của phủ hàn (mặc định 1). Bo dài nhìn xiên dễ ám màu tấm sáng neon. */
+  maskEnv?: number;
+}
+
+/** Góc nhìn thêm, có nút riêng dưới khung xem (vd soi cận đầu pad). */
+export interface BoardView {
+  id: string;
+  label: string;
+  theta: number;
+  phi: number;
+  /** Khoảng cách máy quay tới điểm nhìn (1 đơn vị = 10 mm). Bỏ trống = vừa cả bo. */
+  distance?: number;
+  /** Điểm nhìn trong toạ độ trình xem. Bỏ trống = tâm bo. */
+  target?: Vec3;
+}
+
 export interface BoardConfig {
   src: string;
   /** Tâm bo trong toạ độ gốc của GLB (mét). */
@@ -28,6 +55,25 @@ export interface BoardConfig {
   powerLed?: string;
   /** Màu đèn báo nguồn khi sáng (mặc định xanh lá). */
   powerLedColor?: string;
+  /** Lớp Tailwind cho tỉ lệ khung xem (mặc định aspect-[4/3]). */
+  frameClass?: string;
+  /** Tự xoay khi chưa chạm vào (mặc định có). */
+  autoRotate?: boolean;
+  /** Có nút Tách linh kiện (mặc định có). */
+  explode?: boolean;
+  /** Màu trắng trên linh kiện là nhựa (thân LED), không phải kim loại. */
+  whitePlastic?: boolean;
+  /** Hệ số độ sáng 4 đèn viền neon (mặc định 1). Bo dài nhìn xiên bị ám màu neon ở đầu xa. */
+  rimLight?: number;
+  /** Bề mặt pad (mặc định #f3cf74, metalness 0.7, roughness 0.42). */
+  padFinish?: { color: string; metalness: number; roughness: number };
+  /** Tỉ lệ khung mà distance của hero / views được canh theo; khung hẹp hơn (điện thoại dọc, toàn màn hình) thì lùi máy quay theo tỉ lệ. */
+  viewAspect?: number;
+  /** Góc nhìn ban đầu riêng của bo (mặc định theta -0.55, phi 0.95, vừa cả bo, nhìn vào tâm). */
+  hero?: Omit<BoardView, "id" | "label">;
+  views?: BoardView[];
+  /** Các phiên bản màu; mục đầu tiên là mặc định. */
+  variants?: BoardVariant[];
   hotspots: BoardHotspot[];
 }
 
@@ -44,6 +90,12 @@ const mmOf = (size: { w: number; h: number; t: number }) =>
   ];
 const mm = mmOf(HSL2X);
 const mm4 = mmOf(HSL4X);
+
+/** Thanh LED hai mặt 430 × 23 mm (dự án KiCad Thanh_poi_SK9822_EC20_C2909059, bản v2). */
+const BAR = { w: 430, h: 23, t: 1.6 };
+const mmBar = mmOf(BAR);
+/** Tâm cụm 4 pad đấu dây (cùng vị trí ở hai mặt). */
+const BAR_PADS = { x: 5.355, y: 12.145 };
 
 export const BOARDS: Record<string, BoardConfig> = {
   "hsl2x-pro": {
@@ -90,6 +142,40 @@ export const BOARDS: Record<string, BoardConfig> = {
       { id: "p16", label: "P16", desc: "Cổng LED 2. Với LED 2 dây tín hiệu (SK9822, APA102) đây là chân xung nhịp (CLK) của cặp P15 + P16.", at: mm4(5.75, 23.75, "bottom", 0.02), side: "bottom" },
       { id: "pwr", label: "+5V nguồn", desc: "Điểm hàn nguồn 5 V cỡ lớn ở mặt sau, cùng mạch với điểm +5V ở cạnh bo.", at: mm4(19.8, 4.3, "bottom", 0.02), side: "bottom" },
       { id: "pgnd", label: "GND nguồn", desc: "Điểm hàn mát cỡ lớn ở mặt sau.", at: mm4(37.7, 4.3, "bottom", 0.02), side: "bottom" },
+    ],
+  },
+  // Thanh LED hai mặt 2 × 160 Super LED APA102. GLB xuất bằng kicad-cli pcb export glb CHỈ với
+  // --include-pads --include-silkscreen --include-soldermask (không có đường mạch, vùng đồng, via),
+  // rồi gộp lưới + instancing + Meshopt: 320 LED + 320 tụ còn khoảng 11 lệnh vẽ.
+  "thanh-led-apa102": {
+    src: "/models/thanh-led-apa102.glb",
+    center: [0.234325, 0.0008, 0.0319],
+    size: BAR,
+    lift: {},
+    frameClass: "aspect-[16/10]",
+    viewAspect: 1.6,
+    autoRotate: false,
+    explode: false,
+    whitePlastic: true,
+    rimLight: 0.3,
+    // Pad mạ vàng ENIG là điểm bán hàng chính: sáng và vàng hơn mặc định.
+    padFinish: { color: "#ffcf5c", metalness: 0.45, roughness: 0.32 },
+    // Nhìn từ phía đầu pad, thanh chạy xa dần về bên phải (giống ảnh banner).
+    hero: { theta: -0.45, phi: 0.96, distance: 19, target: mmBar(55, 11.5) },
+    views: [
+      { id: "padTop", label: "Đầu pad mặt trước", theta: -0.32, phi: 0.62, distance: 6.2, target: mmBar(24, 11.5) },
+      { id: "padBottom", label: "Đầu pad mặt sau", theta: Math.PI + 0.32, phi: Math.PI - 0.62, distance: 6.2, target: mmBar(12, 12.5, "bottom") },
+    ],
+    variants: [
+      { id: "black", label: "PCB Đen", mask: "#16171a", silk: "#f2f2ee", substrate: "#34322b", maskRoughness: 0.62, maskClearcoat: 0.08, maskEnv: 0.25 },
+      { id: "white", label: "PCB Trắng", mask: "#f4f3ee", silk: "#0b0b0d", substrate: "#e9e6da", maskEnv: 0.6 },
+    ],
+    hotspots: [
+      { id: "pads", label: "Pad đấu dây", desc: "4 pad mạ vàng, từ trên xuống: +5V, DIN (dữ liệu), CIN (xung nhịp), GND. Tên in ngay cạnh từng pad.", at: mmBar(BAR_PADS.x, BAR_PADS.y), side: "top" },
+      { id: "led", label: "Super LED APA102", desc: "160 LED mỗi mặt, đặt cách nhau 2,6 mm. LED nhận màu qua 2 dây: dữ liệu (DIN) và xung nhịp (CIN).", at: mmBar(114.675, 11.7, "top", 0.075), side: "top" },
+      { id: "cap", label: "Tụ 100nF", desc: "Mỗi LED có một tụ lọc nguồn 100nF đặt sát bên.", at: mmBar(270.675, 15.26, "top", 0.08), side: "top" },
+      { id: "padsB", label: "Pad mặt sau", desc: "Cùng thứ tự +5V, DIN, CIN, GND và trùng vị trí với pad mặt trước, hai mặt nối thẳng với nhau: hàn dây ở mặt nào cũng được.", at: mmBar(BAR_PADS.x, BAR_PADS.y, "bottom"), side: "bottom" },
+      { id: "ledB", label: "LED mặt sau", desc: "160 LED mặt sau nối song song với mặt trước, nên hai mặt luôn hiện cùng một hình.", at: mmBar(166.675, 11.7, "bottom", 0.08), side: "bottom" },
     ],
   },
 };

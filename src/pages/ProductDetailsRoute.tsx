@@ -32,7 +32,7 @@ const PRODUCT_META: Record<string, { title: string; description: string; image: 
   },
   poi: {
     title: "Happy POI Performance Wand — Gậy LED Biểu Diễn | HSL",
-    description: "Happy POI Performance Wand — gậy múa LED biểu diễn POV, LED SK9822 tần số cao, pin sạc bền, đồng bộ không dây — dành cho nghệ sĩ trình diễn POI chuyên nghiệp.",
+    description: "Happy POI Performance Wand — gậy múa LED biểu diễn POV, Super LED APA102 tần số cao, pin sạc bền, đồng bộ không dây — dành cho nghệ sĩ trình diễn POI chuyên nghiệp.",
     image: "/img/poi-tools/visual-poi/full-poi.jpg",
     name: "Happy POI Performance Wand (Gậy LED Biểu Diễn)",
     priceVnd: null,

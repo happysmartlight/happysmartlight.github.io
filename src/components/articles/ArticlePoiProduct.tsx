@@ -25,7 +25,7 @@ const SITE = "https://happysmartlight.com";
 const PAGE_PATH = "/post-news/dao-cu-poi-led-happy-smart-light/";
 
 const FEATURES = [
-  { icon: <Gauge className="w-4 h-4 text-neon-pink-bright shrink-0" />, title: "LED tần số cao SK9822", desc: "Module LED chuyên dụng PWM 4.7KHz, dựng hình ảnh sắc nét khi xoay tốc độ cao — không nhòe, không sọc như LED thường (WS2812/WS2812B)." },
+  { icon: <Gauge className="w-4 h-4 text-neon-pink-bright shrink-0" />, title: "Super LED APA102 tần số cao", desc: "Module LED chuyên dụng PWM 4.7KHz, dựng hình ảnh sắc nét khi xoay tốc độ cao — không nhòe, không sọc như LED thường (WS2812/WS2812B)." },
   { icon: <Wifi className="w-4 h-4 text-neon-pink-bright shrink-0" />, title: "Đồng bộ Wifi AP nội bộ", desc: "Các gậy POI tự liên kết qua sóng Wifi AP nội bộ, đồng bộ hình ảnh và thời điểm bật/tắt chính xác giữa cả nhóm múa." },
   { icon: <BatteryCharging className="w-4 h-4 text-neon-pink-bright shrink-0" />, title: "Pin sạc Type-C 5-8 giờ", desc: "Pin Li-poly 4200mAh chống phồng, đồng hồ RTC thời gian thực, hoạt động liên tục 5-8 giờ cho một buổi biểu diễn dài." },
   { icon: <ShieldCheck className="w-4 h-4 text-neon-pink-bright shrink-0" />, title: "Vỏ Polycarbonate chống va đập", desc: "Lõi vỏ nhựa Polycarbonate chịu rơi, ném, va đập mạnh — bền bỉ cho luyện tập và lưu diễn liên tục." },
@@ -54,7 +54,7 @@ const FAQS = [
   },
   {
     q: "Đạo cụ POI Happy Smart Light khác gì so với gậy LED thông thường?",
-    a: "Sản phẩm dùng LED tần số cao SK9822 (PWM 4.7KHz) thay vì LED phổ thông WS2812/WS2812B nên hình ảnh xoay không bị nhòe hay sọc. Ngoài ra còn chỉnh được tốc độ quay (RPM) theo tay nghệ nhân, có đồng bộ Wifi AP giữa nhiều gậy và pin sạc rời chuyên dụng cho biểu diễn liên tục nhiều giờ.",
+    a: "Sản phẩm dùng Super LED APA102 tần số cao (PWM 4.7KHz) thay vì LED phổ thông WS2812/WS2812B nên hình ảnh xoay không bị nhòe hay sọc. Ngoài ra còn chỉnh được tốc độ quay (RPM) theo tay nghệ nhân, có đồng bộ Wifi AP giữa nhiều gậy và pin sạc rời chuyên dụng cho biểu diễn liên tục nhiều giờ.",
   },
   {
     q: "Pin của đạo cụ POI dùng được bao lâu?",
@@ -140,7 +140,7 @@ export default function ArticlePoiProduct() {
         <SectionHeading accent="pink">POI Là Gì? Vì Sao Chọn Đạo Cụ POI Happy Smart Light</SectionHeading>
         <InfoCard>
           <p className="text-xs text-slate-400 leading-relaxed">
-            POI là kỹ thuật trình diễn ánh sáng dựa trên hiện tượng lưu ảnh trên mắt người: dải LED chớp tắt theo từng dòng pixel cực nhanh trong lúc đạo cụ chuyển động, ghép lại thành một hình ảnh hoàn chỉnh trước mắt người xem. Đạo cụ POI của Happy Smart Light sử dụng <strong className="text-white">module LED chuyên dụng SK9822 tần số cao (PWM 4.7KHz)</strong> — hạn chế đáng kể hiện tượng nhòe, sọc hình thường gặp khi xoay đạo cụ ở tốc độ cao. Kết hợp tốc độ quay chỉnh được theo tay nghệ nhân và giao thức đồng bộ độc quyền <strong className="text-white">ARGB HSL POI Sync</strong>, đạo cụ cho hình ảnh sắc nét, ổn định và đồng bộ chính xác giữa nhiều gậy cùng lúc trên sân khấu.
+            POI là kỹ thuật trình diễn ánh sáng dựa trên hiện tượng lưu ảnh trên mắt người: dải LED chớp tắt theo từng dòng pixel cực nhanh trong lúc đạo cụ chuyển động, ghép lại thành một hình ảnh hoàn chỉnh trước mắt người xem. Đạo cụ POI của Happy Smart Light sử dụng <strong className="text-white">module Super LED APA102 chuyên dụng, tần số cao (PWM 4.7KHz)</strong> — hạn chế đáng kể hiện tượng nhòe, sọc hình thường gặp khi xoay đạo cụ ở tốc độ cao. Kết hợp tốc độ quay chỉnh được theo tay nghệ nhân và giao thức đồng bộ độc quyền <strong className="text-white">ARGB HSL POI Sync</strong>, đạo cụ cho hình ảnh sắc nét, ổn định và đồng bộ chính xác giữa nhiều gậy cùng lúc trên sân khấu.
           </p>
         </InfoCard>
       </section>

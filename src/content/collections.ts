@@ -237,6 +237,19 @@ const PORTED_POSTS: CollectionItem[] = [
     excerpt: "Hướng dẫn dùng tab Vẽ sơ đồ tự do (tên cũ xLights Model) của Tool ARGB HSL v4.0.0: vẽ LED theo hình robot, chữ, logo, đạo cụ, mỗi hình thành một đoạn dây liền; chia cổng, nhóm, vẽ đối xứng, dò theo ảnh nền, nhập file OneLED, gửi sơ đồ thẳng lên mạch có lớp chặn an toàn, chạy thử thứ tự dây, soi từng bóng và xuất cho xLights.",
     html: "",
     date: "2026-11-26"
+  },
+  {
+    slug: "thanh-led-super-led-apa102-hai-mat",
+    collection: "post-news",
+    url: "/post-news/thanh-led-super-led-apa102-hai-mat/",
+    title: "Thanh LED Hai Mặt Super LED APA102 Dài 430 mm: 2 × 160 LED, Pad Mạ Vàng, Bản Mạch Đen Và Trắng",
+    metaTitle: "Thanh LED Hai Mặt Super LED APA102 430 mm | Happy Smart Light",
+    image: "/img/post-news/thanh-led-apa102/banner.webp",
+    bigimg: "/img/post-news/thanh-led-apa102/banner.webp",
+    tags: ["thanh-led", "apa102", "super-led", "led-hai-mat", "poi", "san-pham", "3d"],
+    excerpt: "Thanh LED hai mặt Happy Smart Light dài 430 mm: 160 Super LED APA102 mỗi mặt, bước 2,6 mm, mỗi LED một tụ lọc 100nF, pad đấu dây mạ vàng ở cả hai mặt, có bản mạch đen và trắng. Xem mô hình 3D xoay được ngay trên trang.",
+    html: "",
+    date: "2026-12-02"
   }
 ];
 

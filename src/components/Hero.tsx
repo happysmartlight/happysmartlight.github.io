@@ -1,112 +1,168 @@
-import { useState } from "react";
-import { Zap, Wifi, Eye } from "lucide-react";
-import LedMatrixCanvas, { type PresetMode } from "./LedMatrixCanvas";
+import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
+import { ChevronDown, Eye, Flame, Music, Rotate3d, Sparkles, Waves, Zap } from "lucide-react";
+import { canRun3D, qualityTier } from "./scene3d/support";
+import type { HeroEffect, HeroEngine } from "./scene3d/heroEngine";
 
 interface HeroProps {
   onNavigate: (sectionId: string) => void;
 }
 
-export default function Hero({ onNavigate }: HeroProps) {
-  const [activePreset, setActivePreset] = useState<PresetMode>("aurora");
-  const [ledSpeed, setLedSpeed] = useState<number>(50);
-  const [ledBrightness, setLedBrightness] = useState<number>(85);
+const EFFECTS: { id: HeroEffect; label: string; Icon: typeof Waves; active: string }[] = [
+  { id: "flow", label: "Dòng chảy", Icon: Waves, active: "bg-purple-500/20 text-purple-200 ring-purple-400/60" },
+  { id: "comet", label: "Sao chổi", Icon: Sparkles, active: "bg-neon-blue/15 text-cyan-100 ring-neon-blue/60" },
+  { id: "music", label: "Theo nhạc", Icon: Music, active: "bg-emerald-500/20 text-emerald-200 ring-emerald-400/60" },
+  { id: "fire", label: "Lửa", Icon: Flame, active: "bg-amber-500/20 text-amber-200 ring-amber-400/60" },
+];
 
-  // Stats generation helper based on state
-  const getProtocolStats = () => {
-    switch (activePreset) {
-      case "rainbow":
-        return { protocol: "ARGB HSL Stream", streamType: "Stand-alone", ip: "192.168.4.1 (Access Pt)", fps: Math.round(30 + ledSpeed / 2) };
-      case "audio":
-        return { protocol: "LedFx Sound Sync", streamType: "E1.31 (Unicast)", ip: "192.168.1.115 (Client)", fps: Math.round(45 + ledSpeed / 3) };
-      case "aurora":
-        return { protocol: "xLights Custom", streamType: "DDP (Raw Pixels)", ip: "192.168.1.200 (Wired)", fps: 60 };
-      case "fire":
-        return { protocol: "Art-Net DMX", streamType: "Art-Net (E1.31)", ip: "10.0.0.45 (Stage Local)", fps: Math.round(40 + ledSpeed / 4) };
-    }
+const techBadges = ["ARGB HSL", "xLights", "LedFx", "Art-Net", "E1.31 dmx", "DDP streaming"];
+
+/**
+ * Hero trang chủ. HTML tĩnh (SSR) = ảnh chụp cảnh 3D + chữ. Sau khi mở trang, máy đủ khoẻ (scene3d/support)
+ * thì section dài ra thành khung dính: cuộn để máy quay bay vào chip rồi sang 4 cổng LED.
+ * Phần nhìn thấy ở màn đầu giữ nguyên vị trí giữa hai chế độ nên không bị nhảy bố cục.
+ */
+export default function Hero({ onNavigate }: HeroProps) {
+  const [mode, setMode] = useState<"static" | "3d">("static");
+  const [ready, setReady] = useState(false);
+  const [effect, setEffect] = useState<HeroEffect>("flow");
+  const effectRef = useRef(effect);
+  const sectionRef = useRef<HTMLElement>(null);
+  const canvasHostRef = useRef<HTMLDivElement>(null);
+  const copyRef = useRef<HTMLDivElement>(null);
+  const cap1Ref = useRef<HTMLDivElement>(null);
+  const cap2Ref = useRef<HTMLDivElement>(null);
+  const hintRef = useRef<HTMLDivElement>(null);
+  const engineRef = useRef<HeroEngine | null>(null);
+
+  useEffect(() => {
+    if (canRun3D()) setMode("3d");
+  }, []);
+
+  useEffect(() => {
+    if (mode !== "3d") return;
+    let cancelled = false;
+    let engine: HeroEngine | null = null;
+    const fail = () => {
+      if (cancelled) return;
+      engine?.dispose();
+      engine = null;
+      engineRef.current = null;
+      setReady(false);
+      setMode("static");
+    };
+    import("./scene3d/heroEngine")
+      .then(({ createHeroEngine }) => {
+        if (cancelled || !canvasHostRef.current || !sectionRef.current) return;
+        engine = createHeroEngine({
+          host: canvasHostRef.current,
+          section: sectionRef.current,
+          quality: qualityTier(),
+          overlays: { copy: copyRef.current, cap1: cap1Ref.current, cap2: cap2Ref.current, hint: hintRef.current },
+          onReady: () => !cancelled && setReady(true),
+          onError: fail,
+        });
+        engine.setEffect(effectRef.current);
+        engineRef.current = engine;
+        if (import.meta.env.DEV) (window as unknown as { __hslHero?: HeroEngine }).__hslHero = engine;
+      })
+      .catch(fail);
+    return () => {
+      cancelled = true;
+      engine?.dispose();
+      engineRef.current = null;
+    };
+  }, [mode]);
+
+  const pickEffect = (fx: HeroEffect) => {
+    effectRef.current = fx;
+    setEffect(fx);
+    engineRef.current?.setEffect(fx);
   };
 
-  const { protocol, streamType, ip, fps: currentFps } = getProtocolStats();
-
-  const presetLabels = [
-    { id: "aurora", label: "Text Scroll", activeClass: "bg-neon-pink/20 text-neon-pink-bright border-neon-pink/50 shadow-[0_0_15px_rgba(255,0,127,0.4)]" },
-    { id: "audio", label: "LedFx Audio Sync", activeClass: "bg-emerald-500/20 text-emerald-400 border-emerald-500/50 shadow-[0_0_15px_rgba(16,185,129,0.4)]" },
-    { id: "rainbow", label: "ARGB HSL Flow", activeClass: "bg-purple-500/20 text-purple-400 border-purple-500/50 shadow-[0_0_15px_rgba(168,85,247,0.4)]" },
-    { id: "fire", label: "DMX Stage Fire", activeClass: "bg-amber-500/20 text-amber-400 border-amber-500/50 shadow-[0_0_15px_rgba(245,158,11,0.4)]" },
-  ];
-
-  const techBadges = ["ARGB HSL", "xLights", "LedFx", "Art-Net", "E1.31 dmx", "DDP streaming"];
+  const is3d = mode === "3d";
 
   return (
     <section
       id="hero"
-      className="relative min-h-screen pt-28 pb-16 flex items-center overflow-hidden"
+      ref={sectionRef}
+      className={`group/hero relative ${is3d ? "h-[220svh] md:h-[260svh]" : ""}`}
     >
-      {/* Dynamic Background Neon Light Blobs */}
-      <div className="absolute top-1/4 left-1/10 w-96 h-96 bg-neon-pink-bright/10 rounded-full blur-[120px] mix-blend-screen anim-pulse-slow-1 -z-10" />
-      <div className="absolute bottom-1/3 right-1/10 w-96 h-96 bg-neon-blue-bright/10 rounded-full blur-[120px] mix-blend-screen anim-pulse-slow-1 -z-10" />
-      
-      {/* Cyber Grid Overlay */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.01)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.01)_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none -z-10" />
+      <div
+        className={`${is3d ? "sticky top-0 h-svh min-h-[600px]" : "relative min-h-svh"} isolate flex flex-col overflow-hidden`}
+      >
+        {/* Ảnh chụp chính cảnh 3D: nền cho bản tĩnh, và hiện trong lúc tải cảnh 3D. */}
+        <picture>
+          <source media="(max-width: 767px)" srcSet="/img/home/hero-3d-mobile.webp" />
+          <img
+            src="/img/home/hero-3d.webp"
+            alt=""
+            aria-hidden="true"
+            fetchPriority="high"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        </picture>
+        <div ref={canvasHostRef} aria-hidden="true" className="pointer-events-none absolute inset-0" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center" id="hero-layout-grid">
-          {/* Left Text Column */}
-          <div className="lg:col-span-7 flex flex-col space-y-6 text-left" id="hero-left-col">
-            <div className="inline-flex items-center space-x-2 bg-white/5 border border-white/10 rounded-full px-3 py-1 w-fit backdrop-blur-md">
-              <span className="flex h-2 w-2 relative">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-neon-pink opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-neon-pink-bright"></span>
+        {/* Lớp tối sau chữ, mờ dần cùng chữ khi cuộn (biến --hero-intro do engine đặt). */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ opacity: "var(--hero-intro, 1)" }}>
+          <div className="absolute inset-x-0 top-0 h-[78%] bg-gradient-to-b from-cyber-dark via-cyber-dark/80 to-transparent md:landscape:hidden" />
+          <div className="absolute inset-y-0 left-0 hidden w-[68%] bg-gradient-to-r from-cyber-dark from-15% via-cyber-dark/85 via-45% to-transparent md:landscape:block" />
+        </div>
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-cyber-dark" />
+
+        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 items-start px-4 pb-24 pt-24 sm:px-6 sm:pt-28 md:landscape:items-center md:landscape:pb-20 lg:px-8">
+          <div ref={copyRef} className="flex w-full max-w-[640px] flex-col space-y-5 text-left sm:space-y-6 lg:max-w-[min(640px,50vw)]">
+            <div className="inline-flex w-fit items-center space-x-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 backdrop-blur-md">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-neon-pink opacity-75"></span>
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-neon-pink-bright"></span>
               </span>
-              <span className="text-xs font-mono tracking-wider text-slate-300">
-                Hệ Sinh Thái LED Nghệ Thuật Thế Hệ Mới
-              </span>
+              <span className="font-mono text-xs tracking-wider text-slate-300">Hệ Sinh Thái LED Nghệ Thuật Thế Hệ Mới</span>
             </div>
 
-            <h1 className="font-display font-extrabold text-4xl sm:text-5xl xl:text-6xl text-white tracking-tight leading-[1.1] flex flex-col">
+            <h1 className="flex flex-col font-display text-[2.15rem] font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl xl:text-[3.5rem]">
               <span>Hệ Thống Điều Khiển</span>
-              <span className="bg-gradient-to-r from-neon-pink-bright via-purple-400 to-neon-blue-bright bg-clip-text text-transparent text-glow-pink">
+              <span className="text-glow-pink bg-gradient-to-r from-neon-pink-bright via-purple-400 to-neon-blue-bright bg-clip-text text-transparent">
                 Happy Smart Light
               </span>
             </h1>
 
-            <p className="font-sans font-light text-slate-400 text-base sm:text-lg max-w-xl leading-relaxed">
+            <p className="max-w-xl font-sans text-[15px] font-light leading-relaxed text-slate-400 sm:text-lg">
               Thắp sáng ý tưởng – Điều khiển ánh sáng theo cách thông minh hơn.
-              <span className="text-white font-medium block mt-1">
+              <span className="mt-1 block font-medium text-white">
                 Giải pháp điều khiển LED ARGB, LED sân khấu và LED nghệ thuật dành cho maker, kỹ thuật viên, đội biểu diễn chuyên nghiệp.
               </span>
             </p>
 
-            {/* CTA Action Buttons */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2" id="hero-ctas">
+            <div className="flex flex-col items-stretch gap-3 pt-1 sm:flex-row sm:items-center sm:gap-4" id="hero-ctas">
               <button
                 onClick={() => onNavigate("products")}
-                className="relative group overflow-hidden px-8 py-4 rounded-full bg-gradient-to-r from-neon-pink to-neon-blue text-white font-display text-sm font-bold uppercase tracking-wider shadow-glow-dual transition-all duration-300 hover:scale-102 flex items-center justify-center space-x-2 cursor-pointer"
+                className="group relative flex cursor-pointer items-center justify-center space-x-2 overflow-hidden rounded-full bg-gradient-to-r from-neon-pink to-neon-blue px-8 py-3.5 font-display text-sm font-bold uppercase tracking-wider text-white shadow-glow-dual transition-all duration-300 hover:scale-102 sm:py-4"
                 id="btn-hero-explore"
               >
-                <Eye className="w-4 h-4 text-white" />
+                <Eye className="h-4 w-4 text-white" />
                 <span>Khám Phá Sản Phẩm</span>
               </button>
 
               <button
                 onClick={() => onNavigate("contact")}
-                className="px-8 py-4 rounded-full bg-slate-900 border border-white/10 text-white font-display text-sm font-bold uppercase tracking-wider transition-all duration-300 hover:bg-slate-800/80 hover:border-white/25 flex items-center justify-center space-x-2 cursor-pointer"
+                className="flex cursor-pointer items-center justify-center space-x-2 rounded-full border border-white/10 bg-slate-900 px-8 py-3.5 font-display text-sm font-bold uppercase tracking-wider text-white transition-all duration-300 hover:border-white/25 hover:bg-slate-800/80 sm:py-4"
                 id="btn-hero-consult"
               >
                 <span>Liên Hệ Tư Vấn</span>
-                <Zap className="w-4 h-4 text-neon-blue-bright" />
+                <Zap className="h-4 w-4 text-neon-blue-bright" />
               </button>
             </div>
 
-            {/* Protocol Support Icons Row */}
-            <div className="pt-6 border-t border-white/5 flex flex-col gap-3" id="hero-badge-row">
-              <span className="text-xs font-mono text-slate-500 uppercase tracking-widest">
-                Hỗ trợ đầy đủ giao thức:
-              </span>
-              <div className="flex flex-wrap gap-2">
+            <div className="flex flex-col gap-2.5 border-t border-white/5 pt-4 sm:gap-3 sm:pt-6" id="hero-badge-row">
+              <span className="font-mono text-xs uppercase tracking-widest text-slate-500">Hỗ trợ đầy đủ giao thức:</span>
+              {/* Điện thoại: một hàng vuốt ngang để chữ không đẩy cảnh 3D xuống quá thấp. */}
+              <div className="-mx-4 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden">
                 {techBadges.map((tag) => (
                   <span
                     key={tag}
-                    className="px-3 py-1 rounded-md bg-slate-950 border border-white/5 text-[10px] font-mono uppercase tracking-wide text-slate-400 hover:border-neon-blue/40 hover:text-[#00f0ff] transition-all duration-300 cursor-default"
+                    className="shrink-0 cursor-default rounded-md border border-white/5 bg-slate-950/80 px-3 py-1 font-mono text-[10px] uppercase tracking-wide text-slate-400 transition-all duration-300 hover:border-neon-blue/40 hover:text-[#00f0ff]"
                   >
                     {tag}
                   </span>
@@ -114,118 +170,96 @@ export default function Hero({ onNavigate }: HeroProps) {
               </div>
             </div>
           </div>
+        </div>
 
-          {/* Right Interface Visualizer Block */}
-          <div className="lg:col-span-5 flex justify-center items-center" id="hero-right-col">
-            <div className="relative w-full max-w-md bg-glass border border-white/10 p-6 rounded-3xl shadow-2xl relative overflow-hidden group">
-              {/* Card Ambient Neon Glow Accents */}
-              <div className="absolute top-0 right-0 w-24 h-24 bg-neon-blue-bright/10 rounded-full blur-2xl pointer-events-none" />
-              <div className="absolute bottom-0 left-0 w-24 h-24 bg-neon-pink-bright/10 rounded-full blur-2xl pointer-events-none" />
-
-              {/* Hardware Mock Header */}
-              <div className="flex items-center justify-between border-b border-white/10 pb-4 mb-4" id="visualizer-header">
-                <div className="flex items-center space-x-2">
-                  <div className="w-3 h-3 rounded-full bg-red-500 animate-pulse" />
-                  <div className="w-3 h-3 rounded-full bg-yellow-500" />
-                  <div className="w-3 h-3 rounded-full bg-green-500" />
-                </div>
-                <div className="flex items-center space-x-2">
-                  <Wifi className="w-4 h-4 text-neon-blue-bright" />
-                  <span className="text-[10px] font-mono tracking-wider text-slate-400">
-                    HAPPY-LIGHT-V4 // CH-ONLINE
-                  </span>
-                </div>
-              </div>
-
-              {/* Glowing Simulator Matrix Panel */}
-              <div className="flex flex-col space-y-4" id="visualizer-body">
-                <div className="aspect-square w-full rounded-2xl bg-black/70 border border-white/5 p-4 relative overflow-hidden">
-                  {/* Canvas LED matrix — glowing 60fps visualizer (replaces 64 DOM cells) */}
-                  <LedMatrixCanvas
-                    preset={activePreset}
-                    speed={ledSpeed}
-                    brightness={ledBrightness}
-                    className="w-full h-full relative z-10"
-                  />
-                </div>
-
-                {/* Simulated Terminal Telemetry Screen */}
-                <div className="bg-slate-950 p-3.5 rounded-xl border border-white/5 font-mono text-[10px] text-slate-400 space-y-1">
-                  <p className="text-neon-pink-bright">// SPECS & FEEDBACK</p>
-                  <div className="grid grid-cols-2 gap-y-0.5 gap-x-2">
-                    <div>Giao thức: <span className="text-white font-medium">{protocol}</span></div>
-                    <div>Liên kết: <span className="text-white font-medium">{streamType}</span></div>
-                    <div>Thết bị IP: <span className="text-neon-blue-bright font-medium">{ip}</span></div>
-                    <div>Tốc độ quét: <span className="text-[#00f0ff] font-bold">{currentFps} FPS</span></div>
-                  </div>
-                  <div className="h-[2px] bg-white/5 my-1.5" />
-                  <div className="flex justify-between items-center text-[9px] text-slate-500">
-                    <span>LEDs: 2048px (Sync OK)</span>
-                    <span>Tải nguồn: 3.4A / 5.0V</span>
+        {is3d && (
+          <>
+            {/* Chú thích: điện thoại + máy tính bảng dọc nằm dưới đáy; màn ngang từ md: bên trái / bên phải cảnh. */}
+            <div className="pointer-events-none absolute inset-0 z-10">
+              <div className="relative mx-auto h-full max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div className="absolute bottom-24 left-4 right-[72px] sm:left-6 md:landscape:bottom-auto md:landscape:left-6 md:landscape:right-auto md:landscape:top-1/2 md:landscape:w-[22rem] md:landscape:-translate-y-1/2 lg:landscape:left-8">
+                  <div ref={cap1Ref} style={{ opacity: 0, visibility: "hidden" }} className="mx-auto max-w-sm md:landscape:mx-0">
+                    <Caption
+                      kicker="Bộ điều khiển HSL 4X"
+                      title="ESP32-S3 hai nhân 240 MHz"
+                      body="WiFi 2,4 GHz, Flash 8 MB, PSRAM 8 MB, ăng-ten rời IPEX."
+                      link={{ to: "/san-pham/hsl4x/#3d", label: "Xoay bo mạch 3D" }}
+                    />
                   </div>
                 </div>
-
-                {/* Presets Grid Selector */}
-                <div className="space-y-1.5">
-                  <label className="text-[10px] font-mono uppercase tracking-wider text-slate-500 flex items-center justify-between">
-                    <span>Chọn chế độ trải nghiệm:</span>
-                    <span className="text-white font-semibold font-sans">{activePreset.toUpperCase()}</span>
-                  </label>
-                  <div className="grid grid-cols-2 gap-1.5">
-                    {presetLabels.map((p) => (
-                      <button
-                        key={p.id}
-                        onClick={() => setActivePreset(p.id as PresetMode)}
-                        className={`py-1.5 px-3 rounded-lg text-[10px] font-display font-bold uppercase border tracking-wider transition-all duration-200 cursor-pointer text-left ${
-                          activePreset === p.id
-                            ? p.activeClass
-                            : "bg-slate-900/60 hover:bg-slate-900 border-white/5 text-slate-400 hover:text-white"
-                        }`}
-                      >
-                        {p.label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Controller Sliders Panel */}
-                <div className="mt-2 space-y-2 pt-2 border-t border-white/5">
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="space-y-1">
-                      <div className="flex items-center justify-between text-[10px] font-mono text-slate-400">
-                        <span>Speed (Tần số)</span>
-                        <span className="text-neon-blue-bright">{ledSpeed}%</span>
-                      </div>
-                      <input
-                        type="range"
-                        min="10"
-                        max="100"
-                        value={ledSpeed}
-                        onChange={(e) => setLedSpeed(parseInt(e.target.value))}
-                        className="w-full accent-neon-blue h-1 bg-slate-900 rounded-lg cursor-pointer"
-                      />
-                    </div>
-                    <div className="space-y-1">
-                      <div className="flex items-center justify-between text-[10px] font-mono text-slate-400">
-                        <span>Intensity (Độ sáng)</span>
-                        <span className="text-neon-pink-bright">{ledBrightness}%</span>
-                      </div>
-                      <input
-                        type="range"
-                        min="10"
-                        max="100"
-                        value={ledBrightness}
-                        onChange={(e) => setLedBrightness(parseInt(e.target.value))}
-                        className="w-full accent-neon-pink h-1 bg-slate-900 rounded-lg cursor-pointer"
-                      />
-                    </div>
+                <div className="absolute bottom-24 left-4 right-[72px] sm:left-6 md:landscape:bottom-auto md:landscape:left-auto md:landscape:right-6 md:landscape:top-1/2 md:landscape:w-[22rem] md:landscape:-translate-y-1/2 lg:landscape:right-8">
+                  <div ref={cap2Ref} style={{ opacity: 0, visibility: "hidden" }} className="mx-auto max-w-sm md:landscape:mx-0">
+                    <Caption
+                      kicker="4 cổng LED độc lập · P15 – P18"
+                      title="Tối đa 8.192 LED"
+                      body="Mỗi cổng tới 2.048 LED. Trên 1.024 LED một cổng là chế độ Ultra Power HSL: chip nóng hơn, nên dán miếng nhôm tản nhiệt lên chip."
+                      link={{ to: "/san-pham/hsl4x", label: "Xem thông số HSL 4X" }}
+                    />
                   </div>
                 </div>
               </div>
             </div>
-          </div>
-        </div>
+
+            <div className="pointer-events-none absolute inset-x-0 bottom-6 z-10">
+              <div className="mx-auto flex max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div ref={hintRef} className="flex flex-col items-start gap-1 font-mono text-[11px] uppercase tracking-widest text-slate-400">
+                  <span>Cuộn để xem bên trong bo mạch</span>
+                  <ChevronDown className="h-4 w-4 animate-bounce text-neon-blue-bright" />
+                </div>
+              </div>
+            </div>
+
+            {/* Thanh hiệu ứng, tránh góc phải dưới (nút Zalo + nút lên đầu trang).
+                Điện thoại: nằm ngay dưới thanh menu, ẩn khi chữ còn hiện (tránh đè nút), vuốt ngang được. */}
+            <div
+              className={`absolute inset-x-0 top-[76px] z-20 transition-opacity duration-500 md:inset-x-auto md:bottom-8 md:right-24 md:top-auto max-md:group-data-[intro=1]/hero:pointer-events-none max-md:group-data-[intro=1]/hero:opacity-0 ${
+                ready ? "" : "pointer-events-none opacity-0"
+              }`}
+            >
+              <div className="mx-auto w-max max-w-full overflow-x-auto px-4 [scrollbar-width:none] md:px-0 [&::-webkit-scrollbar]:hidden">
+                <div
+                  role="group"
+                  aria-label="Hiệu ứng LED mô phỏng"
+                  className="flex items-center gap-0.5 rounded-full border border-white/10 bg-slate-950/85 p-1 shadow-2xl sm:gap-1 sm:p-1.5 md:backdrop-blur-md"
+                >
+                  <span className="hidden px-3 font-mono text-[10px] uppercase tracking-widest text-slate-500 lg:inline">Hiệu ứng</span>
+                  {EFFECTS.map(({ id, label, Icon, active }) => (
+                    <button
+                      key={id}
+                      type="button"
+                      aria-pressed={effect === id}
+                      onClick={() => pickEffect(id)}
+                      className={`flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[11px] font-bold transition-colors sm:px-3.5 sm:py-2 sm:text-xs ${
+                        effect === id ? `ring-1 ${active}` : "text-slate-400 hover:bg-white/5 hover:text-white"
+                      }`}
+                    >
+                      <Icon className="hidden h-3.5 w-3.5 sm:block" />
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </>
+        )}
       </div>
     </section>
+  );
+}
+
+function Caption({ kicker, title, body, link }: { kicker: string; title: string; body: string; link: { to: string; label: string } }) {
+  return (
+    <div className="rounded-2xl border border-white/10 bg-slate-950/80 p-5 shadow-2xl md:backdrop-blur-md">
+      <p className="font-mono text-[11px] uppercase tracking-widest text-neon-blue-bright">{kicker}</p>
+      <p className="mt-1.5 font-display text-xl font-bold text-white sm:text-2xl">{title}</p>
+      <p className="mt-1.5 text-sm leading-relaxed text-slate-300">{body}</p>
+      <Link
+        to={link.to}
+        className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-neon-pink-bright hover:text-white"
+      >
+        <Rotate3d className="h-3.5 w-3.5" />
+        {link.label}
+      </Link>
+    </div>
   );
 }

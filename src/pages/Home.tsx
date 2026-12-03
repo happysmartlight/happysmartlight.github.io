@@ -64,6 +64,7 @@ export default function Home() {
       <Products
         onQuoteRequested={requestQuote}
         onViewProductDetails={(id) => navigate(`/san-pham/${id}`)}
+        onView3D={(id) => navigate(`/san-pham/${id}/#3d`)}
       />
       <Features />
       <Ecosystem />

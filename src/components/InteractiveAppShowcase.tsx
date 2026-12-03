@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Music, Car, Gamepad2, Presentation, Flame, Sparkles, Play } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { ApplicationItem } from "../types";
+import PoiLightDemo from "./PoiLightDemo";
 
 interface InteractiveAppShowcaseProps {
   onThemeChanged: (colorTheme: "pink" | "blue" | "emerald" | "amber" | "purple") => void;
@@ -288,6 +289,11 @@ export default function InteractiveAppShowcase({ onThemeChanged }: InteractiveAp
                           </div>
                           
                           {/* Dynamic SVG / CSS Animation Demos based on app ID */}
+                          {app.id === "poi" ? (
+                            <div id="demo-visual-poi">
+                              <PoiLightDemo />
+                            </div>
+                          ) : (
                           <div className="w-full h-40 sm:h-52 bg-black rounded-lg border border-white/5 relative overflow-hidden flex items-center justify-center" id={`demo-visual-${app.id}`}>
                             {app.id === "stage" && (
                               <div className="absolute inset-0">
@@ -523,28 +529,8 @@ export default function InteractiveAppShowcase({ onThemeChanged }: InteractiveAp
                               </div>
                             )}
 
-                            {app.id === "poi" && (
-                              <div className="relative w-full h-full flex items-center justify-center">
-                                <motion.div
-                                  animate={{ rotateZ: 360, rotateX: 20 }}
-                                  transition={{ duration: 0.8, repeat: Infinity, ease: "linear" }}
-                                  className="relative w-32 h-32 sm:w-40 sm:h-40 flex items-center justify-center"
-                                >
-                                  {/* Spinning stick effect */}
-                                  <div className="absolute w-2 h-full bg-slate-800 rounded-full flex justify-between flex-col overflow-hidden">
-                                    <div className="h-1/3 w-full bg-emerald-400 blur-[2px] shadow-[0_0_15px_#34d399]" />
-                                    <div className="h-1/3 w-full bg-emerald-400 blur-[2px] shadow-[0_0_15px_#34d399]" />
-                                  </div>
-                                  {/* POV ghost trails */}
-                                  <motion.div
-                                     animate={{ opacity: [0.2, 0.8, 0.2] }}
-                                     transition={{ duration: 0.4, repeat: Infinity }}
-                                     className="absolute inset-0 rounded-full border-[12px] border-dashed border-emerald-500/20"
-                                  />
-                                </motion.div>
-                              </div>
-                            )}
                           </div>
+                          )}
                         </div>
                       </div>
                     </motion.div>

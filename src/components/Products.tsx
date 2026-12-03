@@ -3,13 +3,25 @@ import { Cpu, Zap, Radio, Sliders, Check, ShieldAlert, Award, Eye } from "lucide
 import { motion, AnimatePresence } from "motion/react";
 import { Product } from "../types";
 import { discountPercent } from "../price";
+import ProductMedia from "./ProductMedia";
+import { PRODUCTS_WITH_3D } from "./board3d/products3d";
 
 interface ProductsProps {
   onQuoteRequested: (productName: string) => void;
   onViewProductDetails: (productId: string) => void;
+  /** Mở thẳng mô hình 3D của sản phẩm (chỉ sản phẩm trong PRODUCTS_WITH_3D). */
+  onView3D?: (productId: string) => void;
 }
 
-export default function Products({ onQuoteRequested, onViewProductDetails }: ProductsProps) {
+/** Ảnh đầu thẻ: cùng ảnh trang chi tiết / ảnh chia sẻ đang dùng. focus = phần giữ lại khi cắt về 16:9. */
+const MEDIA: Record<string, { src: string; alt: string; focus?: string }> = {
+  "hsl2x-pro": { src: "/img/products/hsl2x-pro/hsl2x-3d-hero.webp", alt: "Bo mạch HSL 2X PRO, ảnh dựng 3D từ file thiết kế" },
+  hsl4x: { src: "/img/products/hsl4x/hsl4x-3d-hero.webp", alt: "Bo mạch HSL 4X, ảnh dựng 3D từ file thiết kế" },
+  matrix: { src: "/img/led-props/matrix4.jpg", alt: "Màn hình ma trận LED hiển thị hình pixel", focus: "50% 58%" },
+  poi: { src: "/img/poi-tools/visual-poi/full-poi.jpg", alt: "Thanh LED của gậy POI" },
+};
+
+export default function Products({ onQuoteRequested, onViewProductDetails, onView3D }: ProductsProps) {
   const [activeTabMap, setActiveTabMap] = useState<Record<string, "features" | "specs">>({
     "hsl2x-pro": "features",
     matrix: "features",
@@ -194,6 +206,13 @@ export default function Products({ onQuoteRequested, onViewProductDetails }: Pro
                   id={`product-card-${product.id}`}
                 >
                   <div>
+                    {MEDIA[product.id] && (
+                      <ProductMedia
+                        {...MEDIA[product.id]}
+                        onView3D={onView3D && PRODUCTS_WITH_3D.has(product.id) ? () => onView3D(product.id) : undefined}
+                      />
+                    )}
+
                     {/* Top badging & indicators */}
                     <div className="flex items-center justify-between mb-6">
                       <div className="flex items-center space-x-2">

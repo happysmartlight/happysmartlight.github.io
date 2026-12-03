@@ -2,6 +2,8 @@ import { useState, useEffect, useRef, lazy, Suspense } from "react";
 import { ArrowLeft, Cpu, Layers, Radio, Sliders, Play, Check, Sparkles, Battery, Monitor, Code, Settings, AlertTriangle, Hammer, Zap, Wifi, Eye, X, ZoomIn, ZoomOut, ChevronLeft, ChevronRight, RotateCcw, Share2, Rotate3d, Loader2 } from "lucide-react";
 import { motion } from "motion/react";
 import { discountPercent } from "../price";
+// Sản phẩm có mô hình 3D (khớp trường `model3d` bên dưới).
+import { PRODUCTS_WITH_3D } from "./board3d/products3d";
 
 // three.js nặng (~200 KB gzip) nên chỉ tải khi người xem mở tab 3D.
 const Board3DViewer = lazy(() => import("./board3d/Board3DViewer"));
@@ -12,9 +14,6 @@ interface ProductDetailsPageProps {
   onQuoteRequested: (productName: string) => void;
   onNavigateToProduct: (id: string) => void;
 }
-
-/** Sản phẩm có mô hình 3D (khớp trường `model3d` bên dưới). */
-const PRODUCTS_WITH_3D = new Set(["hsl2x-pro", "hsl4x"]);
 
 export default function ProductDetailsPage({ productId, onBack, onQuoteRequested, onNavigateToProduct }: ProductDetailsPageProps) {
   const [activeView, setActiveView] = useState<"product" | "model3d" | "wiring">("product");

@@ -1,7 +1,8 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Laptop, Cpu, Layers, Radio, Network, SlidersHorizontal, Info } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { useInView } from "../hooks/perf";
+import { createFlow, type Flow } from "./ecosystemFlow";
 
 interface SoftwareNode {
   id: string;
@@ -18,7 +19,6 @@ interface SoftwareNode {
 
 export default function Ecosystem() {
   const [selectedNodeId, setSelectedNodeId] = useState<string>("xlights");
-  const [pulseCount, setPulseCount] = useState<number>(0);
 
   const softwareNodes: SoftwareNode[] = [
     {
@@ -79,14 +79,48 @@ export default function Ecosystem() {
 
   const { ref: sectionRef, inView } = useInView<HTMLElement>();
 
-  // Particle pulse trigger simulation — paused while the section is off-screen.
+  // Dòng hạt sáng trên sơ đồ (canvas 2D, ecosystemFlow.ts). Chỉ chạy khi phần này đang hiện trên màn hình.
+  const schematicRef = useRef<HTMLDivElement>(null);
+  const flowCanvasRef = useRef<HTMLCanvasElement>(null);
+  const appNodeRef = useRef<HTMLDivElement>(null);
+  const routerNodeRef = useRef<HTMLDivElement>(null);
+  const routerIconRef = useRef<HTMLDivElement>(null);
+  const ctrlNodeRef = useRef<HTMLDivElement>(null);
+  const ctrlIconRef = useRef<HTMLDivElement>(null);
+  const ledsRef = useRef<HTMLDivElement>(null);
+  const ch1Ref = useRef<HTMLDivElement>(null);
+  const ch2Ref = useRef<HTMLDivElement>(null);
+  const flowRef = useRef<Flow | null>(null);
+
   useEffect(() => {
-    if (!inView) return;
-    const interval = setInterval(() => {
-      setPulseCount((p) => p + 1);
-    }, selectedNode ? (selectedNode.flowDirection === "fast" ? 1200 : selectedNode.flowDirection === "burst" ? 950 : 1600) : 1500);
-    return () => clearInterval(interval);
-  }, [selectedNode?.flowDirection, selectedNode?.id, inView]);
+    const canvas = flowCanvasRef.current;
+    const container = schematicRef.current;
+    const nodes = [appNodeRef, routerIconRef, routerNodeRef, ctrlIconRef, ctrlNodeRef, ledsRef, ch1Ref, ch2Ref].map((r) => r.current);
+    if (!canvas || !container || nodes.some((n) => !n)) return;
+    const [app, routerIcon, router, controllerIcon, controller, leds, ch1, ch2] = nodes as HTMLDivElement[];
+    const flow = createFlow({
+      canvas,
+      container,
+      anchors: { app, routerIcon, router, controllerIcon, controller, leds, ch1, ch2 },
+      color: selectedNode.particleColor,
+      mode: selectedNode.flowDirection,
+      still: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false,
+    });
+    flowRef.current = flow;
+    return () => {
+      flow.dispose();
+      flowRef.current = null;
+    };
+    // Tạo một lần; đổi phần mềm đi qua setTheme bên dưới.
+  }, []);
+
+  useEffect(() => {
+    flowRef.current?.setTheme(selectedNode.particleColor, selectedNode.flowDirection);
+  }, [selectedNode.particleColor, selectedNode.flowDirection]);
+
+  useEffect(() => {
+    flowRef.current?.setRunning(inView);
+  }, [inView]);
 
   return (
     <section ref={sectionRef} id="ecosystem" className="relative py-[65px] overflow-hidden">
@@ -244,104 +278,12 @@ export default function Ecosystem() {
               </span>
 
               {/* Centered Vertical Canvas */}
-              <div className="relative w-full h-[520px] bg-black/50 border border-white/5 rounded-2xl p-6 flex flex-col justify-between items-center overflow-hidden" id="schematic-canvas">
-                {/* SVG connection lines overlaying the components */}
-                <svg className="absolute inset-0 w-full h-full pointer-events-none animate-pulse-slow" id="schematic-lines">
-                  <defs>
-                    <linearGradient id="vertical-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                      <stop offset="0%" stopColor={selectedNode.particleColor} stopOpacity="0.8" />
-                      <stop offset="100%" stopColor="#00f0ff" stopOpacity="0.8" />
-                    </linearGradient>
-                  </defs>
-
-                  {/* Vertical Connection Wire 1: App to Wifi Router */}
-                  <line
-                    x1="50%"
-                    y1="64"
-                    x2="50%"
-                    y2="152"
-                    stroke="rgba(255,255,255,0.08)"
-                    strokeWidth="3"
-                    strokeDasharray="4 4"
-                  />
-
-                  {/* Vertical Connection Wire 2: Wifi Router to Happy Light Controller */}
-                  <line
-                    x1="50%"
-                    y1="202"
-                    x2="50%"
-                    y2="288"
-                    stroke="rgba(255,255,255,0.08)"
-                    strokeWidth="3"
-                  />
-
-                  {/* Vertical Connection Wire 3: Happy Light Controller to LEDs output */}
-                  <line
-                    x1="50%"
-                    y1="344"
-                    x2="50%"
-                    y2="422"
-                    stroke="rgba(255,255,255,0.08)"
-                    strokeWidth="3"
-                  />
-
-                  {/* Downward moving particles synced with selection */}
-                  {/* Particle 1: App to Router */}
-                  <AnimatePresence>
-                    <motion.circle
-                      key={`vpart1-${pulseCount}`}
-                      cx="50%"
-                      cy="64"
-                      r="4.5"
-                      fill={selectedNode.particleColor}
-                      style={{ filter: "drop-shadow(0 0 6px " + selectedNode.particleColor + ")" }}
-                      animate={{ cy: [64, 152], opacity: [0, 1, 1, 0] }}
-                      transition={{
-                        duration: selectedNode.flowDirection === "fast" ? 0.6 : selectedNode.flowDirection === "burst" ? 0.45 : 1.0,
-                        ease: "easeInOut",
-                      }}
-                    />
-                  </AnimatePresence>
-
-                  {/* Particle 2: Router to Controller */}
-                  <AnimatePresence>
-                    <motion.circle
-                      key={`vpart2-${pulseCount}`}
-                      cx="50%"
-                      cy="202"
-                      r="5.5"
-                      fill="#00f0ff"
-                      style={{ filter: "drop-shadow(0 0 8px #00f0ff)" }}
-                      animate={{ cy: [202, 288], opacity: [0, 1, 1, 0] }}
-                      transition={{
-                        duration: selectedNode.flowDirection === "fast" ? 0.5 : selectedNode.flowDirection === "burst" ? 0.35 : 0.8,
-                        ease: "linear",
-                        delay: selectedNode.flowDirection === "fast" ? 0.25 : selectedNode.flowDirection === "burst" ? 0.15 : 0.4,
-                      }}
-                    />
-                  </AnimatePresence>
-
-                  {/* Particle 3: Controller to LEDs */}
-                  <AnimatePresence>
-                    <motion.circle
-                      key={`vpart3-${pulseCount}`}
-                      cx="50%"
-                      cy="344"
-                      r="4.5"
-                      fill="#ff007f"
-                      style={{ filter: "drop-shadow(0 0 6px #ff007f)" }}
-                      animate={{ cy: [344, 422], opacity: [1, 0.8, 0] }}
-                      transition={{
-                        duration: 0.45,
-                        ease: "easeOut",
-                        delay: selectedNode.flowDirection === "fast" ? 0.65 : selectedNode.flowDirection === "burst" ? 0.45 : 1.1,
-                      }}
-                    />
-                  </AnimatePresence>
-                </svg>
+              <div ref={schematicRef} className="relative w-full h-[520px] bg-black/50 border border-white/5 rounded-2xl p-6 flex flex-col justify-between items-center overflow-hidden" id="schematic-canvas">
+                {/* Dây nối + dòng hạt sáng + LED sáng (canvas 2D vẽ đè lên các nút, không nhận chuột). */}
+                <canvas ref={flowCanvasRef} aria-hidden="true" className="pointer-events-none absolute inset-0 z-20 h-full w-full" />
 
                 {/* Vertical Node 1: Source Application */}
-                <div className="flex flex-col items-center space-y-1 z-10" id="schematic-node-app">
+                <div ref={appNodeRef} className="flex flex-col items-center space-y-1 z-10" id="schematic-node-app">
                   <div className={`w-14 h-14 rounded-2xl flex items-center justify-center bg-slate-900 border transition-all duration-300 ${
                     selectedNode.glowColor === "pink"
                       ? "border-neon-pink/40 shadow-glow-pink/30 text-neon-pink-bright"
@@ -364,8 +306,8 @@ export default function Ecosystem() {
                 </div>
 
                 {/* Vertical Node 2: Wi-Fi Router / Network */}
-                <div className="flex flex-col items-center space-y-1 z-10" id="schematic-node-router">
-                  <div className="w-11 h-11 rounded-xl flex items-center justify-center bg-slate-900 border border-white/10 text-slate-300">
+                <div ref={routerNodeRef} className="flex flex-col items-center space-y-1 z-10" id="schematic-node-router">
+                  <div ref={routerIconRef} className="w-11 h-11 rounded-xl flex items-center justify-center bg-slate-900 border border-white/10 text-slate-300">
                     <Radio className="w-5 h-5 text-[#00f0ff] animate-pulse" />
                   </div>
                   <span className="text-[10px] font-mono font-bold uppercase text-slate-300">
@@ -377,8 +319,8 @@ export default function Ecosystem() {
                 </div>
 
                 {/* Vertical Node 3: Happy Smart Light Hardware */}
-                <div className="flex flex-col items-center space-y-1 z-10" id="schematic-node-controller">
-                  <div className="w-16 h-16 rounded-2xl flex items-center justify-center bg-slate-950 border-2 border-[#00f0ff] shadow-glow-blue text-white relative">
+                <div ref={ctrlNodeRef} className="flex flex-col items-center space-y-1 z-10" id="schematic-node-controller">
+                  <div ref={ctrlIconRef} className="w-16 h-16 rounded-2xl flex items-center justify-center bg-slate-950 border-2 border-[#00f0ff] shadow-glow-blue text-white relative">
                     <div className="absolute top-1 right-1 w-2 h-2 rounded-full bg-red-500 animate-ping" />
                     <Cpu className="w-8 h-8 text-[#00f0ff]" />
                   </div>
@@ -392,36 +334,16 @@ export default function Ecosystem() {
 
                 {/* Vertical Node 4: LEDs arrays */}
                 <div className="flex flex-col items-center space-y-2 z-10" id="schematic-node-leds">
-                  <div className="flex space-x-3 bg-slate-900/80 px-4 py-1.5 rounded-xl border border-white/10 shadow-lg" id="schematic-led-strips">
+                  <div ref={ledsRef} className="flex space-x-3 bg-slate-900/80 px-4 py-1.5 rounded-xl border border-white/10 shadow-lg" id="schematic-led-strips">
                     {/* Strip CH1 */}
                     <div className="flex space-x-1 items-center">
                       <span className="text-[8px] font-mono text-slate-500 mr-1 font-bold">CH1</span>
-                      {Array.from({ length: 4 }).map((_, i) => (
-                        <div
-                          key={i}
-                          className="w-2.5 h-2.5 rounded-full"
-                          style={{
-                            backgroundColor: selectedNode.particleColor,
-                            boxShadow: `0 0 8px ${selectedNode.particleColor}`,
-                            opacity: 0.4 + i * 0.2,
-                          }}
-                        />
-                      ))}
+                      <div ref={ch1Ref} className="h-2.5 w-[72px] sm:w-[117px]" />
                     </div>
                     {/* Strip CH2 */}
                     <div className="flex space-x-1 items-center border-l border-white/10 pl-3">
                       <span className="text-[8px] font-mono text-slate-500 mr-1 font-bold">CH2</span>
-                      {Array.from({ length: 4 }).map((_, i) => (
-                        <div
-                          key={i}
-                          className="w-2.5 h-2.5 rounded-full"
-                          style={{
-                            backgroundColor: "rgba(0, 240, 255, 0.8)",
-                            boxShadow: "0 0 8px rgba(0, 240, 255, 0.8)",
-                            opacity: 0.4 + i * 0.2,
-                          }}
-                        />
-                      ))}
+                      <div ref={ch2Ref} className="h-2.5 w-[72px] sm:w-[117px]" />
                     </div>
                   </div>
                   <span className="text-[9px] font-mono text-pink-500 uppercase leading-none tracking-wider font-semibold">

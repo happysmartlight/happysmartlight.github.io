@@ -1,6 +1,8 @@
 # Nhận ảnh chờ (dataURL webp base64, gửi dạng text/plain) từ scripts/scene3d-posters.html, ghi vào public/img/home.
 # Chỉ nghe 127.0.0.1, chỉ nhận đúng 4 tên file. Chạy: python scripts/scene3d-posters-save.py
-import base64, http.server, os
+import base64, http.server, os, sys
+# Console Windows mặc định cp1252, in tiếng Việt sẽ lỗi ngay dòng print cuối.
+sys.stdout.reconfigure(encoding="utf-8")
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "public", "img", "home")
 ALLOWED = {"hero-3d.webp", "hero-3d-mobile.webp", "poi-light.webp", "poi-light-square.webp"}
 class H(http.server.BaseHTTPRequestHandler):

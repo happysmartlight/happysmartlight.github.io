@@ -1,8 +1,9 @@
-// Cảnh 3D của hero trang chủ: bo HSL 4X thật (cùng GLB với trình xem 3D) + 4 dải LED nối từ 4 cổng P15–P18
-// quấn quanh bo. Cuộn trong hero thì máy quay bay vào chip rồi sang 4 cổng (3 mốc), chữ trên cảnh mờ / hiện
-// theo cùng vị trí cuộn. Chỉ nạp qua import() động trong Hero.tsx.
+// Cảnh 3D của hero trang chủ: bo HSL 4X + bo HSL 2X PRO thật (cùng GLB với trình xem 3D), mỗi cổng LED nối
+// ra một dải LED quấn quanh bo (4X: P15–P18, 2X PRO: P15–P16). Cuộn trong hero thì máy quay bay vào chip 4X,
+// sang 4 cổng 4X rồi sang bo 2X PRO (4 mốc), chữ trên cảnh mờ / hiện theo cùng vị trí cuộn.
+// Chỉ nạp qua import() động trong Hero.tsx.
 //
-// Toạ độ: 1 đơn vị = 10 mm, gốc ở tâm bo, mặt trước hướng +Y (giống board3d/boards.ts).
+// Toạ độ: 1 đơn vị = 10 mm, gốc ở tâm bo 4X, mặt trước hướng +Y (giống board3d/boards.ts).
 import {
   AdditiveBlending,
   AmbientLight,
@@ -36,7 +37,7 @@ import {
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import type { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
-import { BOARDS } from "../board3d/boards";
+import { BOARDS, type BoardConfig } from "../board3d/boards";
 import { BLUE, PINK, PURPLE, WHITE, buildEnvironment, clamp, dotTexture, dust, haloPoints, lerp, makeBloom, makeRenderer, palette, smooth } from "./common";
 import type { Quality } from "./support";
 
@@ -47,6 +48,8 @@ export interface HeroOverlays {
   copy: HTMLElement | null;
   cap1: HTMLElement | null;
   cap2: HTMLElement | null;
+  /** Chú thích bo 2X PRO (mốc cuối). */
+  cap3?: HTMLElement | null;
   hint: HTMLElement | null;
 }
 
@@ -68,29 +71,77 @@ export interface HeroEngine {
   dispose(): void;
 }
 
-const BOARD = BOARDS["hsl4x"];
-const SIZE = BOARD.size;
-const padX = (5.75 - SIZE.w / 2) / 10;
-const padZ = (y: number) => (y - SIZE.h / 2) / 10;
-/** P17, P18 ở mặt trước; P15, P16 ở mặt sau (x = 5,75 mm, đúng toạ độ KiCad trong boards.ts). */
-const STRIPS = [
-  { pad: [padX, 0.1, padZ(19.78)], R: 3.7, yc: 0.75, rot: [0.38, 0, 0.1] },
-  { pad: [padX, 0.1, padZ(23.75)], R: 4.5, yc: -0.45, rot: [-0.28, 0, -0.14] },
-  { pad: [padX, -0.1, padZ(19.78)], R: 5.3, yc: 1.45, rot: [0.62, 0, 0.18] },
-  { pad: [padX, -0.1, padZ(23.75)], R: 6.1, yc: -1.3, rot: [-0.52, 0, -0.06] },
-] as const;
+type V3 = readonly [number, number, number];
+/** Một dải LED: pad cổng (toạ độ của bo), vòng bán kính R quanh tâm (0, yc, zc) nghiêng rot, dây đi ra x = exitX. */
+interface StripDef {
+  pad: V3;
+  R: number;
+  yc: number;
+  zc: number;
+  rot: V3;
+  exitX: number;
+}
+interface UnitDef {
+  board: BoardConfig;
+  /** Vị trí / góc xoay của bo trong cảnh (bo 4X ở gốc). */
+  pos: V3;
+  rot: V3;
+  strips: StripDef[];
+}
 
-/**
- * 3 mốc máy quay theo vị trí cuộn. off = dời cảnh sang phải (màn ngang: chữ bên trái).
- * offY = dời cảnh lên (màn dọc): âm ở mốc đầu vì chữ nằm nửa trên, dương sau đó để chừa chỗ chú thích dưới đáy.
- */
-const KEYFRAMES = [
-  { p: 0.0, target: [0, 0, 0], r: 13, theta: -0.55, phi: 1.12, off: 0.24, offY: -0.24 },
-  { p: 0.5, target: [0.7, 0.25, 0.35], r: 6.2, theta: 0.32, phi: 0.72, off: 0.12, offY: 0.1 },
-  { p: 1.0, target: [-1.25, 0, 0.7], r: 7.6, theta: -1.35, phi: 0.98, off: -0.2, offY: 0.1 },
+const B4 = BOARDS["hsl4x"];
+const B2 = BOARDS["hsl2x-pro"];
+const padOf = (b: BoardConfig, x: number, y: number, side: 1 | -1): V3 => [(x - b.size.w / 2) / 10, side * 0.1, (y - b.size.h / 2) / 10];
+/** Bo 2X PRO nằm sau, bên phải bo 4X (nhìn từ mốc đầu), nhỏ hơn đúng tỉ lệ thật. */
+const DUO_POS: V3 = [5.0, 0.45, -2.85];
+const UNITS: UnitDef[] = [
+  {
+    board: B4,
+    pos: [0, 0, 0],
+    rot: [0, 0, 0],
+    // P17, P18 ở mặt trước; P15, P16 ở mặt sau (x = 5,75 mm, đúng toạ độ KiCad trong boards.ts).
+    strips: [
+      { pad: padOf(B4, 5.75, 19.78, 1), R: 3.7, yc: 0.75, zc: -0.6, rot: [0.38, 0, 0.1], exitX: -2.55 },
+      { pad: padOf(B4, 5.75, 23.75, 1), R: 4.5, yc: -0.45, zc: -0.6, rot: [-0.28, 0, -0.14], exitX: -2.55 },
+      { pad: padOf(B4, 5.75, 19.78, -1), R: 5.3, yc: 1.45, zc: -0.6, rot: [0.62, 0, 0.18], exitX: -2.55 },
+      { pad: padOf(B4, 5.75, 23.75, -1), R: 6.1, yc: -1.3, zc: -0.6, rot: [-0.52, 0, -0.06], exitX: -2.55 },
+    ],
+  },
+  {
+    board: B2,
+    pos: DUO_POS,
+    rot: [0.1, -0.35, 0.06],
+    // P15, P16 ở mặt trước, x = 2,62 mm (boards.ts).
+    strips: [
+      { pad: padOf(B2, 2.62, 10.62, 1), R: 2.5, yc: 0.45, zc: -0.3, rot: [0.42, 0, 0.12], exitX: -2.3 },
+      { pad: padOf(B2, 2.62, 14.38, 1), R: 3.2, yc: -0.4, zc: -0.3, rot: [-0.34, 0, -0.1], exitX: -2.3 },
+    ],
+  },
 ];
 
-const COMET = [PINK, BLUE, PURPLE, new Color("#22e8ff")];
+/**
+ * 4 mốc máy quay theo vị trí cuộn. off = dời cảnh sang phải (màn ngang: chữ bên trái).
+ * offY = dời cảnh lên (màn dọc): âm ở mốc đầu vì chữ nằm nửa trên, dương sau đó để chừa chỗ chú thích dưới đáy.
+ * arc = lùi máy quay thêm ở giữa đoạn bay tới mốc này (không thì máy quay sượt qua bo 4X khi sang bo 2X PRO).
+ * por = giá trị thay thế cho màn dọc.
+ */
+interface Shot {
+  target: V3;
+  r: number;
+  theta: number;
+  phi: number;
+}
+const KEYFRAMES: (Shot & { p: number; off: number; offY: number; arc?: number; por?: Partial<Shot> & { offY?: number } })[] = [
+  // Màn dọc: chữ chiếm nửa trên, chỉ còn một dải thấp cho cảnh. Nhìn thấp hơn, lùi xa hơn, nhắm vào giữa hai bo
+  // để hai bo nằm cạnh nhau (4X trái, 2X PRO phải) thay vì 2X PRO nằm cao, bị khối chữ che.
+  { p: 0.0, target: [0, 0, 0], r: 13, theta: -0.64, phi: 1.12, off: 0.24, offY: -0.24, por: { target: [2.0, 0.3, -1.2], r: 18.2, theta: -0.35, phi: 1.28, offY: -0.28 } },
+  { p: 1 / 3, target: [0.7, 0.25, 0.35], r: 6.2, theta: 0.32, phi: 0.72, off: 0.12, offY: 0.1 },
+  { p: 2 / 3, target: [-1.25, 0, 0.7], r: 7.6, theta: -1.35, phi: 0.98, off: -0.2, offY: 0.1 },
+  // Nhìn thấp từ phía pad: vòng LED to nhất của 4X đi ngang phía trên bo 2X PRO, nhìn cao sẽ bị nó che.
+  { p: 1.0, target: [DUO_POS[0] - 0.15, DUO_POS[1], DUO_POS[2] + 0.15], r: 8.2, theta: -0.95, phi: 1.1, off: 0.18, offY: 0.1, arc: 5, por: { r: 11, offY: 0.15 } },
+];
+
+const COMET = [PINK, BLUE, PURPLE, new Color("#22e8ff"), new Color("#ff5ad1"), new Color("#5cf2ff")];
 const FIRE_A = new Color("#ff2a00");
 const FIRE_B = new Color("#ffb020");
 const DIM = new Color(0.012, 0.012, 0.02);
@@ -145,47 +196,69 @@ export function createHeroEngine(opts: HeroEngineOptions): HeroEngine {
 
   // ---- Bo mạch: cùng GLB và cách đổi vật liệu như board3d/engine.ts ----
   const owned: { geometries: BufferGeometry[]; materials: Material[] } = { geometries: [], materials: [] };
-  let boardRoot: Object3D | null = null;
+  const boardRoots: Object3D[] = [];
   let disposed = false;
+  let failed = false;
   let boardReady = false;
   let bootT = 0;
+  const fail = (error: unknown) => {
+    if (disposed || failed) return;
+    failed = true;
+    opts.onError(error);
+  };
+
+  // Cả hai bo phủ hàn trắng, pad mạ vàng (giống bo thật): dùng chung vật liệu.
+  const pad = new MeshStandardMaterial({ color: "#f3cf74", metalness: 0.7, roughness: 0.42 });
+  const mask = new MeshPhysicalMaterial({ color: "#f4f3ee", roughness: 0.42, clearcoat: 0.35, clearcoatRoughness: 0.4 });
+  const silk = new MeshStandardMaterial({ color: "#0b0b0d", roughness: 0.7, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+  const substrate = new MeshStandardMaterial({ color: "#e9e6da", roughness: 0.8 });
+  owned.materials.push(pad, mask, silk, substrate);
+
+  // Mỗi bo một nhóm đặt sẵn vị trí; dải LED của bo dựng trong toạ độ của nhóm đó.
+  const groups = UNITS.map((u) => {
+    const g = new Group();
+    g.position.set(...u.pos);
+    g.rotation.set(...u.rot);
+    g.updateMatrix();
+    rig.add(g);
+    return g;
+  });
 
   const loader = new GLTFLoader();
   loader.setMeshoptDecoder(MeshoptDecoder);
-  loader.load(
-    BOARD.src,
-    (gltf) => {
-      if (disposed) return;
-      try {
-        buildBoard(gltf.scene);
+  let pending = UNITS.length;
+  UNITS.forEach((u, i) =>
+    loader.load(
+      u.board.src,
+      (gltf) => {
+        if (disposed || failed) return;
+        try {
+          buildBoard(gltf.scene, u.board, groups[i]);
+        } catch (error) {
+          fail(error);
+          return;
+        }
+        if (--pending > 0) return;
         boardReady = true;
         bootT = clock;
         canvas.style.opacity = "1";
         opts.onReady();
-      } catch (error) {
-        opts.onError(error);
-      }
-    },
-    undefined,
-    (error) => {
-      if (!disposed) opts.onError(error);
-    },
+      },
+      undefined,
+      fail,
+    ),
   );
 
-  function buildBoard(root: Object3D) {
-    const pad = new MeshStandardMaterial(BOARD.padFinish ?? { color: "#f3cf74", metalness: 0.7, roughness: 0.42 });
-    const mask = new MeshPhysicalMaterial({ color: "#f4f3ee", roughness: 0.42, clearcoat: 0.35, clearcoatRoughness: 0.4 });
-    const silk = new MeshStandardMaterial({ color: "#0b0b0d", roughness: 0.7, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
-    const substrate = new MeshStandardMaterial({ color: "#e9e6da", roughness: 0.8 });
-    const ledColor = BOARD.powerLedColor ?? "#22ff66";
+  function buildBoard(root: Object3D, board: BoardConfig, parent: Group) {
+    const ledColor = board.powerLedColor ?? "#22ff66";
     const ledOn = new MeshStandardMaterial({ color: ledColor, emissive: ledColor, emissiveIntensity: 5, roughness: 0.4 });
-    owned.materials.push(pad, mask, silk, substrate, ledOn);
+    owned.materials.push(ledOn);
     const old = new Set<Material>();
     const hsl = { h: 0, s: 0, l: 0 };
     const comp = (name: string, src: MeshStandardMaterial) => {
       const color = src.color ? src.color.clone() : new Color("#888888");
       color.getHSL(hsl);
-      if (name === BOARD.powerLed && hsl.h > 0.25 && hsl.h < 0.45) return ledOn;
+      if (name === board.powerLed && hsl.h > 0.25 && hsl.h < 0.45) return ledOn;
       const m = new MeshStandardMaterial({ color, roughness: 0.55, metalness: 0.05 });
       owned.materials.push(m);
       if (name === "U4" && hsl.l > 0.95) {
@@ -204,11 +277,11 @@ export function createHeroEngine(opts: HeroEngineOptions): HeroEngine {
     const outer = new Group();
     outer.scale.setScalar(100);
     const inner = new Group();
-    inner.position.set(-BOARD.center[0], -BOARD.center[1], -BOARD.center[2]);
+    inner.position.set(-board.center[0], -board.center[1], -board.center[2]);
     inner.add(root);
     outer.add(inner);
-    rig.add(outer);
-    boardRoot = outer;
+    parent.add(outer);
+    boardRoots.push(outer);
     const container = root.getObjectByName("SUBSTRATE")?.parent ?? root;
     for (const obj of container.children) {
       const name = obj.name;
@@ -229,7 +302,7 @@ export function createHeroEngine(opts: HeroEngineOptions): HeroEngine {
     old.forEach((m) => m.dispose());
   }
 
-  // ---- 4 dải LED + dây nối cổng ----
+  // ---- Dải LED + dây nối cổng (4 dải của 4X, 2 dải của 2X PRO) ----
   const spacing = quality === "high" ? 0.25 : 0.33;
   const stripMat = new MeshStandardMaterial({ color: "#121419", roughness: 0.45, metalness: 0.3 });
   const wireMat = new MeshStandardMaterial({ color: "#2b303b", roughness: 0.5, metalness: 0.2 });
@@ -237,30 +310,36 @@ export function createHeroEngine(opts: HeroEngineOptions): HeroEngine {
   const ledStrip: number[] = [];
   const ledU: number[] = [];
   const ledPos: Vector3[] = [];
-  const wires: CatmullRomCurve3[] = [];
-  STRIPS.forEach((s, k) => {
-    const e = new Euler(s.rot[0], s.rot[1], s.rot[2]);
-    const ring = (phi: number) => new Vector3(s.R * Math.cos(phi), 0, s.R * Math.sin(phi)).applyEuler(e).add(new Vector3(0, s.yc, -0.6));
-    const pts: Vector3[] = [];
-    for (let i = 0; i <= 72; i++) pts.push(ring(Math.PI + (i / 72) * Math.PI * 1.42));
-    const curve = new CatmullRomCurve3(pts);
-    const tube = new TubeGeometry(curve, quality === "high" ? 360 : 200, 0.055, 6);
-    owned.geometries.push(tube);
-    rig.add(new Mesh(tube, stripMat));
-    const pad = new Vector3(s.pad[0], s.pad[1], s.pad[2]);
-    const a = new Vector3(-2.55, s.pad[1] * 4, s.pad[2]);
-    const b = a.clone().lerp(pts[0], 0.55).add(new Vector3(0, 0, 0.35));
-    const wire = new CatmullRomCurve3([pad, a, b, pts[0]]);
-    const wireGeo = new TubeGeometry(wire, 64, 0.022, 6);
-    owned.geometries.push(wireGeo);
-    rig.add(new Mesh(wireGeo, wireMat));
-    wires.push(wire);
-    const n = Math.floor(curve.getLength() / spacing);
-    curve.getSpacedPoints(n - 1).forEach((p, i) => {
-      ledPos.push(p);
-      ledStrip.push(k);
-      ledU.push(i / (n - 1));
-    });
+  /** Dây nối cổng, trong toạ độ của bo; m đưa điểm trên dây về toạ độ của rig (cho gói dữ liệu chạy trên dây). */
+  const wires: { curve: CatmullRomCurve3; m: Matrix4 }[] = [];
+  let k = 0;
+  UNITS.forEach((u, ui) => {
+    const group = groups[ui];
+    for (const s of u.strips) {
+      const e = new Euler(s.rot[0], s.rot[1], s.rot[2]);
+      const ring = (phi: number) => new Vector3(s.R * Math.cos(phi), 0, s.R * Math.sin(phi)).applyEuler(e).add(new Vector3(0, s.yc, s.zc));
+      const pts: Vector3[] = [];
+      for (let i = 0; i <= 72; i++) pts.push(ring(Math.PI + (i / 72) * Math.PI * 1.42));
+      const curve = new CatmullRomCurve3(pts);
+      const tube = new TubeGeometry(curve, quality === "high" ? 360 : 200, 0.055, 6);
+      owned.geometries.push(tube);
+      group.add(new Mesh(tube, stripMat));
+      const padAt = new Vector3(s.pad[0], s.pad[1], s.pad[2]);
+      const a = new Vector3(s.exitX, s.pad[1] * 4, s.pad[2]);
+      const b = a.clone().lerp(pts[0], 0.55).add(new Vector3(0, 0, 0.35));
+      const wire = new CatmullRomCurve3([padAt, a, b, pts[0]]);
+      const wireGeo = new TubeGeometry(wire, 64, 0.022, 6);
+      owned.geometries.push(wireGeo);
+      group.add(new Mesh(wireGeo, wireMat));
+      wires.push({ curve: wire, m: group.matrix });
+      const n = Math.floor(curve.getLength() / spacing);
+      curve.getSpacedPoints(n - 1).forEach((p, i) => {
+        ledPos.push(p.applyMatrix4(group.matrix));
+        ledStrip.push(k);
+        ledU.push(i / (n - 1));
+      });
+      k++;
+    }
   });
   const LEDS = ledPos.length;
   const ledGeo = new SphereGeometry(0.078, 12, 8);
@@ -326,14 +405,15 @@ export function createHeroEngine(opts: HeroEngineOptions): HeroEngine {
 
   // ---- Máy quay theo vị trí cuộn + nghiêng theo chuột ----
   const cam = { target: new Vector3(), r: 13, theta: -0.55, phi: 1.12, off: 0.24, offY: 0.2 };
+  const shot = (f: (typeof KEYFRAMES)[number]) => (portrait && f.por ? { ...f, ...f.por } : f);
   function camAt(p: number) {
     let i = 0;
     while (i < KEYFRAMES.length - 2 && p > KEYFRAMES[i + 1].p) i++;
-    const A = KEYFRAMES[i];
-    const B = KEYFRAMES[i + 1];
+    const A = shot(KEYFRAMES[i]);
+    const B = shot(KEYFRAMES[i + 1]);
     const k = smooth((p - A.p) / (B.p - A.p));
     cam.target.set(lerp(A.target[0], B.target[0], k), lerp(A.target[1], B.target[1], k), lerp(A.target[2], B.target[2], k));
-    cam.r = lerp(A.r, B.r, k);
+    cam.r = lerp(A.r, B.r, k) + (B.arc ?? 0) * Math.sin(Math.PI * k);
     cam.theta = lerp(A.theta, B.theta, k);
     cam.phi = lerp(A.phi, B.phi, k);
     cam.off = lerp(A.off, B.off, k);
@@ -360,11 +440,11 @@ export function createHeroEngine(opts: HeroEngineOptions): HeroEngine {
   function applyOverlays(p: number) {
     if (Math.abs(p - lastOverlay) < 0.0005) return;
     lastOverlay = p;
-    const o0 = 1 - smooth(p / 0.16);
+    const o0 = 1 - smooth(p / 0.11);
     // Lớp tối sau chữ + thanh hiệu ứng trên điện thoại đọc 2 giá trị này bằng CSS (Hero.tsx).
     section.style.setProperty("--hero-intro", o0.toFixed(3));
     section.dataset.intro = o0 > 0.5 ? "1" : "0";
-    const { copy, cap1, cap2, hint } = overlays;
+    const { copy, cap1, cap2, cap3, hint } = overlays;
     if (copy) {
       copy.style.opacity = String(o0);
       copy.style.transform = `translate3d(0, ${-(1 - o0) * 40}px, 0)`;
@@ -372,10 +452,12 @@ export function createHeroEngine(opts: HeroEngineOptions): HeroEngine {
       copy.style.visibility = o0 < 0.01 ? "hidden" : "";
     }
     if (hint) hint.style.opacity = String(o0);
-    const o1 = band(p, 0.28, 0.4, 0.58, 0.66);
-    const o2 = band(p, 0.74, 0.86, 1.1, 1.2);
+    // Mỗi chú thích hiện quanh mốc máy quay của nó (1/3, 2/3, 1).
+    const o1 = band(p, 0.19, 0.27, 0.39, 0.44);
+    const o2 = band(p, 0.52, 0.6, 0.72, 0.77);
+    const o3 = band(p, 0.85, 0.93, 1.1, 1.2);
     // Chú thích nằm trong lớp pointer-events: none; chỉ nhận bấm khi đang hiện (có liên kết bên trong).
-    for (const [el, o] of [[cap1, o1], [cap2, o2]] as const) {
+    for (const [el, o] of [[cap1, o1], [cap2, o2], [cap3, o3]] as const) {
       if (!el) continue;
       el.style.opacity = String(o);
       el.style.transform = `translate3d(0, ${(1 - o) * 24}px, 0)`;
@@ -397,8 +479,9 @@ export function createHeroEngine(opts: HeroEngineOptions): HeroEngine {
     renderer.setSize(W, H, false);
     composer?.setSize(W, H);
     camera.aspect = W / H;
-    // Màn dọc (điện thoại): mở rộng góc nhìn để bo không bị cắt hai bên.
-    camera.fov = portrait ? 32 + (1 - camera.aspect) * 28 : 32;
+    // Màn dọc (điện thoại): mở rộng góc nhìn để bo không bị cắt hai bên. Màn ngang hẹp hơn 16:9 (16:10, máy tính
+    // bảng ngang) cũng mở rộng một chút, không thì bo 2X PRO ở mép phải bị cắt.
+    camera.fov = portrait ? 32 + (1 - camera.aspect) * 28 : 32 + Math.max(0, 16 / 9 - camera.aspect) * 12;
     camera.updateProjectionMatrix();
     onScroll();
   }
@@ -464,7 +547,7 @@ export function createHeroEngine(opts: HeroEngineOptions): HeroEngine {
     halo.needsUpdate = true;
     packets.forEach((sp, k) => {
       const f = (t * 0.9 + k * 0.23) % 1;
-      wires[k].getPoint(f, sp.position);
+      wires[k].curve.getPoint(f, sp.position).applyMatrix4(wires[k].m);
       sp.material.opacity = boardReady ? Math.sin(f * Math.PI) : 0;
     });
     if (composer) composer.render();
@@ -511,10 +594,11 @@ export function createHeroEngine(opts: HeroEngineOptions): HeroEngine {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("pointermove", onPointer);
       composer?.dispose();
-      boardRoot?.traverse((o) => {
-        const mesh = o as Mesh;
-        if (mesh.isMesh) mesh.geometry.dispose();
-      });
+      for (const root of boardRoots)
+        root.traverse((o) => {
+          const mesh = o as Mesh;
+          if (mesh.isMesh) mesh.geometry.dispose();
+        });
       owned.geometries.forEach((g) => g.dispose());
       owned.materials.forEach((m) => m.dispose());
       grid.geometry.dispose();
@@ -528,7 +612,7 @@ export function createHeroEngine(opts: HeroEngineOptions): HeroEngine {
       canvas.remove();
       section.style.removeProperty("--hero-intro");
       delete section.dataset.intro;
-      for (const el of [overlays.copy, overlays.cap1, overlays.cap2, overlays.hint]) {
+      for (const el of [overlays.copy, overlays.cap1, overlays.cap2, overlays.cap3, overlays.hint]) {
         if (!el) continue;
         el.style.opacity = "";
         el.style.transform = "";

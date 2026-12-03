@@ -16,10 +16,12 @@ const EFFECTS: { id: HeroEffect; label: string; Icon: typeof Waves; active: stri
 ];
 
 const techBadges = ["ARGB HSL", "xLights", "LedFx", "Art-Net", "E1.31 dmx", "DDP streaming"];
+/** Chấm màu trước mỗi giao thức (xoay vòng theo thứ tự). */
+const BADGE_DOTS = ["bg-neon-pink", "bg-neon-blue", "bg-purple-400"];
 
 /**
  * Hero trang chủ. HTML tĩnh (SSR) = ảnh chụp cảnh 3D + chữ. Sau khi mở trang, máy đủ khoẻ (scene3d/support)
- * thì section dài ra thành khung dính: cuộn để máy quay bay vào chip rồi sang 4 cổng LED.
+ * thì section dài ra thành khung dính: cuộn để máy quay bay vào chip 4X, sang 4 cổng LED rồi sang bo 2X PRO.
  * Phần nhìn thấy ở màn đầu giữ nguyên vị trí giữa hai chế độ nên không bị nhảy bố cục.
  */
 export default function Hero({ onNavigate }: HeroProps) {
@@ -32,6 +34,7 @@ export default function Hero({ onNavigate }: HeroProps) {
   const copyRef = useRef<HTMLDivElement>(null);
   const cap1Ref = useRef<HTMLDivElement>(null);
   const cap2Ref = useRef<HTMLDivElement>(null);
+  const cap3Ref = useRef<HTMLDivElement>(null);
   const hintRef = useRef<HTMLDivElement>(null);
   const engineRef = useRef<HeroEngine | null>(null);
 
@@ -58,7 +61,7 @@ export default function Hero({ onNavigate }: HeroProps) {
           host: canvasHostRef.current,
           section: sectionRef.current,
           quality: qualityTier(),
-          overlays: { copy: copyRef.current, cap1: cap1Ref.current, cap2: cap2Ref.current, hint: hintRef.current },
+          overlays: { copy: copyRef.current, cap1: cap1Ref.current, cap2: cap2Ref.current, cap3: cap3Ref.current, hint: hintRef.current },
           onReady: () => !cancelled && setReady(true),
           onError: fail,
         });
@@ -86,7 +89,7 @@ export default function Hero({ onNavigate }: HeroProps) {
     <section
       id="hero"
       ref={sectionRef}
-      className={`group/hero relative ${is3d ? "h-[220svh] md:h-[260svh]" : ""}`}
+      className={`group/hero relative ${is3d ? "h-[300svh] md:h-[340svh]" : ""}`}
     >
       <div
         className={`${is3d ? "sticky top-0 h-svh min-h-[600px]" : "relative min-h-svh"} isolate flex flex-col overflow-hidden`}
@@ -155,18 +158,42 @@ export default function Hero({ onNavigate }: HeroProps) {
               </button>
             </div>
 
-            <div className="flex flex-col gap-2.5 border-t border-white/5 pt-4 sm:gap-3 sm:pt-6" id="hero-badge-row">
-              <span className="font-mono text-xs uppercase tracking-widest text-slate-500">Hỗ trợ đầy đủ giao thức:</span>
-              {/* Điện thoại: một hàng vuốt ngang để chữ không đẩy cảnh 3D xuống quá thấp. */}
-              <div className="-mx-4 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden">
-                {techBadges.map((tag) => (
-                  <span
-                    key={tag}
-                    className="shrink-0 cursor-default rounded-md border border-white/5 bg-slate-950/80 px-3 py-1 font-mono text-[10px] uppercase tracking-wide text-slate-400 transition-all duration-300 hover:border-neon-blue/40 hover:text-[#00f0ff]"
-                  >
-                    {tag}
-                  </span>
-                ))}
+            {/* Điện thoại: hàng này nằm đè lên bo 3D, nên đặt trong một dải nền tối riêng (chữ sáng, không lẫn vào
+                bo trắng), các giao thức chạy ngang một hàng, mờ dần ở hai mép. Từ sm: hàng tĩnh, xuống dòng như cũ. */}
+            <div
+              className="relative overflow-hidden rounded-2xl border border-white/10 bg-cyber-dark/90 py-3 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.95)] sm:overflow-visible sm:rounded-none sm:border-0 sm:border-t sm:border-white/5 sm:bg-transparent sm:pb-0 sm:pt-6 sm:shadow-none"
+              id="hero-badge-row"
+            >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-neon-blue/80 to-transparent sm:hidden"
+              />
+              <p className="flex items-center gap-2 px-3.5 font-mono text-[11px] uppercase tracking-widest text-slate-200 sm:px-0 sm:text-xs sm:text-slate-400">
+                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-neon-blue shadow-[0_0_8px_#00e5ff]" />
+                Hỗ trợ đầy đủ giao thức:
+              </p>
+              <div className="mt-2.5 overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_7%,#000_93%,transparent)] [scrollbar-width:none] motion-reduce:overflow-x-auto sm:mt-3 sm:overflow-visible sm:[mask-image:none] [&::-webkit-scrollbar]:hidden">
+                {/* Hai bản giống hệt nhau, dịch -50% là khớp liền mạch (keyframes marquee, index.css). Không dùng lớp
+                    anim-marquee: lớp đó nằm ngoài layer nên thắng mọi lớp sm: của Tailwind, máy tính cũng sẽ chạy theo. */}
+                <div className="flex w-max motion-safe:max-sm:[animation:marquee_26s_linear_infinite] sm:w-auto">
+                  {[0, 1].map((copy) => (
+                    <ul
+                      key={copy}
+                      aria-hidden={copy === 1 ? true : undefined}
+                      className={`flex shrink-0 gap-2 pr-2 sm:flex-wrap sm:pr-0 ${copy === 1 ? "motion-reduce:hidden sm:hidden" : ""}`}
+                    >
+                      {techBadges.map((tag, i) => (
+                        <li
+                          key={tag}
+                          className="flex shrink-0 cursor-default items-center gap-1.5 rounded-md border border-white/10 bg-slate-900 px-2.5 py-1 font-mono text-[11px] uppercase tracking-wide text-slate-100 transition-colors duration-300 hover:border-neon-blue/40 hover:text-[#00f0ff] sm:border-white/5 sm:bg-slate-950/80 sm:px-3 sm:text-[10px] sm:text-slate-300"
+                        >
+                          <span aria-hidden="true" className={`h-1 w-1 rounded-full ${BADGE_DOTS[i % BADGE_DOTS.length]}`} />
+                          {tag}
+                        </li>
+                      ))}
+                    </ul>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
@@ -194,6 +221,16 @@ export default function Hero({ onNavigate }: HeroProps) {
                       title="Tối đa 8.192 LED"
                       body="Mỗi cổng tới 2.048 LED. Trên 1.024 LED một cổng là chế độ Ultra Power HSL: chip nóng hơn, nên dán miếng nhôm tản nhiệt lên chip."
                       link={{ to: "/san-pham/hsl4x", label: "Xem thông số HSL 4X" }}
+                    />
+                  </div>
+                </div>
+                <div className="absolute bottom-24 left-4 right-[72px] sm:left-6 md:landscape:bottom-auto md:landscape:left-6 md:landscape:right-auto md:landscape:top-1/2 md:landscape:w-[22rem] md:landscape:-translate-y-1/2 lg:landscape:left-8">
+                  <div ref={cap3Ref} style={{ opacity: 0, visibility: "hidden" }} className="mx-auto max-w-sm md:landscape:mx-0">
+                    <Caption
+                      kicker="Bộ điều khiển HSL 2X PRO"
+                      title="Gọn 37,5 × 20 mm, vừa gậy POI"
+                      body="2 cổng LED P15, P16, mỗi cổng tới 2.048 LED. Trên 1.024 LED một cổng là chế độ Ultra Power HSL: chip nóng hơn, nên dán miếng nhôm tản nhiệt lên chip. PCB 4 lớp, ăng-ten rời."
+                      link={{ to: "/san-pham/hsl2x-pro/#3d", label: "Xoay bo 2X PRO 3D" }}
                     />
                   </div>
                 </div>

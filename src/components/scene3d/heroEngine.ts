@@ -22,6 +22,7 @@ import {
   MeshPhysicalMaterial,
   MeshStandardMaterial,
   PerspectiveCamera,
+  QuadraticBezierCurve3,
   Scene,
   SphereGeometry,
   Spherical,
@@ -38,7 +39,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import type { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
 import { BOARDS, type BoardConfig } from "../board3d/boards";
-import { BLUE, PINK, PURPLE, WHITE, buildEnvironment, clamp, dotTexture, dust, haloPoints, lerp, makeBloom, makeRenderer, palette, smooth } from "./common";
+import { BLUE, PINK, PURPLE, WHITE, buildEnvironment, clamp, dotTexture, dust, haloPoints, lerp, makeBloom, makeRenderer, palette, ringTexture, smooth } from "./common";
 import type { Quality } from "./support";
 
 export type HeroEffect = "flow" | "comet" | "music" | "fire";
@@ -48,8 +49,10 @@ export interface HeroOverlays {
   copy: HTMLElement | null;
   cap1: HTMLElement | null;
   cap2: HTMLElement | null;
-  /** Chú thích bo 2X PRO (mốc cuối). */
+  /** Chú thích bo 2X PRO. */
   cap3?: HTMLElement | null;
+  /** Thẻ nhịp cuối (hai bo chạy chung một show). */
+  cap4?: HTMLElement | null;
   hint: HTMLElement | null;
 }
 
@@ -120,7 +123,8 @@ const UNITS: UnitDef[] = [
 ];
 
 /**
- * 4 mốc máy quay theo vị trí cuộn. off = dời cảnh sang phải (màn ngang: chữ bên trái).
+ * 5 mốc máy quay theo vị trí cuộn: toàn cảnh → chip 4X → 4 cổng 4X → bo 2X PRO → nhịp cuối (hai bo chạy chung
+ * một show, nhìn cao). off = dời cảnh sang phải (màn ngang: chữ bên trái).
  * offY = dời cảnh lên (màn dọc): âm ở mốc đầu vì chữ nằm nửa trên, dương sau đó để chừa chỗ chú thích dưới đáy.
  * arc = lùi máy quay thêm ở giữa đoạn bay tới mốc này (không thì máy quay sượt qua bo 4X khi sang bo 2X PRO).
  * por = giá trị thay thế cho màn dọc.
@@ -135,11 +139,19 @@ const KEYFRAMES: (Shot & { p: number; off: number; offY: number; arc?: number; p
   // Màn dọc: chữ chiếm nửa trên, chỉ còn một dải thấp cho cảnh. Nhìn thấp hơn, lùi xa hơn, nhắm vào giữa hai bo
   // để hai bo nằm cạnh nhau (4X trái, 2X PRO phải) thay vì 2X PRO nằm cao, bị khối chữ che.
   { p: 0.0, target: [0, 0, 0], r: 13, theta: -0.64, phi: 1.12, off: 0.24, offY: -0.24, por: { target: [2.0, 0.3, -1.2], r: 18.2, theta: -0.35, phi: 1.28, offY: -0.28 } },
-  { p: 1 / 3, target: [0.7, 0.25, 0.35], r: 6.2, theta: 0.32, phi: 0.72, off: 0.12, offY: 0.1 },
-  { p: 2 / 3, target: [-1.25, 0, 0.7], r: 7.6, theta: -1.35, phi: 0.98, off: -0.2, offY: 0.1 },
+  { p: 0.25, target: [0.7, 0.25, 0.35], r: 6.2, theta: 0.32, phi: 0.72, off: 0.12, offY: 0.1 },
+  { p: 0.5, target: [-1.25, 0, 0.7], r: 7.6, theta: -1.35, phi: 0.98, off: -0.2, offY: 0.1 },
   // Nhìn thấp từ phía pad: vòng LED to nhất của 4X đi ngang phía trên bo 2X PRO, nhìn cao sẽ bị nó che.
-  { p: 1.0, target: [DUO_POS[0] - 0.15, DUO_POS[1], DUO_POS[2] + 0.15], r: 8.2, theta: -0.95, phi: 1.1, off: 0.18, offY: 0.1, arc: 5, por: { r: 11, offY: 0.15 } },
+  { p: 0.75, target: [DUO_POS[0] - 0.15, DUO_POS[1], DUO_POS[2] + 0.15], r: 8.2, theta: -0.95, phi: 1.1, off: 0.18, offY: 0.1, arc: 5, por: { r: 11, offY: 0.15 } },
+  // Nhịp cuối: vòng sang phía trước bên phải, hai bo nằm ngang hàng (4X trái, 2X PRO phải), đường sóng nối hai
+  // ăng-ten thành vòm ở giữa, 6 dải LED cùng một nhịp. Màn dọc: nhìn từ bên trái, hai bo xếp trên dưới.
+  { p: 1.0, target: [3.0, 0.7, -1.5], r: 17.5, theta: 0.5, phi: 0.95, off: 0.2, offY: 0.12, por: { target: [2.5, 0.6, -1.4], r: 21, theta: -0.9, phi: 0.9, offY: 0.2 } },
 ];
+/** Từ đâu (vị trí cuộn) các dải LED bắt đầu khớp nhịp, tới đâu thì khớp hẳn. */
+const SYNC_FROM = 0.8;
+const SYNC_TO = 0.95;
+/** Chu kỳ nhịp chớp chung của nhịp cuối (giây). */
+const BEAT = 1.5;
 
 const COMET = [PINK, BLUE, PURPLE, new Color("#22e8ff"), new Color("#ff5ad1"), new Color("#5cf2ff")];
 const FIRE_A = new Color("#ff2a00");
@@ -372,30 +384,69 @@ export function createHeroEngine(opts: HeroEngineOptions): HeroEngine {
     return sp;
   });
 
+  // ---- Nhịp cuối: đường sóng WiFi nối ăng-ten IPEX của hai bo (điểm chú thích "ant" trong boards.ts) ----
+  const antOf = (b: BoardConfig, m: Matrix4) => {
+    const at = b.hotspots.find((h) => h.id === "ant")?.at ?? [0, 0.5, 0];
+    return new Vector3(at[0], at[1] + 0.1, at[2]).applyMatrix4(m);
+  };
+  const antA = antOf(B4, groups[0].matrix);
+  const antB = antOf(B2, groups[1].matrix);
+  const linkCurve = new QuadraticBezierCurve3(antA, antA.clone().lerp(antB, 0.5).add(new Vector3(0, 3.6, 0)), antB);
+  // Tia liền (không chấm như dải LED, để không lẫn vào các vòng LED): lõi sáng + quầng mờ cho máy không bloom.
+  const add = (o: Object3D) => (rig.add(o), o);
+  const linkCore = new MeshBasicMaterial({ color: new Color("#8ff8ff").multiplyScalar(2.2), transparent: true, opacity: 0, blending: AdditiveBlending, depthWrite: false, toneMapped: false });
+  const linkGlow = new MeshBasicMaterial({ color: BLUE, transparent: true, opacity: 0, blending: AdditiveBlending, depthWrite: false, toneMapped: false });
+  const linkCoreGeo = new TubeGeometry(linkCurve, 96, 0.022, 6);
+  const linkGlowGeo = new TubeGeometry(linkCurve, 96, 0.1, 8);
+  owned.geometries.push(linkCoreGeo, linkGlowGeo);
+  owned.materials.push(linkCore, linkGlow);
+  const linkMeshes = [add(new Mesh(linkCoreGeo, linkCore)), add(new Mesh(linkGlowGeo, linkGlow))];
+  // Hạt sáng chạy hai chiều trên tia: hai mạch nhận chung một luồng.
+  const linkPackets = [0, 1, 2, 3].map((j) => {
+    const mat = new SpriteMaterial({ map: dot, color: (j % 2 ? PINK : WHITE).clone().multiplyScalar(3), blending: AdditiveBlending, depthWrite: false, toneMapped: false, opacity: 0 });
+    owned.materials.push(mat);
+    return add(new Sprite(mat)) as Sprite;
+  });
+  // Vòng sóng loé ra từ hai ăng-ten theo cùng nhịp chớp của LED.
+  const ring: Texture = ringTexture();
+  const pings = [antA, antB].map((at) => {
+    const mat = new SpriteMaterial({ map: ring, color: BLUE.clone().multiplyScalar(2), blending: AdditiveBlending, depthWrite: false, toneMapped: false, opacity: 0 });
+    owned.materials.push(mat);
+    const sp = add(new Sprite(mat)) as Sprite;
+    sp.position.copy(at);
+    return sp;
+  });
+  for (const o of [...linkMeshes, ...linkPackets, ...pings]) o.visible = false;
+
   let effect: HeroEffect = "flow";
   const tmp = new Color();
-  function ledColor(k: number, u: number, t: number, out: Color): Color {
+  /**
+   * Màu LED thứ u (0..1) của dải k. sync 0..1 (nhịp cuối): độ lệch pha giữa các dải co dần về 0, nên cuộn tới đâu
+   * 6 dải khớp nhịp tới đó; sync = 1 thì cả hai bo hiện cùng một khung hình.
+   */
+  function ledColor(k: number, u: number, t: number, out: Color, sync: number): Color {
+    const kk = k * (1 - sync);
     switch (effect) {
       case "flow":
-        return palette(u * 2.4 - t * 0.32 + k * 0.17, out).multiplyScalar(2.3);
+        return palette(u * 2.4 - t * 0.32 + kk * 0.17, out).multiplyScalar(2.3);
       case "comet": {
         let b = 0.035;
         for (let c = 0; c < 2; c++) {
-          const head = ((t * 0.22 + k * 0.29 + c * 0.5) % 1) * 1.15;
+          const head = ((t * 0.22 + kk * 0.29 + c * 0.5) % 1) * 1.15;
           const d = head - u;
           if (d >= 0 && d < 0.2) b = Math.max(b, Math.pow(1 - d / 0.2, 2.4) * 3.4);
         }
-        out.copy(COMET[k]).multiplyScalar(b);
+        out.copy(COMET[k]).lerp(COMET[0], sync).multiplyScalar(b);
         if (b > 3) out.lerp(WHITE, 0.5);
         return out;
       }
       case "music": {
-        const lvl = 0.12 + 0.75 * Math.abs(0.55 * Math.sin(t * 2.3 + k * 1.7) + 0.45 * Math.sin(t * 5.1 + k * 0.9)) * (0.75 + 0.25 * Math.sin(t * 9.7));
+        const lvl = 0.12 + 0.75 * Math.abs(0.55 * Math.sin(t * 2.3 + kk * 1.7) + 0.45 * Math.sin(t * 5.1 + kk * 0.9)) * (0.75 + 0.25 * Math.sin(t * 9.7));
         if (u > lvl) return out.setRGB(0.02, 0.02, 0.04);
         return out.copy(BLUE).lerp(PINK, u / Math.max(lvl, 0.01)).multiplyScalar(u > lvl - 0.03 ? 3.6 : 2.2);
       }
       case "fire": {
-        const h = 0.5 + 0.5 * Math.sin(u * 37 - t * 6.3 + k * 2) * Math.sin(u * 11 + t * 3.1 + k);
+        const h = 0.5 + 0.5 * Math.sin(u * 37 - t * 6.3 + kk * 2) * Math.sin(u * 11 + t * 3.1 + kk);
         const heat = clamp(h * (1.15 - u * 0.5) + 0.08 * Math.sin(t * 23 + u * 90));
         return out.copy(FIRE_A).lerp(FIRE_B, heat).multiplyScalar(0.15 + heat * 2.8);
       }
@@ -440,11 +491,11 @@ export function createHeroEngine(opts: HeroEngineOptions): HeroEngine {
   function applyOverlays(p: number) {
     if (Math.abs(p - lastOverlay) < 0.0005) return;
     lastOverlay = p;
-    const o0 = 1 - smooth(p / 0.11);
+    const o0 = 1 - smooth(p / 0.085);
     // Lớp tối sau chữ + thanh hiệu ứng trên điện thoại đọc 2 giá trị này bằng CSS (Hero.tsx).
     section.style.setProperty("--hero-intro", o0.toFixed(3));
     section.dataset.intro = o0 > 0.5 ? "1" : "0";
-    const { copy, cap1, cap2, cap3, hint } = overlays;
+    const { copy, cap1, cap2, cap3, cap4, hint } = overlays;
     if (copy) {
       copy.style.opacity = String(o0);
       copy.style.transform = `translate3d(0, ${-(1 - o0) * 40}px, 0)`;
@@ -452,12 +503,13 @@ export function createHeroEngine(opts: HeroEngineOptions): HeroEngine {
       copy.style.visibility = o0 < 0.01 ? "hidden" : "";
     }
     if (hint) hint.style.opacity = String(o0);
-    // Mỗi chú thích hiện quanh mốc máy quay của nó (1/3, 2/3, 1).
-    const o1 = band(p, 0.19, 0.27, 0.39, 0.44);
-    const o2 = band(p, 0.52, 0.6, 0.72, 0.77);
-    const o3 = band(p, 0.85, 0.93, 1.1, 1.2);
+    // Mỗi chú thích hiện quanh mốc máy quay của nó (0,25 / 0,5 / 0,75 / 1).
+    const o1 = band(p, 0.14, 0.2, 0.29, 0.33);
+    const o2 = band(p, 0.39, 0.45, 0.54, 0.58);
+    const o3 = band(p, 0.64, 0.7, 0.79, 0.83);
+    const o4 = band(p, 0.88, 0.95, 1.1, 1.2);
     // Chú thích nằm trong lớp pointer-events: none; chỉ nhận bấm khi đang hiện (có liên kết bên trong).
-    for (const [el, o] of [[cap1, o1], [cap2, o2], [cap3, o3]] as const) {
+    for (const [el, o] of [[cap1, o1], [cap2, o2], [cap3, o3], [cap4, o4]] as const) {
       if (!el) continue;
       el.style.opacity = String(o);
       el.style.transform = `translate3d(0, ${(1 - o) * 24}px, 0)`;
@@ -516,8 +568,11 @@ export function createHeroEngine(opts: HeroEngineOptions): HeroEngine {
       mouse.sx = Math.sin(t * 0.35) * 0.45;
       mouse.sy = Math.sin(t * 0.23) * 0.3;
     }
+    // Nhịp cuối: 0 → 1 theo vị trí cuộn. Máy quay trôi chậm qua lại để cảnh rộng không đứng im.
+    const fin = smooth((smoothP - SYNC_FROM) / (SYNC_TO - SYNC_FROM));
+    const drift = fin * 0.22 * Math.sin(t * 0.25);
     const narrowScale = portrait ? 1.08 : 1;
-    sph.set(cam.r * narrowScale, cam.phi + mouse.sy * 0.06, cam.theta + mouse.sx * 0.14);
+    sph.set(cam.r * narrowScale, cam.phi + mouse.sy * 0.06, cam.theta + mouse.sx * 0.14 + drift);
     camera.position.setFromSpherical(sph).add(cam.target);
     camera.lookAt(cam.target);
     if (portrait) camera.setViewOffset(W, H, 0, H * cam.offY, W, H);
@@ -533,8 +588,11 @@ export function createHeroEngine(opts: HeroEngineOptions): HeroEngine {
     const halo = halos.geometry.getAttribute("color");
     const harr = halo.array as Float32Array;
     const haloK = composer ? 0.18 : 0.45;
+    // Nhịp chớp chung: khi đã khớp nhịp, cả 6 dải của hai bo cùng loé sáng một lúc.
+    const beat = Math.pow(Math.max(0, Math.cos((t / BEAT) * Math.PI * 2)), 10);
+    const flash = 1 + fin * 1.1 * beat;
     for (let i = 0; i < LEDS; i++) {
-      ledColor(ledStrip[i], ledU[i], t, tmp);
+      ledColor(ledStrip[i], ledU[i], t, tmp, fin).multiplyScalar(flash);
       if (on < 1) tmp.lerp(DIM, 1 - on);
       arr[i * 3] = tmp.r;
       arr[i * 3 + 1] = tmp.g;
@@ -549,6 +607,26 @@ export function createHeroEngine(opts: HeroEngineOptions): HeroEngine {
       const f = (t * 0.9 + k * 0.23) % 1;
       wires[k].curve.getPoint(f, sp.position).applyMatrix4(wires[k].m);
       sp.material.opacity = boardReady ? Math.sin(f * Math.PI) : 0;
+    });
+    // Tia nối hai ăng-ten: chỉ vẽ ở nhịp cuối, sáng lên cùng nhịp chớp của LED.
+    const linkOn = boardReady && fin > 0.01;
+    for (const o of linkMeshes) o.visible = linkOn;
+    linkCore.opacity = fin * (0.55 + 0.45 * beat);
+    linkGlow.opacity = fin * 0.16 * (1 + beat);
+    linkPackets.forEach((sp, j) => {
+      sp.visible = linkOn;
+      if (!linkOn) return;
+      const f = (t * 0.42 + Math.floor(j / 2) * 0.5) % 1;
+      linkCurve.getPoint(j % 2 ? 1 - f : f, sp.position);
+      sp.scale.setScalar(0.5);
+      sp.material.opacity = fin * Math.sin(f * Math.PI);
+    });
+    // Mỗi nhịp một vòng sóng nở ra từ ăng-ten (pha 0 = lúc LED loé sáng).
+    const ph = (t / BEAT) % 1;
+    pings.forEach((sp) => {
+      sp.visible = linkOn;
+      sp.scale.setScalar(lerp(0.4, 2.8, ph));
+      sp.material.opacity = fin * 0.85 * Math.pow(1 - ph, 1.6);
     });
     if (composer) composer.render();
     else renderer.render(scene, camera);
@@ -606,13 +684,14 @@ export function createHeroEngine(opts: HeroEngineOptions): HeroEngine {
       sky.geometry.dispose();
       (sky.material as Material).dispose();
       dot.dispose();
+      ring.dispose();
       env.dispose();
       renderer.dispose();
       renderer.forceContextLoss();
       canvas.remove();
       section.style.removeProperty("--hero-intro");
       delete section.dataset.intro;
-      for (const el of [overlays.copy, overlays.cap1, overlays.cap2, overlays.cap3, overlays.hint]) {
+      for (const el of [overlays.copy, overlays.cap1, overlays.cap2, overlays.cap3, overlays.cap4, overlays.hint]) {
         if (!el) continue;
         el.style.opacity = "";
         el.style.transform = "";

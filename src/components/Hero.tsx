@@ -21,7 +21,8 @@ const BADGE_DOTS = ["bg-neon-pink", "bg-neon-blue", "bg-purple-400"];
 
 /**
  * Hero trang chủ. HTML tĩnh (SSR) = ảnh chụp cảnh 3D + chữ. Sau khi mở trang, máy đủ khoẻ (scene3d/support)
- * thì section dài ra thành khung dính: cuộn để máy quay bay vào chip 4X, sang 4 cổng LED rồi sang bo 2X PRO.
+ * thì section dài ra thành khung dính: cuộn để máy quay bay vào chip 4X, sang 4 cổng LED, sang bo 2X PRO, rồi
+ * nhịp cuối bay lên cao: hai bo chạy chung một show (dải LED khớp nhịp, đường sóng nối hai ăng-ten).
  * Phần nhìn thấy ở màn đầu giữ nguyên vị trí giữa hai chế độ nên không bị nhảy bố cục.
  */
 export default function Hero({ onNavigate }: HeroProps) {
@@ -35,6 +36,7 @@ export default function Hero({ onNavigate }: HeroProps) {
   const cap1Ref = useRef<HTMLDivElement>(null);
   const cap2Ref = useRef<HTMLDivElement>(null);
   const cap3Ref = useRef<HTMLDivElement>(null);
+  const cap4Ref = useRef<HTMLDivElement>(null);
   const hintRef = useRef<HTMLDivElement>(null);
   const engineRef = useRef<HeroEngine | null>(null);
 
@@ -61,7 +63,7 @@ export default function Hero({ onNavigate }: HeroProps) {
           host: canvasHostRef.current,
           section: sectionRef.current,
           quality: qualityTier(),
-          overlays: { copy: copyRef.current, cap1: cap1Ref.current, cap2: cap2Ref.current, cap3: cap3Ref.current, hint: hintRef.current },
+          overlays: { copy: copyRef.current, cap1: cap1Ref.current, cap2: cap2Ref.current, cap3: cap3Ref.current, cap4: cap4Ref.current, hint: hintRef.current },
           onReady: () => !cancelled && setReady(true),
           onError: fail,
         });
@@ -89,7 +91,7 @@ export default function Hero({ onNavigate }: HeroProps) {
     <section
       id="hero"
       ref={sectionRef}
-      className={`group/hero relative ${is3d ? "h-[300svh] md:h-[340svh]" : ""}`}
+      className={`group/hero relative ${is3d ? "h-[340svh] md:h-[400svh]" : ""}`}
     >
       <div
         className={`${is3d ? "sticky top-0 h-svh min-h-[600px]" : "relative min-h-svh"} isolate flex flex-col overflow-hidden`}
@@ -234,6 +236,11 @@ export default function Hero({ onNavigate }: HeroProps) {
                     />
                   </div>
                 </div>
+                <div className="absolute bottom-24 left-4 right-[72px] sm:left-6 md:landscape:bottom-auto md:landscape:left-6 md:landscape:right-auto md:landscape:top-1/2 md:landscape:w-[24rem] md:landscape:-translate-y-1/2 lg:landscape:left-8">
+                  <div ref={cap4Ref} style={{ opacity: 0, visibility: "hidden" }} className="mx-auto max-w-sm md:landscape:mx-0 md:landscape:max-w-none">
+                    <FinaleCard />
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -281,6 +288,36 @@ export default function Hero({ onNavigate }: HeroProps) {
         )}
       </div>
     </section>
+  );
+}
+
+/** Thẻ nhịp cuối: viền gradient chạy (hsl-cta-border, index.css) để khác các chú thích trước, kèm 2 nút sang trang sản phẩm. */
+function FinaleCard() {
+  return (
+    <div className="hsl-cta-border rounded-2xl p-px shadow-2xl">
+      <div className="rounded-[15px] bg-slate-950/90 p-5 md:backdrop-blur-md">
+        <p className="font-mono text-[11px] uppercase tracking-widest text-neon-blue-bright">Chạy chung một show</p>
+        <p className="mt-1.5 font-display text-xl font-bold text-white sm:text-2xl">Hai bộ điều khiển, một nhịp sáng</p>
+        <p className="mt-1.5 text-sm leading-relaxed text-slate-300">
+          HSL 4X và HSL 2X PRO nhận chung kịch bản qua xLights, Art-Net hoặc Tab Timecode của Tool ARGB HSL: dải LED sân khấu
+          và gậy POI đổi màu cùng một nhịp.
+        </p>
+        <div className="mt-4 flex gap-2">
+          <Link
+            to="/san-pham/hsl4x"
+            className="flex-1 rounded-full bg-gradient-to-r from-neon-pink to-neon-blue px-4 py-2.5 text-center font-display text-xs font-bold uppercase tracking-wider text-white transition-transform hover:scale-102"
+          >
+            HSL 4X
+          </Link>
+          <Link
+            to="/san-pham/hsl2x-pro"
+            className="flex-1 rounded-full border border-white/15 bg-slate-900 px-4 py-2.5 text-center font-display text-xs font-bold uppercase tracking-wider text-white transition-colors hover:border-white/30 hover:bg-slate-800"
+          >
+            HSL 2X PRO
+          </Link>
+        </div>
+      </div>
+    </div>
   );
 }
 

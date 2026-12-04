@@ -11,5 +11,29 @@
     "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_POI_HSL_Studio/POI_HSL_Studio_macOS_1.8.3_arm64.dmg",
     "size": 188366237,
     "sha256": "2d605d4ca247ff282f0c44f492eeacc65bcc6bdbadcbc88e6a2eacd77fcd61df"
+  },
+  "builds": {
+    "arm64": {
+      "version": "1.8.3",
+      "version_label": "v1.8.3 - December 2026",
+      "release_date": "2026-12-01",
+      "release_notes": "🔒 Nạp firmware an toàn và ổn định hơn, hỗ trợ lô gậy POI mới.",
+      "arch": "arm64",
+      "min_macos": "14.0",
+      "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_POI_HSL_Studio/POI_HSL_Studio_macOS_1.8.3_arm64.dmg",
+      "size": 188366237,
+      "sha256": "2d605d4ca247ff282f0c44f492eeacc65bcc6bdbadcbc88e6a2eacd77fcd61df"
+    },
+    "x86_64": {
+      "version": "1.8.3",
+      "version_label": "v1.8.3 - December 2026",
+      "release_date": "2026-12-04",
+      "release_notes": "🔒 Nạp firmware an toàn và ổn định hơn, hỗ trợ lô gậy POI mới.",
+      "arch": "x86_64",
+      "min_macos": "14.0",
+      "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_POI_HSL_Studio/POI_HSL_Studio_macOS_1.8.3_x86_64.dmg",
+      "size": 193779995,
+      "sha256": "4a36348ad60ad036179a5fd37792d3ab554f0b627c95ed29a3379aec472798af"
+    }
   }
 }

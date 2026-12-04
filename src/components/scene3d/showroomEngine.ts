@@ -1,10 +1,13 @@
-// Phòng trưng bày 3D đầu phần "Sản phẩm" trang chủ: bàn xoay 4 bệ, mỗi bệ một sản phẩm. Chọn sản phẩm thì bàn xoay
-// đưa bệ đó ra trước, máy quay canh theo cỡ sản phẩm. Chỉ nạp qua import() động trong ProductShowroom.tsx.
+// Phần "Sản phẩm" trang chủ: khung dính full màn hình, bàn xoay 4 bệ, mỗi bệ một sản phẩm. Cuộn tới đâu bàn xoay quay
+// tới đó: mở đầu nhìn toàn cảnh từ trên cao (tiêu đề phần), rồi lần lượt đưa từng bệ ra trước máy quay, thẻ tóm tắt
+// của sản phẩm đó hiện theo. Chỉ nạp qua import() động trong Products.tsx.
 //  - HSL 2X PRO, HSL 4X: bo thật (cùng GLB với trình xem 3D, boardModel.ts).
 //  - Matrix Driver: màn ma trận LED 64 × 32 (productModels.ts, cùng mô hình với ảnh sản phẩm).
 //  - POI: thanh Super LED APA102 hai mặt thật (GLB "thanh-led-apa102", bản mạch đen), dựng đứng, LED sáng hai mặt.
 //
-// Toạ độ: bàn xoay tâm ở gốc, mặt sàn y = 0, bệ đang chọn nằm ở phía +Z (phía máy quay).
+// Toạ độ: bàn xoay tâm ở gốc, mặt sàn y = 0, bệ đang xem nằm ở phía +Z (phía máy quay).
+// Máy quay tự canh: đo khung chữ (khối tiêu đề / thẻ tóm tắt / thanh số) trên trang, đặt sản phẩm vào giữa phần
+// màn hình còn trống và lùi đủ xa để vừa phần đó.
 import {
   AdditiveBlending,
   AmbientLight,
@@ -38,31 +41,47 @@ import {
   ledPointsMaterial,
   makeBloom,
   makeRenderer,
+  lerp,
   palette,
   setLedScale,
   smooth,
   type LedLayer,
 } from "./common";
 import { buildBarLeds, buildMatrixPanel } from "./productModels";
+import { SHOWROOM_HOLD, SHOWROOM_INTRO, SHOWROOM_ITEMS, SHOWROOM_STOPS } from "./showroomSteps";
 import type { Quality } from "./support";
 
-/** Thứ tự bệ trên bàn xoay = thứ tự tab trong ProductShowroom.tsx. */
-export const SHOWROOM_ITEMS = ["hsl2x-pro", "hsl4x", "matrix", "poi"] as const;
-export type ShowroomItem = (typeof SHOWROOM_ITEMS)[number];
+export { SHOWROOM_ITEMS } from "./showroomSteps";
+
+export interface ShowroomOverlays {
+  /** Khối tiêu đề mở đầu (engine ghi opacity / transform / visibility). */
+  intro: HTMLElement | null;
+  /** Phần chữ trong khối mở đầu: đo để đặt bàn xoay vào chỗ trống. */
+  introBox: HTMLElement | null;
+  /** Thẻ tóm tắt từng sản phẩm (engine ghi opacity / transform / visibility); khung ngoài (phần tử cha) được đo. */
+  cards: (HTMLElement | null)[];
+  /** Thanh số 01–04: đo để chừa chỗ. */
+  rail: HTMLElement | null;
+  hint: HTMLElement | null;
+}
 
 export interface ShowroomEngineOptions {
   host: HTMLElement;
+  /** Section dài chứa khung dính: vị trí cuộn tính trên section này. */
+  section: HTMLElement;
   quality: Quality;
   /** Có chuột: máy quay nghiêng nhẹ theo chuột. */
   interactive: boolean;
-  /** Bệ đang chọn lúc mở (đặt ngay, không xoay, để khớp ảnh chờ). */
-  index: number;
+  overlays: ShowroomOverlays;
+  /** Sản phẩm đang xem (-1 = đang ở tiêu đề mở đầu / giữa hai sản phẩm). */
+  onStep(step: number): void;
   onReady(): void;
   onError(error: unknown): void;
 }
 
 export interface ShowroomEngine {
-  setIndex(i: number, instant?: boolean): void;
+  /** Chỉ dùng lúc chụp ảnh chờ: giữ bàn xoay ở vị trí cuộn p (null = theo trang); centered = sản phẩm giữa khung. */
+  preview(p: number | null, centered?: boolean): void;
   snapshot(type?: string, quality?: number): string;
   dispose(): void;
 }
@@ -72,19 +91,32 @@ const R = 3.4;
 const TOP = 0.71;
 /** Màu nhấn từng bệ, cùng màu viền thẻ sản phẩm (glowColor trong Products.tsx). */
 const ACCENT = [new Color("#fbbf24"), new Color("#a855f7"), BLUE, PINK];
-/** Máy quay theo từng sản phẩm: độ cao tâm nhìn (trên mặt sàn), khoảng cách, nửa bề rộng / nửa chiều cao cần vừa khung. */
-const SHOT = [
-  { y: 1.55, d: 7.2, hw: 1.6, hh: 1.0 },
-  { y: 1.55, d: 7.2, hw: 1.6, hh: 1.0 },
-  { y: 1.75, d: 7.4, hw: 1.6, hh: 1.0 },
-  { y: 2.5, d: 8.2, hw: 1.1, hh: 1.9 },
+/**
+ * Máy quay theo từng sản phẩm: tâm nhìn (z = bệ phía trước), độ ngẩng, khoảng cách tối thiểu, nửa bề rộng / nửa chiều
+ * cao (đơn vị cảnh) phải nằm gọn trong phần màn hình trống.
+ */
+interface Shot {
+  y: number;
+  z: number;
+  elev: number;
+  d: number;
+  hw: number;
+  hh: number;
+}
+const SHOT: Shot[] = [
+  { y: 1.55, z: R * 0.92, elev: 0.2, d: 6.4, hw: 1.35, hh: 0.9 },
+  { y: 1.55, z: R * 0.92, elev: 0.2, d: 6.4, hw: 1.35, hh: 0.9 },
+  { y: 1.75, z: R * 0.92, elev: 0.2, d: 6.6, hw: 1.5, hh: 0.95 },
+  { y: 2.5, z: R * 0.92, elev: 0.18, d: 7.2, hw: 0.95, hh: 1.85 },
 ];
+/** Toàn cảnh mở đầu: nhìn từ trên cao xuống cả bàn xoay. */
+const OVERVIEW: Shot = { y: 0.9, z: 0.5, elev: 0.6, d: 12, hw: 5.5, hh: 3.3 };
 /** Thanh LED 430 mm → 3,44 đơn vị cảnh. */
 const BAR_S = 0.08;
 const angleOf = (k: number) => (k * Math.PI * 2) / N_ITEMS;
 
 export function createShowroomEngine(opts: ShowroomEngineOptions): ShowroomEngine {
-  const { host } = opts;
+  const { host, section, overlays } = opts;
   let quality = opts.quality;
 
   const renderer = makeRenderer(quality);
@@ -257,13 +289,114 @@ export function createShowroomEngine(opts: ShowroomEngineOptions): ShowroomEngin
   const panel = buildMatrixPanel(0.042, layer, owned);
   items[2].add(panel.group);
 
-  // ---- Chọn bệ: bàn xoay quay tới góc của bệ, máy quay canh theo sản phẩm ----
-  let index = clamp(Math.round(opts.index), 0, N_ITEMS - 1);
-  let rot = -angleOf(index);
-  let rotGoal = rot;
-  const cam = { ...SHOT[index] };
-  const sel = new Float32Array(N_ITEMS);
-  sel[index] = 1;
+  // ---- Vị trí cuộn → sản phẩm đang xem ----
+  // f = chỉ số sản phẩm (số thực, 0..3: đang quay giữa hai bệ), intro = 1 ở tiêu đề mở đầu → 0 khi tới sản phẩm 1.
+  const view = { f: 0, intro: 1, move: 0 };
+  function viewAt(p: number) {
+    const S = SHOWROOM_STOPS;
+    const H = SHOWROOM_HOLD;
+    view.intro = 1 - smooth((p - 0.015) / (S[0] - H - 0.015));
+    view.f = 0;
+    view.move = 0;
+    for (let i = 0; i < N_ITEMS - 1; i++) {
+      const a = S[i] + H;
+      const b = S[i + 1] - H;
+      if (p <= a) break;
+      const u = clamp((p - a) / (b - a));
+      view.f = i + smooth(u);
+      view.move = Math.sin(Math.PI * u);
+    }
+  }
+
+  // ---- Chữ trên khung (ghi thẳng vào phần tử, không qua React) ----
+  const band = (p: number, a: number, b: number, c: number, d: number) => smooth((p - a) / (b - a)) * (1 - smooth((p - c) / (d - c)));
+  let lastOverlay = -1;
+  let step = -2;
+  function applyOverlays(p: number) {
+    let s = -1;
+    SHOWROOM_STOPS.forEach((c, i) => {
+      if (Math.abs(p - c) < SHOWROOM_HOLD + 0.05 || (i === N_ITEMS - 1 && p > c)) s = i;
+    });
+    if (s !== step) {
+      step = s;
+      opts.onStep(s);
+    }
+    if (Math.abs(p - lastOverlay) < 0.0005) return;
+    lastOverlay = p;
+    const o0 = 1 - smooth((p - 0.01) / (SHOWROOM_INTRO - 0.01));
+    section.dataset.intro = o0 > 0.5 ? "1" : "0";
+    const { intro, cards, hint } = overlays;
+    if (intro) {
+      intro.style.opacity = String(o0);
+      intro.style.transform = `translate3d(0, ${-(1 - o0) * 40}px, 0)`;
+      intro.style.pointerEvents = o0 < 0.3 ? "none" : "";
+      intro.style.visibility = o0 < 0.01 ? "hidden" : "";
+    }
+    if (hint) hint.style.opacity = String(o0);
+    cards.forEach((el, i) => {
+      if (!el) return;
+      const c = SHOWROOM_STOPS[i];
+      // Thẻ cuối giữ tới hết phần (khung dính nhả ra thì thẻ trôi lên cùng trang).
+      const out = i === N_ITEMS - 1 ? 2 : c + SHOWROOM_HOLD;
+      const o = band(p, c - SHOWROOM_HOLD - 0.04, c - SHOWROOM_HOLD, out, out + 0.04);
+      el.style.opacity = String(o);
+      el.style.transform = `translate3d(0, ${(1 - o) * 24}px, 0)`;
+      el.style.pointerEvents = o > 0.5 ? "auto" : "none";
+      el.style.visibility = o < 0.01 ? "hidden" : "";
+    });
+  }
+
+  // ---- Phần màn hình còn trống (px, trong khung) cho mở đầu và cho từng thẻ ----
+  interface Box {
+    x0: number;
+    y0: number;
+    x1: number;
+    y1: number;
+  }
+  /** Thanh menu cố định trên cùng. */
+  const TOPBAR = 72;
+  let W = 0;
+  let H = 0;
+  let centered = false;
+  let introFree: Box = { x0: 0, y0: 0, x1: 1, y1: 1 };
+  let cardFree: Box[] = [];
+  const area = (b: Box) => Math.max(0, b.x1 - b.x0) * Math.max(0, b.y1 - b.y0);
+  /** Khung trống lớn nhất quanh box (bên phải / dưới / trên), trừ thanh menu và thanh số. */
+  function freeAround(box: Box | null, rail: Box | null): Box {
+    const m = Math.max(12, Math.min(W, H) * 0.03);
+    const f: Box = { x0: m, y0: TOPBAR, x1: W - m, y1: H - m };
+    if (rail) {
+      if (rail.x0 > W * 0.55) f.x1 = Math.min(f.x1, rail.x0 - m);
+      else if (rail.y1 < H * 0.4) f.y0 = Math.max(f.y0, rail.y1 + 8);
+    }
+    if (!box) return f;
+    const options: Box[] = [
+      { ...f, x0: Math.max(f.x0, box.x1 + m) },
+      { ...f, y0: Math.max(f.y0, box.y1 + 8) },
+      { ...f, y1: Math.min(f.y1, box.y0 - 8) },
+    ];
+    return options.reduce((a, b) => (area(b) > area(a) ? b : a));
+  }
+  function measure() {
+    if (!W || !H) return;
+    const hr = host.getBoundingClientRect();
+    const rel = (el: Element | null | undefined): Box | null => {
+      if (!el) return null;
+      const r = el.getBoundingClientRect();
+      if (r.width < 1 || r.height < 1) return null;
+      return { x0: r.left - hr.left, y0: r.top - hr.top, x1: r.right - hr.left, y1: r.bottom - hr.top };
+    };
+    const portrait = W < H;
+    // Không có phần tử (trang chụp ảnh chờ): chữ mở đầu chiếm nửa trái (màn ngang) / 45% trên (màn dọc).
+    const introBox = rel(overlays.introBox) ?? (portrait ? { x0: 0, y0: 0, x1: W, y1: H * 0.45 } : { x0: 0, y0: H * 0.3, x1: W * 0.46, y1: H * 0.7 });
+    const rail = rel(overlays.rail);
+    introFree = freeAround(introBox, null);
+    cardFree = SHOWROOM_ITEMS.map((_, i) => {
+      const el = overlays.cards[i]?.parentElement;
+      const box = rel(el) ?? (portrait ? { x0: 0, y0: H * 0.56, x1: W, y1: H } : { x0: 0, y0: H * 0.2, x1: W * 0.36, y1: H * 0.8 });
+      return freeAround(box, rail);
+    });
+  }
 
   const mouse = { x: 0, y: 0, sx: 0, sy: 0 };
   const onPointer = (e: PointerEvent) => {
@@ -273,8 +406,15 @@ export function createShowroomEngine(opts: ShowroomEngineOptions): ShowroomEngin
   };
   if (opts.interactive) window.addEventListener("pointermove", onPointer, { passive: true });
 
-  let W = 0;
-  let H = 0;
+  let scrollP = 0;
+  let smoothP = -1;
+  let forcedP: number | null = null;
+  const onScroll = () => {
+    const total = section.offsetHeight - host.clientHeight;
+    scrollP = total > 0 ? clamp(-section.getBoundingClientRect().top / total) : 0;
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+
   function resize() {
     const w = host.clientWidth;
     const h = host.clientHeight;
@@ -284,12 +424,22 @@ export function createShowroomEngine(opts: ShowroomEngineOptions): ShowroomEngin
     renderer.setSize(W, H, false);
     composer?.setSize(W, H);
     camera.aspect = W / H;
+    camera.fov = W < H ? 34 + (1 - camera.aspect) * 10 : 30;
     camera.updateProjectionMatrix();
     setLedScale(ledMat, renderer, camera, H, composer ? 0.16 : 0.32);
+    measure();
+    onScroll();
   }
-  const ro = new ResizeObserver(resize);
+  const ro = new ResizeObserver(() => {
+    resize();
+    measure();
+  });
   ro.observe(host);
+  for (const el of [overlays.introBox, overlays.rail, ...overlays.cards.map((c) => c?.parentElement)]) if (el) ro.observe(el);
   resize();
+  document.fonts?.ready.then(() => {
+    if (!disposed) measure();
+  });
 
   let visible = true;
   const io = new IntersectionObserver((entries) => {
@@ -304,50 +454,63 @@ export function createShowroomEngine(opts: ShowroomEngineOptions): ShowroomEngin
     L.col[i * 3 + 1] = c.g;
     L.col[i * 3 + 2] = c.b;
   };
+  const sel = new Float32Array(N_ITEMS);
+  const shot: Shot = { ...OVERVIEW };
+  const free: Box = { x0: 0, y0: 0, x1: 1, y1: 1 };
+  const FIELDS = ["y", "z", "elev", "d", "hw", "hh"] as const;
   let clock = 0;
   let last = performance.now();
   let shown = false;
   let probeFrames = 0;
   let probeTime = 0;
 
+  /** Cập nhật vị trí cuộn + chữ (chạy cả khi bo chưa tải xong, để chữ luôn theo tay cuộn). */
+  function track(dt: number) {
+    if (smoothP < 0) smoothP = scrollP;
+    smoothP += (scrollP - smoothP) * (1 - Math.exp(-dt * 6));
+    const p = forcedP ?? smoothP;
+    applyOverlays(p);
+    viewAt(p);
+  }
+
   function frame(dt: number) {
     const t = clock;
-    const k = 1 - Math.exp(-dt * 3);
-    rot += (rotGoal - rot) * k;
-    turn.rotation.y = rot + 0.05 * Math.sin(t * 0.35);
-    for (let i = 0; i < N_ITEMS; i++) sel[i] += ((i === index ? 1 : 0) - sel[i]) * (1 - Math.exp(-dt * 4));
-    const s = SHOT[index];
-    cam.y += (s.y - cam.y) * k;
-    cam.d += (s.d - cam.d) * k;
-    cam.hw += (s.hw - cam.hw) * k;
-    cam.hh += (s.hh - cam.hh) * k;
+    const { f, intro, move } = view;
+    const i0 = Math.floor(f);
+    const i1 = Math.min(N_ITEMS - 1, i0 + 1);
+    const u = f - i0;
+    // Bàn xoay: bệ f ra trước; lúc mở đầu lệch thêm 45° để cả 4 bệ cùng thấy từ trên cao.
+    turn.rotation.y = -angleOf(f) - (Math.PI / 4) * intro + 0.04 * Math.sin(t * 0.35);
+    for (let i = 0; i < N_ITEMS; i++) sel[i] = lerp(clamp(1 - Math.abs(f - i)), 0.5, intro);
 
-    // Sản phẩm: lơ lửng, lắc nhẹ; bệ đang chọn nhấc cao hơn và lắc rộng hơn để thấy chiều dày.
-    // Bệ quay ra sau thu nhỏ lại, để không lấp sản phẩm đang xem.
+    // Sản phẩm: lơ lửng, lắc nhẹ; bệ đang xem nhấc cao hơn và lắc rộng hơn để thấy chiều dày.
+    // Bệ quay ra sau thu nhỏ lại (không lấp sản phẩm đang xem); toàn cảnh mở đầu thì cả 4 cùng cỡ.
     for (let i = 0; i < N_ITEMS; i++) {
       const it = items[i];
       const front = Math.cos(angleOf(i) + turn.rotation.y);
-      it.scale.setScalar(0.3 + 0.7 * smooth(clamp((front + 0.85) / 1.35)));
+      it.scale.setScalar(lerp(0.3 + 0.7 * smooth(clamp((front + 0.85) / 1.35)), 0.92, intro));
       it.position.y = TOP + 0.04 * Math.sin(t * 1.1 + i) + 0.16 * sel[i];
-      it.rotation.y = (i === 3 ? 0 : 0.15 + 0.35 * sel[i]) * Math.sin(t * 0.45 + i * 1.3);
+      // Toàn cảnh mở đầu: mọi sản phẩm quay mặt về phía máy quay (bệ phía sau không lộ mặt lưng).
+      const face = -(angleOf(i) + turn.rotation.y) * intro;
+      it.rotation.y = face + (i === 3 ? 0 : 0.15 + 0.35 * sel[i]) * Math.sin(t * 0.45 + i * 1.3);
     }
     // Pha quay: khoảng giây thứ 2–3 (lúc chụp ảnh chờ) mặt trước hướng ra máy quay.
     barSpin.rotation.y = 0.35 * (t - 2.5);
 
     // Viền bàn xoay: dải màu chạy vòng + một vệt sáng đuổi.
     for (let i = 0; i < EDGE_N; i++) {
-      const u = i / EDGE_N;
-      const d = (((t * 0.12 - u) % 1) + 1) % 1;
-      palette(u * 2 + t * 0.05, tmp).multiplyScalar(0.3 + 2.4 * Math.exp(-d * 18));
+      const uu = i / EDGE_N;
+      const d = (((t * 0.12 - uu) % 1) + 1) % 1;
+      palette(uu * 2 + t * 0.05, tmp).multiplyScalar(0.3 + 2.4 * Math.exp(-d * 18));
       writeC(edge, i, tmp);
     }
     edge.flush();
-    // Viền bệ: màu của sản phẩm, bệ đang chọn sáng + vệt chạy vòng.
+    // Viền bệ: màu của sản phẩm, bệ đang xem sáng + vệt chạy vòng.
     rims.forEach((L, b) => {
       const on = sel[b];
       for (let i = 0; i < RIM_N; i++) {
-        const u = i / RIM_N;
-        const d = (((t * 0.35 - u) % 1) + 1) % 1;
+        const uu = i / RIM_N;
+        const d = (((t * 0.35 - uu) % 1) + 1) % 1;
         tmp.copy(ACCENT[b]).multiplyScalar(0.18 + 0.75 * on + on * 2.2 * Math.exp(-d * 10));
         writeC(L, i, tmp);
       }
@@ -357,20 +520,47 @@ export function createShowroomEngine(opts: ShowroomEngineOptions): ShowroomEngin
     panel.update(t, 0.35 + 0.65 * sel[2]);
     barLeds.update(t, 0.85 * (0.35 + 0.65 * sel[3]));
 
-    // Máy quay: nhìn bệ phía trước, lùi đủ xa để sản phẩm vừa cả chiều ngang lẫn chiều dọc của khung.
+    // Máy quay: trộn khung của 2 sản phẩm kề nhau, rồi trộn với toàn cảnh mở đầu.
+    const A = SHOT[i0];
+    const B = SHOT[i1];
+    for (const k of FIELDS) shot[k] = lerp(lerp(A[k], B[k], u), OVERVIEW[k], intro);
+    const m = Math.max(12, Math.min(W, H) * 0.04);
+    const FA = centered ? null : cardFree[i0];
+    const FB = centered ? null : cardFree[i1];
+    for (const k of ["x0", "y0", "x1", "y1"] as const) {
+      const full = k === "x0" || k === "y0" ? m : k === "x1" ? W - m : H - m;
+      const card = FA && FB ? lerp(FA[k], FB[k], u) : full;
+      free[k] = lerp(card, centered ? full : introFree[k], intro);
+    }
+    // Giữa hai sản phẩm: lùi ra, ngẩng lên một chút cho thấy bàn xoay đang quay.
+    const swing = move * (1 - intro);
+    shot.elev += 0.1 * swing;
+
     if (opts.interactive) {
       const km = 1 - Math.exp(-dt * 3);
       mouse.sx += (mouse.x - mouse.sx) * km;
       mouse.sy += (mouse.y - mouse.sy) * km;
     }
+    // Lùi đủ xa để nửa bề rộng / nửa chiều cao của sản phẩm vừa khung trống (sản phẩm chiếm khoảng 70% phần trống,
+    // còn thấy bệ và hai bệ bên cạnh; toàn cảnh thì vừa sát bàn xoay).
+    // Màn dọc: phần trống thấp (thẻ ở đáy), không thấy bệ bên cạnh nên cho sản phẩm to hơn, toàn cảnh được cắt
+    // bớt mép bàn xoay.
+    const portrait = W < H;
+    const fit = lerp(portrait ? 1.18 : 1.42, portrait ? 0.86 : 1.06, intro);
     const tanV = Math.tan(((camera.fov / 2) * Math.PI) / 180);
-    const need = Math.max((cam.hw * 1.35) / (tanV * camera.aspect), (cam.hh * 1.3) / tanV);
-    const d = Math.max(cam.d, need);
-    const elev = 0.2 + mouse.sy * 0.05 + 0.02 * Math.sin(t * 0.3);
+    const fw = Math.max(40, free.x1 - free.x0);
+    const fh = Math.max(40, free.y1 - free.y0);
+    const need = Math.max((shot.hw * fit * H) / (tanV * fw), (shot.hh * fit * H) / (tanV * fh));
+    const d = Math.max(shot.d, need) * (1 + 0.3 * swing);
+    const elev = shot.elev + mouse.sy * 0.05 + 0.02 * Math.sin(t * 0.3);
     const yaw = mouse.sx * 0.12 + 0.05 * Math.sin(t * 0.21);
-    target.set(0, cam.y, R * 0.92);
+    target.set(0, shot.y, shot.z);
     camera.position.set(target.x + Math.sin(yaw) * Math.cos(elev) * d, target.y + Math.sin(elev) * d, target.z + Math.cos(yaw) * Math.cos(elev) * d);
     camera.lookAt(target);
+    // Dời khung chiếu để tâm nhìn rơi vào giữa phần trống.
+    const cx = (free.x0 + free.x1) / 2;
+    const cy = (free.y0 + free.y1) / 2;
+    camera.setViewOffset(W, H, W / 2 - cx, H / 2 - cy, W, H);
     sky.rotation.y = t * 0.01;
 
     if (composer) composer.render();
@@ -382,9 +572,11 @@ export function createShowroomEngine(opts: ShowroomEngineOptions): ShowroomEngin
     raf = requestAnimationFrame(tick);
     const dt = clamp((now - last) / 1000, 0, 0.05);
     last = now;
-    if (!visible || document.hidden || !W || !boardsReady) return;
-    clock += dt;
+    if (!visible || document.hidden || !W) return;
     try {
+      track(dt);
+      if (!boardsReady) return;
+      clock += dt;
       frame(dt);
     } catch (error) {
       cancelAnimationFrame(raf);
@@ -412,22 +604,14 @@ export function createShowroomEngine(opts: ShowroomEngineOptions): ShowroomEngin
   raf = requestAnimationFrame(tick);
 
   return {
-    setIndex(i, instant = false) {
-      const next = clamp(Math.round(i), 0, N_ITEMS - 1);
-      // Quay đường ngắn nhất tới bệ mới.
-      let goal = -angleOf(next);
-      const TAU = Math.PI * 2;
-      goal += Math.round((rotGoal - goal) / TAU) * TAU;
-      index = next;
-      rotGoal = goal;
-      if (instant) {
-        rot = goal;
-        Object.assign(cam, SHOT[next]);
-        sel.fill(0);
-        sel[next] = 1;
-      }
+    preview(p, c = false) {
+      forcedP = p;
+      centered = c;
+      lastOverlay = -1;
+      if (p !== null) viewAt(p);
     },
     snapshot(type = "image/webp", q = 0.9) {
+      track(0);
       frame(0);
       return canvas.toDataURL(type, q);
     },
@@ -436,6 +620,7 @@ export function createShowroomEngine(opts: ShowroomEngineOptions): ShowroomEngin
       cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();
+      window.removeEventListener("scroll", onScroll);
       window.removeEventListener("pointermove", onPointer);
       composer?.dispose();
       disposeBoards(boardRoots);
@@ -450,6 +635,14 @@ export function createShowroomEngine(opts: ShowroomEngineOptions): ShowroomEngin
       renderer.dispose();
       renderer.forceContextLoss();
       canvas.remove();
+      delete section.dataset.intro;
+      for (const el of [overlays.intro, overlays.hint, ...overlays.cards]) {
+        if (!el) continue;
+        el.style.opacity = "";
+        el.style.transform = "";
+        el.style.pointerEvents = "";
+        el.style.visibility = "";
+      }
     },
   };
 }

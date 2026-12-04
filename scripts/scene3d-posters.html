@@ -2,7 +2,7 @@
 <style>body{margin:0;background:#000;overflow:hidden}#stage{position:fixed;left:0;top:0}</style></head><body>
 <div id="stage"></div>
 <!--
-  Trang chỉ dùng lúc dev: chụp ảnh chờ (poster) của hero + POI + 4 hình phần Giới thiệu + phần Tính năng từ chính engine, ghi vào
+  Trang chỉ dùng lúc dev: chụp ảnh chờ (poster) của hero + POI + 4 hình phần Giới thiệu + phần Sản phẩm + phần Tính năng từ chính engine, ghi vào
   public/img/home; và ảnh sản phẩm dựng 3D của Matrix / POI (productShot.ts) vào public/img/products/<id>:
   await shootProducts()  (nên mở trang ở màn hình mật độ điểm ảnh 2× để ảnh được khử răng cưa).
   1) python scripts/scene3d-posters-save.py   (server nhận ảnh, chỉ nghe 127.0.0.1:8766)
@@ -67,16 +67,18 @@ window.shootAbout = async (form, w = 960, h = 960, q = 0.8, t = 3200) => {
   const url = e.snapshot("image/png"); e.dispose();
   return save(url, w, h, `about-3d-${form + 1}.webp`, q);
 };
-// Phòng trưng bày (phần Sản phẩm): mỗi bệ một ảnh 21:9 (máy tính) + 4:3 (điện thoại, tên đuôi -m).
-window.shootShowroom = async (index, w = 1680, h = 720, mobile = false, q = 0.8, t = 2600) => {
-  const { host } = box(w, h);
+// Phần Sản phẩm (bàn xoay): ảnh chờ toàn cảnh mở đầu của khung dính (ngang 1600 × 900, dọc 750 × 1500).
+// Bản tĩnh dùng ảnh sản phẩm dựng 3D (shootProducts / ảnh có sẵn), không cần ảnh riêng.
+window.shootShowroom = async (p, w, h, name, centered = false, q = 0.8, t = 2600) => {
+  const { section, host } = box(w, h);
   const e = await new Promise((res, rej) => {
-    const en = createShowroomEngine({ host, quality: "high", interactive: false, index, onReady: () => res(en), onError: rej });
+    const en = createShowroomEngine({ host, section, quality: "high", interactive: false, overlays: { intro: null, introBox: null, rail: null, hint: null, cards: [] }, onStep: () => {}, onReady: () => res(en), onError: rej });
   });
-  await wait(t);
+  e.preview(p, centered); await wait(t);
   const url = e.snapshot("image/png"); e.dispose();
-  return save(url, w, h, `showroom-3d-${index + 1}${mobile ? "-m" : ""}.webp`, q);
+  return save(url, w, h, name, q);
 };
+window.shootShowrooms = async () => [await shootShowroom(0, 1600, 900, "products-3d.webp"), await shootShowroom(0, 750, 1500, "products-3d-m.webp")];
 // Sơ đồ 3D phần Hệ sinh thái (phần mềm mặc định xLights): khung vuông (máy tính) + khung dọc (điện thoại).
 window.shootEco = async (w, h, name, q = 0.8, t = 2600) => {
   const { host } = box(w, h);
@@ -132,10 +134,5 @@ window.shootAll = async () => [
   await shootEco(600, 1040, "eco-3d-m.webp"),
   ...(await shootFeatures()),
 ];
-window.shootShowrooms = async () => {
-  const out = [];
-  for (let i = 0; i < 4; i++) out.push(await shootShowroom(i), await shootShowroom(i, 960, 720, true));
-  return out;
-};
 window.ready = true;
 </script></body></html>

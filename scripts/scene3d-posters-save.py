@@ -6,7 +6,7 @@ import base64, http.server, os, sys
 sys.stdout.reconfigure(encoding="utf-8")
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "public", "img")
 HOME = {"hero-3d.webp", "hero-3d-mobile.webp", "poi-light.webp", "poi-light-square.webp"} | {f"about-3d-{n}.webp" for n in range(1, 5)} \
-    | {f"showroom-3d-{n}{m}.webp" for n in range(1, 5) for m in ("", "-m")} | {"eco-3d.webp", "eco-3d-m.webp"} \
+    | {"products-3d.webp", "products-3d-m.webp"} | {"eco-3d.webp", "eco-3d-m.webp"} \
     | {"features-3d.webp", "features-3d-m.webp"} | {f"features-3d-{n}.webp" for n in range(1, 7)}
 SHOTS = {"matrix": ["hero", "front", "side"], "poi": ["hero", "pads", "back"]}
 ALLOWED = {"home/" + n for n in HOME} \

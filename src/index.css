@@ -129,12 +129,6 @@
   background: linear-gradient(to bottom, var(--color-neon-pink-bright), var(--color-neon-blue-bright));
 }
 
-/* Thanh tiến độ tự chuyển sản phẩm của phòng trưng bày 3D (ProductShowroom.tsx). */
-@keyframes showroom-progress {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
-
 /* Chỉ animate opacity + transform (cả hai chạy trên compositor, không repaint).
    KHÔNG animate filter: blur() — đổi bán kính blur buộc re-rasterize vùng mờ mỗi
    frame, rất tốn và gây giật khi cuộn. Bán kính blur giữ cố định qua class Tailwind

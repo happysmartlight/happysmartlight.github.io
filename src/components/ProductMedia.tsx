@@ -9,6 +9,8 @@ interface ProductMediaProps {
   focus?: string;
   /** Có: hiện nút "Xoay 3D" (mở tab 3D của trang chi tiết). */
   onView3D?: () => void;
+  /** Khoảng cách bên ngoài khung (mặc định cách nội dung bên dưới 1.5rem). */
+  className?: string;
 }
 
 /**
@@ -16,7 +18,7 @@ interface ProductMediaProps {
  * sáng chạy theo con trỏ. Điện thoại / máy tính bảng / "giảm chuyển động": ảnh đứng yên. Không tải three.js.
  * Hiệu ứng ghi thẳng vào style của phần tử (không render lại React mỗi lần rê chuột).
  */
-export default function ProductMedia({ src, alt, focus = "50% 50%", onView3D }: ProductMediaProps) {
+export default function ProductMedia({ src, alt, focus = "50% 50%", onView3D, className = "mb-6" }: ProductMediaProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [tilt, setTilt] = useState(false);
 
@@ -51,7 +53,7 @@ export default function ProductMedia({ src, alt, focus = "50% 50%", onView3D }: 
       ref={ref}
       onPointerMove={move}
       onPointerLeave={leave}
-      className="relative mb-6 aspect-[16/9] overflow-hidden rounded-2xl border border-white/10 bg-black shadow-xl transition-transform duration-300 ease-out [transform-style:preserve-3d]"
+      className={`relative ${className} aspect-[16/9] overflow-hidden rounded-2xl border border-white/10 bg-black shadow-xl transition-transform duration-300 ease-out [transform-style:preserve-3d]`}
     >
       <img
         src={src}

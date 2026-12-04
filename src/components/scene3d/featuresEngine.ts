@@ -1791,6 +1791,9 @@ export function createFeaturesEngine(opts: FeaturesEngineOptions): FeaturesEngin
     }
   };
   raf = requestAnimationFrame(tick);
+  // Đặt chữ đúng vị trí cuộn ngay (engine dựng lại giữa chừng thì không thấy nhảy).
+  onScroll();
+  applyOverlays(scrollP);
 
   return {
     preview(p, c = false) {
@@ -1820,13 +1823,21 @@ export function createFeaturesEngine(opts: FeaturesEngineOptions): FeaturesEngin
       renderer.dispose();
       renderer.forceContextLoss();
       canvas.remove();
+      // Về trạng thái ban đầu của trang (tiêu đề hiện, chú thích ẩn): engine có thể được dựng lại khi cuộn quay lại.
       delete section.dataset.intro;
-      for (const el of [overlays.intro, overlays.hint, ...overlays.caps]) {
+      for (const el of [overlays.intro, overlays.hint]) {
         if (!el) continue;
         el.style.opacity = "";
         el.style.transform = "";
         el.style.pointerEvents = "";
         el.style.visibility = "";
+      }
+      for (const el of overlays.caps) {
+        if (!el) continue;
+        el.style.opacity = "0";
+        el.style.transform = "";
+        el.style.pointerEvents = "none";
+        el.style.visibility = "hidden";
       }
     },
   };

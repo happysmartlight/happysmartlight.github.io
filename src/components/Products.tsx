@@ -7,6 +7,7 @@ import ProductMedia from "./ProductMedia";
 import { PRODUCTS_WITH_3D } from "./board3d/products3d";
 import { canRun3D, hasFinePointer, qualityTier } from "./scene3d/support";
 import { SHOWROOM_ITEMS, SHOWROOM_STOPS } from "./scene3d/showroomSteps";
+import { useLazyEngine } from "./scene3d/useLazyEngine";
 import type { ShowroomEngine } from "./scene3d/showroomEngine";
 
 interface ProductsProps {
@@ -180,53 +181,31 @@ export default function Products({ onQuoteRequested, onViewProductDetails, onVie
     if (canRun3D()) setMode("3d");
   }, []);
 
-  // Engine chỉ tải khi phần này sắp cuộn tới.
-  useEffect(() => {
-    const host = hostRef.current;
-    const section = sectionRef.current;
-    if (mode !== "3d" || !host || !section) return;
-    let cancelled = false;
-    let engine: ShowroomEngine | null = null;
-    const fail = () => {
-      if (cancelled) return;
-      engine?.dispose();
-      engine = null;
-      setMode("static");
-    };
-    const start = () => {
-      import("./scene3d/showroomEngine")
-        .then(({ createShowroomEngine }) => {
-          if (cancelled) return;
-          engine = createShowroomEngine({
-            host,
-            section,
-            quality: qualityTier(),
-            interactive: hasFinePointer(),
-            overlays: { intro: introRef.current, introBox: introBoxRef.current, rail: railRef.current, hint: hintRef.current, cards: cardRefs.current },
-            onStep: (s) => !cancelled && setStep(s),
-            onReady: () => {},
-            onError: fail,
-          });
-          if (import.meta.env.DEV) (window as unknown as { __hslShowroom?: ShowroomEngine }).__hslShowroom = engine;
-        })
-        .catch(fail);
-    };
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          io.disconnect();
-          start();
-        }
-      },
-      { rootMargin: "600px 0px" },
-    );
-    io.observe(section);
-    return () => {
-      cancelled = true;
-      io.disconnect();
-      engine?.dispose();
-    };
-  }, [mode]);
+  // Engine dựng khi phần này còn cách màn hình 1 màn, huỷ khi đã cuộn xa (giải phóng WebGL context).
+  const fail = () => setMode("static");
+  useLazyEngine<ShowroomEngine>(
+    mode === "3d",
+    sectionRef,
+    async () => {
+      const host = hostRef.current;
+      const section = sectionRef.current;
+      if (!host || !section) return null;
+      const { createShowroomEngine } = await import("./scene3d/showroomEngine");
+      const engine = createShowroomEngine({
+        host,
+        section,
+        quality: qualityTier(),
+        interactive: hasFinePointer(),
+        overlays: { intro: introRef.current, introBox: introBoxRef.current, rail: railRef.current, hint: hintRef.current, cards: cardRefs.current },
+        onStep: setStep,
+        onReady: () => {},
+        onError: fail,
+      });
+      if (import.meta.env.DEV) (window as unknown as { __hslShowroom?: ShowroomEngine }).__hslShowroom = engine;
+      return engine;
+    },
+    fail,
+  );
 
   /** Cuộn thẳng tới sản phẩm i (cùng công thức vị trí cuộn với engine). */
   const jump = (i: number) => {

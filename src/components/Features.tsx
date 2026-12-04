@@ -4,6 +4,7 @@ import { Activity, ChevronDown, Layers, Network, Sliders, Smartphone, Wifi } fro
 import { usePrefersReducedMotion } from "../hooks/perf";
 import { canRun3D, qualityTier } from "./scene3d/support";
 import { FEATURE_STOPS } from "./scene3d/featuresSteps";
+import { useLazyEngine } from "./scene3d/useLazyEngine";
 import type { FeaturesEngine } from "./scene3d/featuresEngine";
 
 /** Thứ tự = thứ tự trạm trong cảnh 3D (scene3d/featuresEngine.ts) và ảnh features-3d-1..6.webp. */
@@ -100,52 +101,30 @@ export default function Features() {
     if (canRun3D()) setMode("3d");
   }, []);
 
-  // Engine chỉ tải khi phần này sắp cuộn tới.
-  useEffect(() => {
-    const host = hostRef.current;
-    const section = sectionRef.current;
-    if (mode !== "3d" || !host || !section) return;
-    let cancelled = false;
-    let engine: FeaturesEngine | null = null;
-    const fail = () => {
-      if (cancelled) return;
-      engine?.dispose();
-      engine = null;
-      setMode("static");
-    };
-    const start = () => {
-      import("./scene3d/featuresEngine")
-        .then(({ createFeaturesEngine }) => {
-          if (cancelled) return;
-          engine = createFeaturesEngine({
-            host,
-            section,
-            quality: qualityTier(),
-            overlays: { intro: introRef.current, hint: hintRef.current, caps: capRefs.current },
-            onStep: (s) => !cancelled && setStep(s),
-            onReady: () => {},
-            onError: fail,
-          });
-          if (import.meta.env.DEV) (window as unknown as { __hslFeatures?: FeaturesEngine }).__hslFeatures = engine;
-        })
-        .catch(fail);
-    };
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          io.disconnect();
-          start();
-        }
-      },
-      { rootMargin: "600px 0px" },
-    );
-    io.observe(section);
-    return () => {
-      cancelled = true;
-      io.disconnect();
-      engine?.dispose();
-    };
-  }, [mode]);
+  // Engine dựng khi phần này còn cách màn hình 1 màn, huỷ khi đã cuộn xa (giải phóng WebGL context).
+  const fail = () => setMode("static");
+  useLazyEngine<FeaturesEngine>(
+    mode === "3d",
+    sectionRef,
+    async () => {
+      const host = hostRef.current;
+      const section = sectionRef.current;
+      if (!host || !section) return null;
+      const { createFeaturesEngine } = await import("./scene3d/featuresEngine");
+      const engine = createFeaturesEngine({
+        host,
+        section,
+        quality: qualityTier(),
+        overlays: { intro: introRef.current, hint: hintRef.current, caps: capRefs.current },
+        onStep: setStep,
+        onReady: () => {},
+        onError: fail,
+      });
+      if (import.meta.env.DEV) (window as unknown as { __hslFeatures?: FeaturesEngine }).__hslFeatures = engine;
+      return engine;
+    },
+    fail,
+  );
 
   /** Cuộn thẳng tới trạm i (cùng công thức vị trí cuộn với engine). */
   const jump = (i: number) => {

@@ -79,16 +79,17 @@ window.shootShowroom = async (p, w, h, name, centered = false, q = 0.8, t = 2600
   return save(url, w, h, name, q);
 };
 window.shootShowrooms = async () => [await shootShowroom(0, 1600, 900, "products-3d.webp"), await shootShowroom(0, 750, 1500, "products-3d-m.webp")];
-// Sơ đồ 3D phần Hệ sinh thái (phần mềm mặc định xLights): khung vuông (máy tính) + khung dọc (điện thoại).
-window.shootEco = async (w, h, name, q = 0.8, t = 2600) => {
-  const { host } = box(w, h);
+// Phần Hệ sinh thái (sơ đồ truyền dẫn 3D): ảnh chờ toàn cảnh mở đầu của khung dính (ngang 1600 × 900, dọc 750 × 1500).
+window.shootEco = async (p, w, h, name, centered = false, q = 0.8, t = 2600) => {
+  const { section, host } = box(w, h);
   const e = await new Promise((res, rej) => {
-    const en = createEcoEngine({ host, quality: "high", interactive: false, software: "xlights", labels: {}, onReady: () => res(en), onError: rej });
+    const en = createEcoEngine({ host, section, quality: "high", interactive: false, overlays: { intro: null, introBox: null, rail: null, hint: null, cards: [] }, labels: {}, onStep: () => {}, onSoftware: () => {}, onReady: () => res(en), onError: rej });
   });
-  await wait(t);
+  e.preview(p, centered); await wait(t);
   const url = e.snapshot("image/png"); e.dispose();
   return save(url, w, h, name, q);
 };
+window.shootEcos = async () => [await shootEco(0, 1600, 900, "eco-3d.webp"), await shootEco(0, 750, 1500, "eco-3d-m.webp")];
 // Phần Tính năng: toàn cảnh mở đầu (ảnh chờ của khung dính: ngang 1600 × 900, dọc 750 × 1500) và mỗi trạm một ảnh
 // 4:3 không dời cảnh (thẻ của bản tĩnh, features-3d-1..6.webp).
 window.shootFeature = async (p, w, h, name, centered = false, q = 0.8, t = 2600) => {
@@ -130,8 +131,7 @@ window.shootAll = async () => [
   await shootPoi(720, 720, "poi-light-square.webp", 0.82, "logo", 200),
   await shootAbout(0), await shootAbout(1), await shootAbout(2), await shootAbout(3),
   ...(await shootShowrooms()),
-  await shootEco(1040, 1040, "eco-3d.webp"),
-  await shootEco(600, 1040, "eco-3d-m.webp"),
+  ...(await shootEcos()),
   ...(await shootFeatures()),
 ];
 window.ready = true;

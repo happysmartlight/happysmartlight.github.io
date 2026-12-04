@@ -1,7 +1,8 @@
-// Sơ đồ truyền dẫn 3D phần "Hệ sinh thái" trang chủ: phần mềm (laptop / điện thoại, màn hình vẽ giao diện giả lập)
-// → router Wi-Fi phát sóng → dòng gói dữ liệu → bo HSL 4X thật (GLB) → 4 dải LED toả ra từ 4 cổng, mỗi phần mềm một
-// kiểu hiệu ứng. Nhãn là phần tử HTML của Ecosystem.tsx, engine chỉ đặt vị trí theo hình chiếu mỗi khung.
-// Chỉ nạp qua import() động trong Ecosystem.tsx.
+// Phần "Hệ sinh thái" trang chủ: khung dính full màn hình, sơ đồ truyền dẫn 3D: phần mềm (laptop / điện thoại, màn
+// hình vẽ giao diện giả lập) → router Wi-Fi phát sóng → dòng gói dữ liệu → bo HSL 4X thật (GLB) → 4 dải LED toả ra
+// từ 4 cổng, mỗi phần mềm một kiểu hiệu ứng. Cuộn tới đâu đổi phần mềm tới đó (mốc 1..4, ecoSteps.ts), máy quay
+// vòng quanh sơ đồ; mốc 5 sà vào bo + dải LED (bộ chuyển mức Level Shifter). Nhãn là phần tử HTML của Ecosystem.tsx,
+// engine chỉ đặt vị trí theo hình chiếu mỗi khung. Chỉ nạp qua import() động trong Ecosystem.tsx.
 import {
   AdditiveBlending,
   AmbientLight,
@@ -29,10 +30,12 @@ import {
 import type { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
 import { BOARDS } from "../board3d/boards";
 import { boardMaterials, disposeBoards, loadBoards, type Owned } from "./boardModel";
-import { BLUE, PINK, PURPLE, WHITE, buildEnvironment, clamp, dotTexture, dust, ledLayer, ledPointsMaterial, makeBloom, makeRenderer, palette, setLedScale, type LedLayer } from "./common";
+import { BLUE, PINK, PURPLE, WHITE, buildEnvironment, clamp, dotTexture, dust, lerp, ledLayer, ledPointsMaterial, makeBloom, makeRenderer, palette, setLedScale, type LedLayer } from "./common";
+import { ECO_HOLD, ECO_INTRO, ECO_SOFTWARE, ECO_STOPS, type EcoSoftware } from "./ecoSteps";
+import { createStage, type Box, type StageOverlays } from "./stage";
 import type { Quality } from "./support";
 
-export type EcoSoftware = "xlights" | "ledfx" | "wled" | "artnet";
+export type { EcoSoftware } from "./ecoSteps";
 
 export interface EcoLabels {
   app?: HTMLElement | null;
@@ -43,17 +46,24 @@ export interface EcoLabels {
 
 export interface EcoEngineOptions {
   host: HTMLElement;
+  /** Section dài chứa khung dính: vị trí cuộn tính trên section này. */
+  section: HTMLElement;
   quality: Quality;
   /** Có chuột: máy quay nghiêng nhẹ theo chuột. */
   interactive: boolean;
-  software: EcoSoftware;
+  overlays: StageOverlays;
   labels: EcoLabels;
+  /** Mốc đang xem (-1 = tiêu đề mở đầu / giữa hai mốc). */
+  onStep(step: number): void;
+  /** Phần mềm đang chạy trên sơ đồ đổi (để đổi chữ nhãn). */
+  onSoftware(id: EcoSoftware): void;
   onReady(): void;
   onError(error: unknown): void;
 }
 
 export interface EcoEngine {
-  setSoftware(id: EcoSoftware): void;
+  /** Chỉ dùng lúc chụp ảnh chờ: giữ sơ đồ ở vị trí cuộn p (null = theo trang); centered = sơ đồ giữa khung. */
+  preview(p: number | null, centered?: boolean): void;
   snapshot(type?: string, quality?: number): string;
   dispose(): void;
 }
@@ -75,8 +85,6 @@ const DEVICE_Z = -2.75;
 const ROUTER_Z = -0.95;
 const BOARD_Z = 0.55;
 const BOARD_S = 0.36;
-/** Góc ngẩng máy quay (rad): nhìn dốc để sơ đồ trải theo chiều dọc khung. */
-const ELEV = 0.98;
 
 // ---- Giao diện giả lập trên màn hình thiết bị (canvas 2D → texture) ----
 const UI_W = 512;
@@ -202,9 +210,9 @@ function drawUi(x: CanvasRenderingContext2D, id: EcoSoftware, t: number, w: numb
 }
 
 export function createEcoEngine(opts: EcoEngineOptions): EcoEngine {
-  const { host, labels } = opts;
+  const { host, labels, section, overlays } = opts;
   let quality = opts.quality;
-  let software = opts.software;
+  let software: EcoSoftware = ECO_SOFTWARE[0];
 
   const renderer = makeRenderer(quality);
   const canvas = renderer.domElement;
@@ -226,8 +234,8 @@ export function createEcoEngine(opts: EcoEngineOptions): EcoEngine {
   key.position.set(1.5, 2.5, 1.2);
   camera.add(key);
   for (const [c, k, p] of [
-    ["#00e5ff", 1.1, [-7, 4, -2]],
-    ["#ff2d95", 1.0, [7, 3, -3]],
+    ["#00e5ff", 0.6, [-7, 4, -2]],
+    ["#ff2d95", 0.6, [7, 3, -3]],
   ] as const) {
     const l = new DirectionalLight(c, k);
     l.position.set(p[0], p[1], p[2]);
@@ -245,7 +253,7 @@ export function createEcoEngine(opts: EcoEngineOptions): EcoEngine {
   (grid.material as Material).transparent = true;
   (grid.material as Material).opacity = 0.2;
   scene.add(grid);
-  const floor = new Mesh(geo(new CircleGeometry(24, 48)), matl(new MeshStandardMaterial({ color: "#04050a", roughness: 0.4, metalness: 0.6 })));
+  const floor = new Mesh(geo(new CircleGeometry(24, 48)), matl(new MeshStandardMaterial({ color: "#030308", roughness: 0.5, metalness: 0.5 })));
   floor.rotation.x = -Math.PI / 2;
   floor.position.y = -0.002;
   scene.add(floor);
@@ -415,6 +423,8 @@ export function createEcoEngine(opts: EcoEngineOptions): EcoEngine {
   };
   if (opts.interactive) window.addEventListener("pointermove", onPointer, { passive: true });
 
+  // ---- Vị trí cuộn, chữ trên khung, phần màn hình trống (stage.ts) ----
+  const stage = createStage({ host, section, overlays, stops: ECO_STOPS, hold: ECO_HOLD, introEnd: ECO_INTRO, onStep: (s) => opts.onStep(s) });
   let W = 0;
   let H = 0;
   function resize() {
@@ -426,11 +436,11 @@ export function createEcoEngine(opts: EcoEngineOptions): EcoEngine {
     renderer.setSize(W, H, false);
     composer?.setSize(W, H);
     camera.aspect = W / H;
+    camera.fov = W < H ? 36 : 32;
     camera.updateProjectionMatrix();
     setLedScale(ledMat, renderer, camera, H, composer ? 0.16 : 0.32);
-    needFit = true;
+    stage.resize(W, H);
   }
-  let needFit = true;
   const ro = new ResizeObserver(resize);
   ro.observe(host);
   resize();
@@ -441,39 +451,73 @@ export function createEcoEngine(opts: EcoEngineOptions): EcoEngine {
   io.observe(host);
 
   const tmp = new Color();
-  const target = new Vector3(0, 0.4, -0.5);
-  // Điểm biên của sơ đồ (mép trên màn hình, đầu các dải LED): khoảng cách máy quay = nhỏ nhất mà mọi điểm còn trong khung.
-  const fitPts = [
+  // Điểm biên của sơ đồ (mép trên màn hình, đầu các dải LED): khoảng cách máy quay = nhỏ nhất mà mọi điểm còn nằm
+  // trong phần màn hình trống.
+  const ALL_PTS = [
     // Chừa chỗ cho nhãn phần mềm phía trên màn hình.
     new Vector3(0, 2.55, DEVICE_Z - 1.6),
     new Vector3(-1.45, 1.95, DEVICE_Z - 1.3),
     new Vector3(1.45, 1.95, DEVICE_Z - 1.3),
+    new Vector3(-1.45, 0, DEVICE_Z + 0.6),
+    new Vector3(1.45, 0, DEVICE_Z + 0.6),
     new Vector3(-1.25, 0, sz0 + 1.45),
     new Vector3(1.25, 0, sz0 + 1.45),
     new Vector3(-0.4, 0, sz0 + STRIP_L),
     new Vector3(0.4, 0, sz0 + STRIP_L),
   ];
-  let fitD = 10;
+  // Mốc 5: bo + 4 dải LED.
+  const BOARD_PTS = [
+    new Vector3(-1.0, 0.75, BOARD_Z - 0.9),
+    new Vector3(1.0, 0.75, BOARD_Z - 0.9),
+    new Vector3(-1.05, 0, BOARD_Z + 0.6),
+    new Vector3(1.05, 0, BOARD_Z + 0.6),
+    new Vector3(-1.25, 0, sz0 + 1.45),
+    new Vector3(1.25, 0, sz0 + 1.45),
+    new Vector3(0, 0, sz0 + STRIP_L),
+  ];
+  /** Máy quay ở từng mốc: hướng quanh sơ đồ (yaw), độ ngẩng, tâm nhìn, các điểm phải vừa khung. */
+  interface Key {
+    yaw: number;
+    elev: number;
+    t: Vector3;
+    pts: Vector3[];
+  }
+  const CENTER = new Vector3(0, 0.4, -0.5);
+  const INTRO_KEY: Key = { yaw: 0.62, elev: 0.6, t: CENTER, pts: ALL_PTS };
+  const KEYS: Key[] = [
+    { yaw: -0.22, elev: 0.9, t: CENTER, pts: ALL_PTS },
+    { yaw: 0.24, elev: 0.86, t: CENTER, pts: ALL_PTS },
+    { yaw: -0.16, elev: 0.92, t: CENTER, pts: ALL_PTS },
+    { yaw: 0.3, elev: 0.84, t: CENTER, pts: ALL_PTS },
+    { yaw: 0.55, elev: 0.62, t: new Vector3(0, 0.3, BOARD_Z + 0.75), pts: BOARD_PTS },
+  ];
+  const target = new Vector3();
   const place = (d: number, yaw: number, elev: number) => {
     camera.position.set(target.x + Math.sin(yaw) * Math.cos(elev) * d, target.y + Math.sin(elev) * d, target.z + Math.cos(yaw) * Math.cos(elev) * d);
     camera.lookAt(target);
     camera.updateMatrixWorld();
   };
-  function fit() {
-    let lo = 3;
-    let hi = 40;
-    for (let it = 0; it < 14; it++) {
+  const toPx = (p: Vector3) => {
+    proj.copy(p).project(camera);
+    return [(proj.x * 0.5 + 0.5) * W, (-proj.y * 0.5 + 0.5) * H, proj.z] as const;
+  };
+  /** Khoảng cách nhỏ nhất để mọi điểm pts nằm trong khung trống (đã đặt view offset), cách mép pad px. */
+  function fitIn(pts: Vector3[], yaw: number, elev: number, box: Box, pad: number) {
+    let lo = 2;
+    let hi = 60;
+    for (let it = 0; it < 16; it++) {
       const mid = (lo + hi) / 2;
-      place(mid, 0, ELEV);
-      const ok = fitPts.every((p) => {
-        proj.copy(p).project(camera);
-        return Math.abs(proj.x) < 0.94 && Math.abs(proj.y) < 0.93;
+      place(mid, yaw, elev);
+      const ok = pts.every((p) => {
+        const [x, y, z] = toPx(p);
+        return z < 1 && x > box.x0 + pad && x < box.x1 - pad && y > box.y0 + pad && y < box.y1 - pad;
       });
       if (ok) hi = mid;
       else lo = mid;
     }
-    fitD = hi;
+    return hi;
   }
+  const free: Box = { x0: 0, y0: 0, x1: 1, y1: 1 };
   const write = (L: LedLayer, i: number, c: Color, k: number) => {
     L.col[i * 3] = c.r * k;
     L.col[i * 3 + 1] = c.g * k;
@@ -523,11 +567,28 @@ export function createEcoEngine(opts: EcoEngineOptions): EcoEngine {
     return 1.1 + 0.35 * Math.sin(t * 1.4);
   }
 
+  const theme = THEME[software].clone();
+  /** 0 → 1 trong 0,45 s sau khi đổi thiết bị (laptop ↔ điện thoại): thiết bị mới nở ra. */
+  let swap = 1;
   function frame(dt: number) {
     const t = clock;
-    const theme = THEME[software];
+    const { f, intro, move } = stage;
+    // Phần mềm theo mốc gần nhất (mốc 5 giữ phần mềm cuối).
+    const next = ECO_SOFTWARE[Math.min(ECO_SOFTWARE.length - 1, Math.round(f))];
+    if (next !== software) {
+      if ((next === "wled") !== (software === "wled")) swap = 0;
+      software = next;
+      uiT = -1;
+      measureIn = 2;
+      opts.onSoftware(next);
+    }
+    swap = Math.min(1, swap + dt / 0.45);
+    const pop = 1 - (1 - swap) ** 3;
+    theme.lerp(THEME[software], dt > 0 ? 1 - Math.exp(-dt * 5) : 1);
     laptop.visible = software !== "wled";
     phone.visible = software === "wled";
+    laptop.scale.setScalar(1.25 * (0.55 + 0.45 * pop));
+    phone.scale.setScalar(1.3 * (0.55 + 0.45 * pop));
     // Màn hình: vẽ lại ~15 lần/giây.
     if (t - uiT > 1 / 15 || uiT < 0) {
       uiT = t;
@@ -541,6 +602,9 @@ export function createEcoEngine(opts: EcoEngineOptions): EcoEngine {
     }
     deviceGlow.color.copy(theme);
     boardGlow.color.copy(theme);
+    // Mốc 5 (bộ chuyển mức trên bo): quầng sáng dưới bo đậm lên.
+    const shifter = clamp(f - (ECO_STOPS.length - 2));
+    boardGlow.opacity = 0.22 + 0.06 * shifter * (1 + Math.sin(t * 3));
 
     // Dòng dữ liệu: "burst" = từng gói dồn cục, "fast" = dày và nhanh, "normal" = đều.
     const mode = software === "xlights" ? "burst" : software === "ledfx" ? "fast" : "normal";
@@ -579,17 +643,47 @@ export function createEcoEngine(opts: EcoEngineOptions): EcoEngine {
       L.flush();
     });
 
-    // Máy quay: nhìn từ trước, chếch trên; lùi đủ xa để cả sơ đồ vừa khung (dọc lẫn ngang).
+    // Máy quay: trộn 2 mốc kề nhau rồi trộn với toàn cảnh mở đầu; lùi đủ xa để các điểm biên vừa phần màn hình trống,
+    // dời khung chiếu để sơ đồ nằm giữa phần đó.
     if (opts.interactive) {
       const km = 1 - Math.exp(-dt * 3);
       mouse.sx += (mouse.x - mouse.sx) * km;
       mouse.sy += (mouse.y - mouse.sy) * km;
     }
-    if (needFit) {
-      needFit = false;
-      fit();
+    stage.free(free);
+    const i0 = Math.floor(f);
+    const i1 = Math.min(KEYS.length - 1, i0 + 1);
+    const u = f - i0;
+    const A = KEYS[i0];
+    const B = KEYS[i1];
+    const yaw = lerp(lerp(A.yaw, B.yaw, u), INTRO_KEY.yaw, intro) + mouse.sx * 0.12 + 0.06 * Math.sin(t * 0.17);
+    const elev = lerp(lerp(A.elev, B.elev, u), INTRO_KEY.elev, intro) + 0.08 * move * (1 - intro) + mouse.sy * 0.05;
+    target.copy(A.t).lerp(B.t, u).lerp(INTRO_KEY.t, intro);
+    const cx = (free.x0 + free.x1) / 2;
+    const cy = (free.y0 + free.y1) / 2;
+    camera.setViewOffset(W, H, W / 2 - cx, H / 2 - cy, W, H);
+    const pad = Math.min(W, H) * 0.03;
+    const pts = u < 0.5 && intro < 0.5 ? A.pts : intro >= 0.5 ? INTRO_KEY.pts : B.pts;
+    const dA = fitIn(A.pts, yaw, elev, free, pad);
+    const dB = B === A ? dA : fitIn(B.pts, yaw, elev, free, pad);
+    const dI = intro > 0 ? fitIn(INTRO_KEY.pts, yaw, elev, free, pad) : 0;
+    const d = lerp(lerp(dA, dB, u), dI, intro) * (1 + 0.16 * move * (1 - intro));
+    place(d, yaw, elev);
+    // Sương mù theo khoảng cách máy quay: màn hẹp (điện thoại) phải lùi xa hơn, không thì sơ đồ chìm trong sương.
+    (scene.fog as FogExp2).density = Math.min(0.045, 0.5 / d);
+    // Canh giữa: dời khung chiếu cho tâm khối điểm biên trùng tâm phần trống.
+    let bx0 = Infinity;
+    let bx1 = -Infinity;
+    let by0 = Infinity;
+    let by1 = -Infinity;
+    for (const p of pts) {
+      const [x, y] = toPx(p);
+      bx0 = Math.min(bx0, x);
+      bx1 = Math.max(bx1, x);
+      by0 = Math.min(by0, y);
+      by1 = Math.max(by1, y);
     }
-    place(fitD, mouse.sx * 0.15 + 0.08 * Math.sin(t * 0.17), ELEV + mouse.sy * 0.05);
+    camera.setViewOffset(W, H, W / 2 - cx + ((bx0 + bx1) / 2 - cx), H / 2 - cy + ((by0 + by1) / 2 - cy), W, H);
     sky.rotation.y = t * 0.01;
 
     if (composer) composer.render();
@@ -601,15 +695,16 @@ export function createEcoEngine(opts: EcoEngineOptions): EcoEngine {
         if (el) labelSize[i] = [el.offsetWidth, el.offsetHeight];
       });
     }
+    // Nhãn: kẹp trong phần trống (không đè thẻ chữ); điểm neo ra ngoài phần trống (mốc 5 sà vào bo) thì ẩn.
     anchors.forEach(([el, p, ax, ay], i) => {
       if (!el) return;
-      proj.copy(p).project(camera);
+      const [px, py, pz] = toPx(p);
       const [lw, lh] = labelSize[i];
-      // Kẹp trong khung (chừa 6 px) để nhãn không tràn mép trên màn hình hẹp.
-      const x = clamp((proj.x * 0.5 + 0.5) * W - ax * lw, 6, Math.max(6, W - lw - 6));
-      const y = clamp((-proj.y * 0.5 + 0.5) * H - ay * lh, 6, Math.max(6, H - lh - 6));
+      const inside = pz < 1 && px > free.x0 && px < free.x1 && py > free.y0 && py < free.y1;
+      const x = clamp(px - ax * lw, free.x0 + 4, Math.max(free.x0 + 4, free.x1 - lw - 4));
+      const y = clamp(py - ay * lh, free.y0 + 4, Math.max(free.y0 + 4, free.y1 - lh - 4));
       el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
-      el.style.opacity = "1";
+      el.style.opacity = inside ? "1" : "0";
     });
   }
 
@@ -618,9 +713,12 @@ export function createEcoEngine(opts: EcoEngineOptions): EcoEngine {
     raf = requestAnimationFrame(tick);
     const dt = clamp((now - last) / 1000, 0, 0.05);
     last = now;
-    if (!visible || document.hidden || !W || !boardReady) return;
-    clock += dt;
+    if (!visible || document.hidden || !W) return;
     try {
+      // Chữ theo tay cuộn cả khi bo chưa tải xong.
+      stage.update(dt);
+      if (!boardReady) return;
+      clock += dt;
       frame(dt);
     } catch (error) {
       cancelAnimationFrame(raf);
@@ -648,12 +746,11 @@ export function createEcoEngine(opts: EcoEngineOptions): EcoEngine {
   raf = requestAnimationFrame(tick);
 
   return {
-    setSoftware(id) {
-      software = id;
-      uiT = -1;
-      measureIn = 2;
+    preview(p, c = false) {
+      stage.preview(p, c);
     },
     snapshot(type = "image/webp", q = 0.9) {
+      stage.update(0);
       frame(0);
       return canvas.toDataURL(type, q);
     },
@@ -662,6 +759,7 @@ export function createEcoEngine(opts: EcoEngineOptions): EcoEngine {
       cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();
+      stage.dispose();
       window.removeEventListener("pointermove", onPointer);
       composer?.dispose();
       disposeBoards(boardRoots);

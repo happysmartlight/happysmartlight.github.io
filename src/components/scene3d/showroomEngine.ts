@@ -48,22 +48,13 @@ import {
   type LedLayer,
 } from "./common";
 import { buildBarLeds, buildMatrixPanel } from "./productModels";
-import { SHOWROOM_HOLD, SHOWROOM_INTRO, SHOWROOM_ITEMS, SHOWROOM_STOPS } from "./showroomSteps";
+import { SHOWROOM_HOLD, SHOWROOM_INTRO, SHOWROOM_STOPS } from "./showroomSteps";
+import { createStage, type Box, type StageOverlays } from "./stage";
 import type { Quality } from "./support";
 
 export { SHOWROOM_ITEMS } from "./showroomSteps";
 
-export interface ShowroomOverlays {
-  /** Khối tiêu đề mở đầu (engine ghi opacity / transform / visibility). */
-  intro: HTMLElement | null;
-  /** Phần chữ trong khối mở đầu: đo để đặt bàn xoay vào chỗ trống. */
-  introBox: HTMLElement | null;
-  /** Thẻ tóm tắt từng sản phẩm (engine ghi opacity / transform / visibility); khung ngoài (phần tử cha) được đo. */
-  cards: (HTMLElement | null)[];
-  /** Thanh số 01–04: đo để chừa chỗ. */
-  rail: HTMLElement | null;
-  hint: HTMLElement | null;
-}
+export type ShowroomOverlays = StageOverlays;
 
 export interface ShowroomEngineOptions {
   host: HTMLElement;
@@ -86,7 +77,7 @@ export interface ShowroomEngine {
   dispose(): void;
 }
 
-const N_ITEMS = SHOWROOM_ITEMS.length;
+const N_ITEMS = SHOWROOM_STOPS.length;
 const R = 3.4;
 const TOP = 0.71;
 /** Màu nhấn từng bệ, cùng màu viền thẻ sản phẩm (glowColor trong Products.tsx). */
@@ -289,114 +280,18 @@ export function createShowroomEngine(opts: ShowroomEngineOptions): ShowroomEngin
   const panel = buildMatrixPanel(0.042, layer, owned);
   items[2].add(panel.group);
 
-  // ---- Vị trí cuộn → sản phẩm đang xem ----
-  // f = chỉ số sản phẩm (số thực, 0..3: đang quay giữa hai bệ), intro = 1 ở tiêu đề mở đầu → 0 khi tới sản phẩm 1.
-  const view = { f: 0, intro: 1, move: 0 };
-  function viewAt(p: number) {
-    const S = SHOWROOM_STOPS;
-    const H = SHOWROOM_HOLD;
-    view.intro = 1 - smooth((p - 0.015) / (S[0] - H - 0.015));
-    view.f = 0;
-    view.move = 0;
-    for (let i = 0; i < N_ITEMS - 1; i++) {
-      const a = S[i] + H;
-      const b = S[i + 1] - H;
-      if (p <= a) break;
-      const u = clamp((p - a) / (b - a));
-      view.f = i + smooth(u);
-      view.move = Math.sin(Math.PI * u);
-    }
-  }
-
-  // ---- Chữ trên khung (ghi thẳng vào phần tử, không qua React) ----
-  const band = (p: number, a: number, b: number, c: number, d: number) => smooth((p - a) / (b - a)) * (1 - smooth((p - c) / (d - c)));
-  let lastOverlay = -1;
-  let step = -2;
-  function applyOverlays(p: number) {
-    let s = -1;
-    SHOWROOM_STOPS.forEach((c, i) => {
-      if (Math.abs(p - c) < SHOWROOM_HOLD + 0.05 || (i === N_ITEMS - 1 && p > c)) s = i;
-    });
-    if (s !== step) {
-      step = s;
-      opts.onStep(s);
-    }
-    if (Math.abs(p - lastOverlay) < 0.0005) return;
-    lastOverlay = p;
-    const o0 = 1 - smooth((p - 0.01) / (SHOWROOM_INTRO - 0.01));
-    section.dataset.intro = o0 > 0.5 ? "1" : "0";
-    const { intro, cards, hint } = overlays;
-    if (intro) {
-      intro.style.opacity = String(o0);
-      intro.style.transform = `translate3d(0, ${-(1 - o0) * 40}px, 0)`;
-      intro.style.pointerEvents = o0 < 0.3 ? "none" : "";
-      intro.style.visibility = o0 < 0.01 ? "hidden" : "";
-    }
-    if (hint) hint.style.opacity = String(o0);
-    cards.forEach((el, i) => {
-      if (!el) return;
-      const c = SHOWROOM_STOPS[i];
-      // Thẻ cuối giữ tới hết phần (khung dính nhả ra thì thẻ trôi lên cùng trang).
-      const out = i === N_ITEMS - 1 ? 2 : c + SHOWROOM_HOLD;
-      const o = band(p, c - SHOWROOM_HOLD - 0.04, c - SHOWROOM_HOLD, out, out + 0.04);
-      el.style.opacity = String(o);
-      el.style.transform = `translate3d(0, ${(1 - o) * 24}px, 0)`;
-      el.style.pointerEvents = o > 0.5 ? "auto" : "none";
-      el.style.visibility = o < 0.01 ? "hidden" : "";
-    });
-  }
-
-  // ---- Phần màn hình còn trống (px, trong khung) cho mở đầu và cho từng thẻ ----
-  interface Box {
-    x0: number;
-    y0: number;
-    x1: number;
-    y1: number;
-  }
-  /** Thanh menu cố định trên cùng. */
-  const TOPBAR = 72;
+  // ---- Vị trí cuộn, chữ trên khung, phần màn hình trống (stage.ts) ----
+  const stage = createStage({
+    host,
+    section,
+    overlays,
+    stops: SHOWROOM_STOPS,
+    hold: SHOWROOM_HOLD,
+    introEnd: SHOWROOM_INTRO,
+    onStep: (s) => opts.onStep(s),
+  });
   let W = 0;
   let H = 0;
-  let centered = false;
-  let introFree: Box = { x0: 0, y0: 0, x1: 1, y1: 1 };
-  let cardFree: Box[] = [];
-  const area = (b: Box) => Math.max(0, b.x1 - b.x0) * Math.max(0, b.y1 - b.y0);
-  /** Khung trống lớn nhất quanh box (bên phải / dưới / trên), trừ thanh menu và thanh số. */
-  function freeAround(box: Box | null, rail: Box | null): Box {
-    const m = Math.max(12, Math.min(W, H) * 0.03);
-    const f: Box = { x0: m, y0: TOPBAR, x1: W - m, y1: H - m };
-    if (rail) {
-      if (rail.x0 > W * 0.55) f.x1 = Math.min(f.x1, rail.x0 - m);
-      else if (rail.y1 < H * 0.4) f.y0 = Math.max(f.y0, rail.y1 + 8);
-    }
-    if (!box) return f;
-    const options: Box[] = [
-      { ...f, x0: Math.max(f.x0, box.x1 + m) },
-      { ...f, y0: Math.max(f.y0, box.y1 + 8) },
-      { ...f, y1: Math.min(f.y1, box.y0 - 8) },
-    ];
-    return options.reduce((a, b) => (area(b) > area(a) ? b : a));
-  }
-  function measure() {
-    if (!W || !H) return;
-    const hr = host.getBoundingClientRect();
-    const rel = (el: Element | null | undefined): Box | null => {
-      if (!el) return null;
-      const r = el.getBoundingClientRect();
-      if (r.width < 1 || r.height < 1) return null;
-      return { x0: r.left - hr.left, y0: r.top - hr.top, x1: r.right - hr.left, y1: r.bottom - hr.top };
-    };
-    const portrait = W < H;
-    // Không có phần tử (trang chụp ảnh chờ): chữ mở đầu chiếm nửa trái (màn ngang) / 45% trên (màn dọc).
-    const introBox = rel(overlays.introBox) ?? (portrait ? { x0: 0, y0: 0, x1: W, y1: H * 0.45 } : { x0: 0, y0: H * 0.3, x1: W * 0.46, y1: H * 0.7 });
-    const rail = rel(overlays.rail);
-    introFree = freeAround(introBox, null);
-    cardFree = SHOWROOM_ITEMS.map((_, i) => {
-      const el = overlays.cards[i]?.parentElement;
-      const box = rel(el) ?? (portrait ? { x0: 0, y0: H * 0.56, x1: W, y1: H } : { x0: 0, y0: H * 0.2, x1: W * 0.36, y1: H * 0.8 });
-      return freeAround(box, rail);
-    });
-  }
 
   const mouse = { x: 0, y: 0, sx: 0, sy: 0 };
   const onPointer = (e: PointerEvent) => {
@@ -405,15 +300,6 @@ export function createShowroomEngine(opts: ShowroomEngineOptions): ShowroomEngin
     mouse.y = (e.clientY / window.innerHeight) * 2 - 1;
   };
   if (opts.interactive) window.addEventListener("pointermove", onPointer, { passive: true });
-
-  let scrollP = 0;
-  let smoothP = -1;
-  let forcedP: number | null = null;
-  const onScroll = () => {
-    const total = section.offsetHeight - host.clientHeight;
-    scrollP = total > 0 ? clamp(-section.getBoundingClientRect().top / total) : 0;
-  };
-  window.addEventListener("scroll", onScroll, { passive: true });
 
   function resize() {
     const w = host.clientWidth;
@@ -427,19 +313,11 @@ export function createShowroomEngine(opts: ShowroomEngineOptions): ShowroomEngin
     camera.fov = W < H ? 34 + (1 - camera.aspect) * 10 : 30;
     camera.updateProjectionMatrix();
     setLedScale(ledMat, renderer, camera, H, composer ? 0.16 : 0.32);
-    measure();
-    onScroll();
+    stage.resize(W, H);
   }
-  const ro = new ResizeObserver(() => {
-    resize();
-    measure();
-  });
+  const ro = new ResizeObserver(resize);
   ro.observe(host);
-  for (const el of [overlays.introBox, overlays.rail, ...overlays.cards.map((c) => c?.parentElement)]) if (el) ro.observe(el);
   resize();
-  document.fonts?.ready.then(() => {
-    if (!disposed) measure();
-  });
 
   let visible = true;
   const io = new IntersectionObserver((entries) => {
@@ -464,18 +342,9 @@ export function createShowroomEngine(opts: ShowroomEngineOptions): ShowroomEngin
   let probeFrames = 0;
   let probeTime = 0;
 
-  /** Cập nhật vị trí cuộn + chữ (chạy cả khi bo chưa tải xong, để chữ luôn theo tay cuộn). */
-  function track(dt: number) {
-    if (smoothP < 0) smoothP = scrollP;
-    smoothP += (scrollP - smoothP) * (1 - Math.exp(-dt * 6));
-    const p = forcedP ?? smoothP;
-    applyOverlays(p);
-    viewAt(p);
-  }
-
   function frame(dt: number) {
     const t = clock;
-    const { f, intro, move } = view;
+    const { f, intro, move } = stage;
     const i0 = Math.floor(f);
     const i1 = Math.min(N_ITEMS - 1, i0 + 1);
     const u = f - i0;
@@ -524,14 +393,7 @@ export function createShowroomEngine(opts: ShowroomEngineOptions): ShowroomEngin
     const A = SHOT[i0];
     const B = SHOT[i1];
     for (const k of FIELDS) shot[k] = lerp(lerp(A[k], B[k], u), OVERVIEW[k], intro);
-    const m = Math.max(12, Math.min(W, H) * 0.04);
-    const FA = centered ? null : cardFree[i0];
-    const FB = centered ? null : cardFree[i1];
-    for (const k of ["x0", "y0", "x1", "y1"] as const) {
-      const full = k === "x0" || k === "y0" ? m : k === "x1" ? W - m : H - m;
-      const card = FA && FB ? lerp(FA[k], FB[k], u) : full;
-      free[k] = lerp(card, centered ? full : introFree[k], intro);
-    }
+    stage.free(free);
     // Giữa hai sản phẩm: lùi ra, ngẩng lên một chút cho thấy bàn xoay đang quay.
     const swing = move * (1 - intro);
     shot.elev += 0.1 * swing;
@@ -574,7 +436,8 @@ export function createShowroomEngine(opts: ShowroomEngineOptions): ShowroomEngin
     last = now;
     if (!visible || document.hidden || !W) return;
     try {
-      track(dt);
+      // Chữ theo tay cuộn cả khi bo chưa tải xong.
+      stage.update(dt);
       if (!boardsReady) return;
       clock += dt;
       frame(dt);
@@ -605,13 +468,10 @@ export function createShowroomEngine(opts: ShowroomEngineOptions): ShowroomEngin
 
   return {
     preview(p, c = false) {
-      forcedP = p;
-      centered = c;
-      lastOverlay = -1;
-      if (p !== null) viewAt(p);
+      stage.preview(p, c);
     },
     snapshot(type = "image/webp", q = 0.9) {
-      track(0);
+      stage.update(0);
       frame(0);
       return canvas.toDataURL(type, q);
     },
@@ -620,7 +480,7 @@ export function createShowroomEngine(opts: ShowroomEngineOptions): ShowroomEngin
       cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();
-      window.removeEventListener("scroll", onScroll);
+      stage.dispose();
       window.removeEventListener("pointermove", onPointer);
       composer?.dispose();
       disposeBoards(boardRoots);
@@ -635,14 +495,6 @@ export function createShowroomEngine(opts: ShowroomEngineOptions): ShowroomEngin
       renderer.dispose();
       renderer.forceContextLoss();
       canvas.remove();
-      delete section.dataset.intro;
-      for (const el of [overlays.intro, overlays.hint, ...overlays.cards]) {
-        if (!el) continue;
-        el.style.opacity = "";
-        el.style.transform = "";
-        el.style.pointerEvents = "";
-        el.style.visibility = "";
-      }
     },
   };
 }

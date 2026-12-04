@@ -3,10 +3,13 @@ import { motion } from "motion/react";
 import SoftwareDetailsPage from "../components/SoftwareDetailsPage";
 import Seo from "../components/Seo";
 import { WINDOWS_TOOL_VERSION } from "../windowsTool";
-import { MACOS_TOOL } from "../macosTool";
+import { MACOS_TOOL_BUILDS } from "../macosTool";
+import { macChips } from "../macosRelease";
 
-// Hệ điều hành ghi trong mô tả SEO: bản macOS chỉ nhắc khi manifest macOS đã có .dmg.
-const PLATFORMS = MACOS_TOOL ? "Windows 10/11 và macOS (Mac chip Apple)" : "Windows 10/11";
+// Hệ điều hành ghi trong mô tả SEO: bản macOS chỉ nhắc khi manifest macOS đã có .dmg (ghi đúng các chip đang có bản).
+const PLATFORMS = MACOS_TOOL_BUILDS.length
+  ? `Windows 10/11 và macOS (Mac ${macChips(MACOS_TOOL_BUILDS, true)})`
+  : "Windows 10/11";
 
 export default function ToolDetailsRoute() {
   const navigate = useNavigate();

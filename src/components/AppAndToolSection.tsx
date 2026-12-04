@@ -2,9 +2,9 @@ import { useState } from "react";
 import { Smartphone, Laptop, Download, RefreshCw, Smartphone as PhoneIcon, Sliders, Play, CheckCircle2, QrCode, Monitor, Sparkles, Info, WandSparkles, ImageUp, Users, Music } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { WINDOWS_TOOL_URL, WINDOWS_TOOL_VERSION, WINDOWS_TOOL_FILE, WINDOWS_TOOL_SIZE, WINDOWS_TOOL_SHA256 } from "../windowsTool";
-import { MACOS_TOOL } from "../macosTool";
-import { POI_STUDIO_URL, POI_STUDIO_VERSION, POI_STUDIO_FILE, POI_STUDIO_SIZE, POI_STUDIO_SHA256, POI_STUDIO_MAC } from "../poiStudio";
-import type { MacRelease } from "../macosRelease";
+import { MACOS_TOOL, MACOS_TOOL_BUILDS } from "../macosTool";
+import { POI_STUDIO_URL, POI_STUDIO_VERSION, POI_STUDIO_FILE, POI_STUDIO_SIZE, POI_STUDIO_SHA256, POI_STUDIO_MAC, POI_STUDIO_MAC_BUILDS } from "../poiStudio";
+import { MAC_CHIP_HINT, macDownloadLabel, type MacRelease } from "../macosRelease";
 import LedEdge from "./LedEdge";
 
 interface AppAndToolSectionProps {
@@ -118,27 +118,36 @@ function InstallerDownload({ url, file, label, buttonId, buttonClass, spinnerCla
 
 // Khối tải bản macOS (.dmg) đặt dưới nút tải Windows, dùng chung cho Windows Tool và
 // POI HSL Studio. mac = null (app chưa có bản macOS) → không hiện gì.
-function MacDownload({ mac, buttonId }: { mac: MacRelease | null; buttonId: string }) {
-  if (!mac) return null;
+// Mỗi chip một file .dmg (chip Apple, chip Intel): app có bản của chip nào thì hiện nút của chip đó.
+function MacDownload({ builds, buttonId }: { builds: MacRelease[]; buttonId: string }) {
+  if (!builds.length) return null;
   return (
     <div className="pt-3.5 border-t border-white/5 space-y-3.5">
-      <InstallerDownload
-        url={mac.url}
-        file={mac.file}
-        label={`TẢI BẢN MACOS (${mac.size})`}
-        buttonId={buttonId}
-        buttonClass="bg-gradient-to-r from-slate-100 to-slate-300 shadow-lg shadow-white/10"
-        spinnerClass="text-slate-200"
-        barClass="from-slate-100 to-slate-400"
-      />
-      <span className="block text-[10px] text-center font-mono text-emerald-400 uppercase font-bold">
-        Miễn phí 100% // Phiên bản v{mac.version} // macOS {mac.minOs}+ {mac.chipShort}
-      </span>
+      {builds.map((mac, index) => (
+        <div key={mac.arch} className="space-y-3.5">
+          <InstallerDownload
+            url={mac.url}
+            file={mac.file}
+            label={macDownloadLabel(mac, builds)}
+            // Nút đầu giữ id cũ; nút của chip khác thêm đuôi kiến trúc.
+            buttonId={index === 0 ? buttonId : `${buttonId}-${mac.arch}`}
+            buttonClass="bg-gradient-to-r from-slate-100 to-slate-300 shadow-lg shadow-white/10"
+            spinnerClass="text-slate-200"
+            barClass="from-slate-100 to-slate-400"
+          />
+          <span className="block text-[10px] text-center font-mono text-emerald-400 uppercase font-bold">
+            Miễn phí 100% // Phiên bản v{mac.version} // macOS {mac.minOs}+ {mac.chipShort}
+          </span>
+          <span className="block text-[9px] text-center font-mono text-slate-600 break-all leading-relaxed">
+            SHA256: {mac.sha256}
+          </span>
+        </div>
+      ))}
+      {builds.length > 1 && (
+        <span className="block text-[10px] text-center text-slate-400 leading-relaxed">{MAC_CHIP_HINT}</span>
+      )}
       <span className="block text-[10px] text-center text-amber-300/80 leading-relaxed">
         Lần đầu mở app: vào Cài đặt hệ thống → Quyền riêng tư &amp; Bảo mật → bấm "Vẫn mở".
-      </span>
-      <span className="block text-[9px] text-center font-mono text-slate-600 break-all leading-relaxed">
-        SHA256: {mac.sha256}
       </span>
     </div>
   );
@@ -496,7 +505,7 @@ export default function AppAndToolSection({ onViewPrivacy, onViewAppDetails, onV
                 </span>
 
                 {/* Bản macOS (.dmg): đọc version/link từ app_manifest_macos.json */}
-                <MacDownload mac={MACOS_TOOL} buttonId="btn-download-macos-tool" />
+                <MacDownload builds={MACOS_TOOL_BUILDS} buttonId="btn-download-macos-tool" />
 
                 {onViewToolDetails && (
                   <button
@@ -574,7 +583,7 @@ export default function AppAndToolSection({ onViewPrivacy, onViewAppDetails, onV
                 </span>
 
                 {/* Bản macOS (.dmg): đọc từ poi_app_manifest_macos.json, chưa có thì ẩn */}
-                <MacDownload mac={POI_STUDIO_MAC} buttonId="btn-download-macos-poi-studio" />
+                <MacDownload builds={POI_STUDIO_MAC_BUILDS} buttonId="btn-download-macos-poi-studio" />
 
                 {onViewPoiDetails && (
                   <button

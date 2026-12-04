@@ -3,12 +3,14 @@
 // mỗi lần phát hành → push master → CI build lại, nên trang web không cần sửa tay khi lên bản mới.
 import manifest from "../documents/poi_app_manifest.json";
 import macManifest from "../documents/poi_app_manifest_macos.json";
-import { readMacRelease } from "./macosRelease";
+import { readMacBuilds } from "./macosRelease";
 
 const { latest } = manifest;
 
-/** Bản macOS (.dmg), đọc từ poi_app_manifest_macos.json; null = chưa có → ẩn nút tải macOS. */
-export const POI_STUDIO_MAC = readMacRelease(macManifest);
+/** Bản macOS (.dmg) đọc từ poi_app_manifest_macos.json: mỗi chip một bản, chip Apple trước, chip Intel sau. */
+export const POI_STUDIO_MAC_BUILDS = readMacBuilds(macManifest);
+/** Bản macOS chính (chip Apple khi có); null = chưa có → ẩn nút tải macOS. */
+export const POI_STUDIO_MAC = POI_STUDIO_MAC_BUILDS[0] ?? null;
 
 /** Link tải bộ cài .exe trên GitHub Release (tag App_POI_HSL_Studio). */
 export const POI_STUDIO_URL = latest.url;

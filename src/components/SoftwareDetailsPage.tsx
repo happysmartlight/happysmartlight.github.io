@@ -4,22 +4,25 @@ import { Images, Wrench, ArrowLeft, Smartphone, Laptop, Download, CheckCircle2, 
 import { motion } from "motion/react";
 import ImageZoomLightbox, { type ZoomGalleryItem } from "./ImageZoomLightbox";
 import { WINDOWS_TOOL_URL, WINDOWS_TOOL_VERSION, WINDOWS_TOOL_FILE, WINDOWS_TOOL_SIZE, WINDOWS_TOOL_SHA256 } from "../windowsTool";
-import { MACOS_TOOL } from "../macosTool";
-import { POI_STUDIO_URL, POI_STUDIO_VERSION, POI_STUDIO_FILE, POI_STUDIO_SIZE, POI_STUDIO_SHA256, POI_STUDIO_MAC } from "../poiStudio";
-import type { MacRelease } from "../macosRelease";
+import { MACOS_TOOL_BUILDS } from "../macosTool";
+import { POI_STUDIO_URL, POI_STUDIO_VERSION, POI_STUDIO_FILE, POI_STUDIO_SIZE, POI_STUDIO_SHA256, POI_STUDIO_MAC_BUILDS } from "../poiStudio";
+import { MAC_CHIP_HINT, macChips, macDownloadLabel, type MacRelease } from "../macosRelease";
 
-// Dòng yêu cầu hệ thống của bản macOS (chỉ hiện khi app đã có bản .dmg).
+// Dòng yêu cầu hệ thống của bản macOS, mỗi chip một dòng (chỉ hiện khi app đã có bản .dmg).
 function MacRequirement({ mac }: { mac: MacRelease }) {
   return (
     <p className="flex items-start gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" /> macOS {mac.minOs} trở lên, máy Mac {mac.chip} (file .dmg {mac.size})</p>
   );
 }
 
-// Bước "Tải & cài đặt": thêm hướng dẫn macOS khi app đã có bản .dmg.
-function installDesc(winFile: string, mac: MacRelease | null, extra = ""): string {
-  const win = `${mac ? "Windows: tải" : "Tải"} bộ cài ${winFile}, chạy file và làm theo trình hướng dẫn cài đặt.${extra}`;
-  if (!mac) return win;
-  return `${win} macOS: tải ${mac.file}, kéo app vào thư mục Applications; lần đầu mở vào Cài đặt hệ thống → Quyền riêng tư & Bảo mật → bấm "Vẫn mở", và cho phép quyền Mạng cục bộ để app tìm được mạch.`;
+// Bước "Tải & cài đặt": thêm hướng dẫn macOS khi app đã có bản .dmg (mỗi chip một file).
+function installDesc(winFile: string, macBuilds: MacRelease[], extra = ""): string {
+  const win = `${macBuilds.length ? "Windows: tải" : "Tải"} bộ cài ${winFile}, chạy file và làm theo trình hướng dẫn cài đặt.${extra}`;
+  if (!macBuilds.length) return win;
+  const file = macBuilds.length > 1
+    ? `file .dmg đúng chip của máy (${macBuilds.map((build) => `${build.chipName}: ${build.file}`).join(", ")})`
+    : macBuilds[0].file;
+  return `${win} macOS: tải ${file}, kéo app vào thư mục Applications; lần đầu mở vào Cài đặt hệ thống → Quyền riêng tư & Bảo mật → bấm "Vẫn mở", và cho phép quyền Mạng cục bộ để app tìm được mạch.`;
 }
 
 // "app" = Android, "tool" = ARGB HSL Windows Tool, "poi" = POI HSL Studio (app POI riêng cho Windows).
@@ -318,8 +321,10 @@ const GALLERY: Partial<Record<SoftwareType, GalleryConfig>> = {
 export default function SoftwareDetailsPage({ type, onBack }: SoftwareDetailsPageProps) {
   const isApp = type === "app";
   const isPoi = type === "poi";
-  // Bản macOS của trang đang xem (Android không có; chưa đăng .dmg thì null → ẩn).
-  const mac: MacRelease | null = isApp ? null : isPoi ? POI_STUDIO_MAC : MACOS_TOOL;
+  // Bản macOS của trang đang xem, mỗi chip một bản (Android không có; chưa đăng .dmg thì rỗng → ẩn).
+  const macBuilds: MacRelease[] = isApp ? [] : isPoi ? POI_STUDIO_MAC_BUILDS : MACOS_TOOL_BUILDS;
+  // Bản chính (chip Apple khi có): chỗ nào chỉ cần biết "app có bản macOS" thì đọc biến này.
+  const mac: MacRelease | null = macBuilds[0] ?? null;
   const t = THEME[type];
   const [activeScreenshotIndex, setActiveScreenshotIndex] = useState<number>(0);
   const [isScreenshotViewerOpen, setIsScreenshotViewerOpen] = useState<boolean>(false);
@@ -354,7 +359,7 @@ export default function SoftwareDetailsPage({ type, onBack }: SoftwareDetailsPag
     { icon: Layers, title: "Nhiều show trong một mạch", desc: "Mỗi mạch lưu tới 7 show; tạo preset \"Show kế tiếp\" để gán cho nút bấm, mỗi lần bấm mạch chuyển sang show kế và phát. Phát thử timeline đang soạn không ghi đè show đã lưu." },
     { icon: Rocket, title: "Cập nhật firmware nhiều mạch cùng lúc", desc: "Kiểm tra mọi mạch trong mạng, chọn sẵn mạch có bản mới, nạp OTA song song, mỗi mạch một thanh tiến độ. App chỉ báo xong khi mạch đã khởi động lại với đúng bản mới." },
     { icon: Menu, title: "Thanh menu đổi theo tab", desc: "Bên trái là menu của tab đang mở; bên phải luôn có số mạch online (bấm để mở Tab Thiết bị), Công cụ (Quét mạng, Nạp firmware / WiFi qua USB) và Trợ giúp." },
-    { icon: Laptop, title: mac ? "Vừa laptop 1366×768, có bản macOS" : "Vừa màn laptop 1366×768", desc: mac ? `Cửa sổ thu gọn vừa màn 1366×768, hàng nút tự rút gọn khi hẹp. Chạy trên Windows 10/11 64-bit và macOS ${mac.minOs} trở lên cho máy Mac ${mac.chip}.` : "Cửa sổ thu gọn vừa màn 1366×768, hàng nút tự rút gọn khi hẹp. Chạy trên Windows 10/11 64-bit." },
+    { icon: Laptop, title: mac ? "Vừa laptop 1366×768, có bản macOS" : "Vừa màn laptop 1366×768", desc: mac ? `Cửa sổ thu gọn vừa màn 1366×768, hàng nút tự rút gọn khi hẹp. Chạy trên Windows 10/11 64-bit và macOS ${mac.minOs} trở lên cho máy Mac ${macChips(macBuilds)}.` : "Cửa sổ thu gọn vừa màn 1366×768, hàng nút tự rút gọn khi hẹp. Chạy trên Windows 10/11 64-bit." },
   ];
 
   const poiFeatures: Feature[] = [
@@ -378,7 +383,7 @@ export default function SoftwareDetailsPage({ type, onBack }: SoftwareDetailsPag
   ];
 
   const toolSteps: Step[] = [
-    { title: "Tải & cài đặt phần mềm", desc: installDesc(WINDOWS_TOOL_FILE, MACOS_TOOL) },
+    { title: "Tải & cài đặt phần mềm", desc: installDesc(WINDOWS_TOOL_FILE, MACOS_TOOL_BUILDS) },
     { title: "Cùng mạng & quét mạch", desc: "Cấp nguồn mạch, để máy tính và mạch cùng mạng WiFi / LAN rồi bấm Quét mạng ở Tab Thiết bị ARGB. Mạch mới chưa vào WiFi: cắm cáp USB và dùng Công cụ → Nạp firmware / WiFi qua USB." },
     { title: "Cấu hình & cập nhật firmware", desc: "Ở Tab Cấu hình phần cứng, đặt số cổng, số LED, loại LED, nguồn, nút bấm; bấm Cập nhật nhiều mạch để đưa cả đội lên firmware mới nhất." },
     { title: "Chuẩn bị nội dung", desc: "Gửi ảnh cho gậy POI, ảnh / GIF / video cho màn Matrix; tạo sơ đồ LED cho ma trận hoặc vẽ sơ đồ tự do cho trang phục, logo rồi gửi lên mạch." },
@@ -386,7 +391,7 @@ export default function SoftwareDetailsPage({ type, onBack }: SoftwareDetailsPag
   ];
 
   const poiSteps: Step[] = [
-    { title: "Tải & cài đặt", desc: installDesc(POI_STUDIO_FILE, POI_STUDIO_MAC, " App cài song song, không ảnh hưởng ARGB HSL Windows Tool.") },
+    { title: "Tải & cài đặt", desc: installDesc(POI_STUDIO_FILE, POI_STUDIO_MAC_BUILDS, " App cài song song, không ảnh hưởng ARGB HSL Windows Tool.") },
     { title: "Bật gậy POI & quét mạng", desc: "Bật gậy POI, để máy tính và gậy cùng mạng Wi-Fi; app tự tìm gậy (hoặc bấm Quét mạng). Thanh thiết bị hiện 'Quay POI: Có' là gậy đã sẵn sàng. Mạch 2X Pro firmware cũ sẽ có cảnh báo kèm nút Nạp firmware ngay trong app." },
     { title: "Chọn ảnh & thông số", desc: "Kéo-thả ảnh vào app hoặc chọn từ Thư viện mẫu, chỉnh số pixel LED, độ sáng, kiểu hình và tốc độ quay (RPM); thanh dung lượng báo ngay ảnh có vừa với gậy không." },
     { title: "Gửi ảnh lên gậy", desc: "Bấm 'Gửi ảnh này' để ghi vào ID trống kế tiếp, hoặc 'Gửi nhiều…' để nạp cho cả đội gậy cùng lúc." },
@@ -692,20 +697,24 @@ export default function SoftwareDetailsPage({ type, onBack }: SoftwareDetailsPag
                   <p className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> Gậy POI cùng mạng Wi-Fi với máy tính</p>
                   <p className="flex items-start gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" /> Mạch đã bật mode POI — thiết lập 1 lần bằng ARGB HSL Windows Tool (Tab Cấu hình phần cứng)</p>
                   <p className="flex items-start gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" /> Kích hoạt bản quyền 1 lần: gửi mã máy cho HSL qua Zalo ngay trong app</p>
-                  {mac && <MacRequirement mac={mac} />}
+                  {macBuilds.map((build) => <MacRequirement key={build.arch} mac={build} />)}
                   <p className="break-all pt-1 text-[10px] text-slate-500">SHA256{mac ? " Windows" : ""}: {POI_STUDIO_SHA256}</p>
-                  {mac && <p className="break-all text-[10px] text-slate-500">SHA256 macOS: {mac.sha256}</p>}
+                  {macBuilds.map((build) => (
+                    <p key={build.arch} className="break-all text-[10px] text-slate-500">SHA256 macOS{macBuilds.length > 1 ? ` (${build.chipName})` : ""}: {build.sha256}</p>
+                  ))}
                 </>
               ) : (
                 <>
                   <p className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> Windows 10 / 11 (64-bit)</p>
                   <p className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> Dung lượng cài đặt: {WINDOWS_TOOL_SIZE}</p>
-                  {mac && <MacRequirement mac={mac} />}
+                  {macBuilds.map((build) => <MacRequirement key={build.arch} mac={build} />)}
                   <p className="flex items-start gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" /> Máy tính và mạch ARGB HSL cùng mạng WiFi / LAN; màn hình từ 1366×768</p>
                   <p className="flex items-start gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" /> Đồng hồ show và nhiều show trong một mạch: firmware 2611260 trở lên (cập nhật OTA ngay trong Tab Cấu hình phần cứng)</p>
                   <p className="flex items-start gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" /> Cáp USB chỉ cần khi nạp firmware / WiFi qua cổng USB của mạch</p>
                   <p className="break-all pt-1 text-[10px] text-slate-500">SHA256{mac ? " Windows" : ""}: {WINDOWS_TOOL_SHA256}</p>
-                  {mac && <p className="break-all text-[10px] text-slate-500">SHA256 macOS: {mac.sha256}</p>}
+                  {macBuilds.map((build) => (
+                    <p key={build.arch} className="break-all text-[10px] text-slate-500">SHA256 macOS{macBuilds.length > 1 ? ` (${build.chipName})` : ""}: {build.sha256}</p>
+                  ))}
                 </>
               )}
             </div>
@@ -744,15 +753,22 @@ export default function SoftwareDetailsPage({ type, onBack }: SoftwareDetailsPag
             {/* Bản macOS (.dmg) của Tool / Studio: chưa có trong manifest macOS thì ẩn. */}
             {mac && (
               <div className="mt-3 space-y-3">
-                <button
-                  onClick={() => startToolDownload(mac.url)}
-                  className="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-slate-100 to-slate-300 text-center font-display text-xs font-bold uppercase tracking-wider text-slate-950 flex items-center justify-center space-x-2 cursor-pointer shadow-lg shadow-white/10 hover:scale-102 transition-all"
-                >
-                  <Download className="w-4 h-4 text-slate-950" />
-                  <span>TẢI BẢN MACOS ({mac.size})</span>
-                </button>
+                {/* Mỗi chip một nút (chip Apple, chip Intel): tải nhầm file thì app không mở được. */}
+                {macBuilds.map((build) => (
+                  <button
+                    key={build.arch}
+                    onClick={() => startToolDownload(build.url)}
+                    className="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-slate-100 to-slate-300 text-center font-display text-xs font-bold uppercase tracking-wider text-slate-950 flex items-center justify-center space-x-2 cursor-pointer shadow-lg shadow-white/10 hover:scale-102 transition-all"
+                  >
+                    <Download className="w-4 h-4 text-slate-950" />
+                    <span>{macDownloadLabel(build, macBuilds)}</span>
+                  </button>
+                ))}
+                {macBuilds.length > 1 && (
+                  <p className="text-center text-[11px] text-slate-400 leading-relaxed">{MAC_CHIP_HINT}</p>
+                )}
                 <p className="text-center text-[11px] text-amber-300/80 leading-relaxed">
-                  macOS {mac.minOs}+, máy Mac {mac.chip}. Bản macOS chưa ký với Apple: lần đầu mở app, vào Cài đặt hệ thống → Quyền riêng tư &amp; Bảo mật → bấm "Vẫn mở".
+                  macOS {mac.minOs}+, máy Mac {macChips(macBuilds)}. Bản macOS chưa ký với Apple: lần đầu mở app, vào Cài đặt hệ thống → Quyền riêng tư &amp; Bảo mật → bấm "Vẫn mở".
                 </p>
               </div>
             )}

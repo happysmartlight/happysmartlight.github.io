@@ -13,6 +13,7 @@ import ProjectEstimator from "../components/ProjectEstimator";
 import AppAndToolSection from "../components/AppAndToolSection";
 import DistributionService from "../components/DistributionService";
 import PartnerMarquee from "../components/PartnerMarquee";
+import Backdrop3D from "../components/Backdrop3D";
 import type { AppOutletContext } from "../Layout";
 
 export default function Home() {
@@ -69,16 +70,18 @@ export default function Home() {
       <Features />
       <Ecosystem />
       <InteractiveAppShowcase onThemeChanged={(theme) => setThemeGlow(theme)} />
-      <AppAndToolSection
-        onViewPrivacy={() => navigate("/chinh-sach-bao-mat")}
-        onViewAppDetails={() => navigate("/argb-hsl-tool-mobile")}
-        onViewToolDetails={() => navigate("/argb-hsl-tool-pc")}
-        onViewPoiDetails={() => navigate("/poi-hsl-studio-pc")}
-      />
-      <DistributionService />
-      <WhyChooseUs />
-      <ProjectEstimator preFilledProduct={quotedProduct} />
-      <PartnerMarquee />
+      <Backdrop3D>
+        <AppAndToolSection
+          onViewPrivacy={() => navigate("/chinh-sach-bao-mat")}
+          onViewAppDetails={() => navigate("/argb-hsl-tool-mobile")}
+          onViewToolDetails={() => navigate("/argb-hsl-tool-pc")}
+          onViewPoiDetails={() => navigate("/poi-hsl-studio-pc")}
+        />
+        <DistributionService />
+        <WhyChooseUs />
+        <ProjectEstimator preFilledProduct={quotedProduct} />
+        <PartnerMarquee />
+      </Backdrop3D>
     </motion.div>
   );
 }

@@ -5,6 +5,7 @@ import { WINDOWS_TOOL_URL, WINDOWS_TOOL_VERSION, WINDOWS_TOOL_FILE, WINDOWS_TOOL
 import { MACOS_TOOL } from "../macosTool";
 import { POI_STUDIO_URL, POI_STUDIO_VERSION, POI_STUDIO_FILE, POI_STUDIO_SIZE, POI_STUDIO_SHA256, POI_STUDIO_MAC } from "../poiStudio";
 import type { MacRelease } from "../macosRelease";
+import LedEdge from "./LedEdge";
 
 interface AppAndToolSectionProps {
   onViewPrivacy?: () => void;
@@ -156,7 +157,7 @@ export default function AppAndToolSection({ onViewPrivacy, onViewAppDetails, onV
   const ANDROID_APP_URL = "https://play.google.com/store/apps/details?id=com.happysmartlight.argb";
 
   return (
-    <section id="app-and-tool" className="relative py-[65px] border-t border-white/5 bg-slate-950/40 overflow-hidden">
+    <section id="app-and-tool" className="relative py-[65px] border-t border-white/5 overflow-hidden">
       {/* Decorative ambient gradients */}
       <div className="absolute top-1/4 right-[10%] w-96 h-96 bg-neon-pink-bright/5 rounded-full blur-[120px] pointer-events-none -z-10" />
       <div className="absolute bottom-1/4 left-[10%] w-96 h-96 bg-neon-blue-bright/5 rounded-full blur-[120px] pointer-events-none -z-10" />
@@ -175,7 +176,7 @@ export default function AppAndToolSection({ onViewPrivacy, onViewAppDetails, onV
             </span>
           </h2>
           <p className="mt-4 text-slate-400 text-sm sm:text-base leading-relaxed">
-            Kiểm soát trọn vẹn dải LED của bạn trực tiếp từ Thiết bị di động (Android App), Thiết lập không gian diễn sướng phức tạp cấp độ cao qua Máy tính (Windows &amp; macOS Tool), hoặc nạp ảnh cho gậy POI với app chuyên dụng <strong className="text-emerald-400">POI HSL Studio</strong> — độc quyền của <strong className="text-white">Happy Smart Light</strong>.
+            Kiểm soát trọn vẹn dải LED của bạn trực tiếp từ Thiết bị di động (Android App), Thiết lập không gian trình diễn phức tạp cấp độ cao qua Máy tính (Windows &amp; macOS Tool), hoặc nạp ảnh cho gậy POI với app chuyên dụng <strong className="text-emerald-400">POI HSL Studio</strong> — độc quyền của <strong className="text-white">Happy Smart Light</strong>.
           </p>
         </div>
 
@@ -184,6 +185,7 @@ export default function AppAndToolSection({ onViewPrivacy, onViewAppDetails, onV
           
           {/* Card 1: Android Mobile App Showcase */}
           <div className="lg:col-span-7 bg-glass rounded-3xl border border-white/10 p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden group" id="android-app-card">
+            <LedEdge tone="pink" />
             <div className="absolute -top-12 -right-12 w-48 h-48 bg-neon-pink-bright/5 rounded-full blur-3xl pointer-events-none group-hover:bg-neon-pink-bright/10 transition-colors" />
             
             <div className="grid md:grid-cols-12 gap-6 items-center">
@@ -418,6 +420,7 @@ export default function AppAndToolSection({ onViewPrivacy, onViewAppDetails, onV
 
           {/* Card 2: Windows Control Tool Showcase */}
           <div className="lg:col-span-5 bg-glass rounded-3xl border border-white/10 p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden group" id="windows-tool-card">
+            <LedEdge tone="blue" />
             <div className="absolute -top-12 -right-12 w-48 h-48 bg-neon-blue-bright/5 rounded-full blur-3xl pointer-events-none group-hover:bg-neon-blue-bright/10 transition-colors" />
 
             <div className="space-y-6 flex-1 flex flex-col justify-between">
@@ -511,6 +514,7 @@ export default function AppAndToolSection({ onViewPrivacy, onViewAppDetails, onV
 
           {/* Card 3: POI HSL Studio — app POI riêng cho Windows (đọc version/link từ poi_app_manifest.json) */}
           <div className="lg:col-span-12 bg-glass rounded-3xl border border-white/10 p-6 sm:p-8 relative overflow-hidden group" id="poi-studio-card">
+            <LedEdge tone="emerald" />
             <div className="absolute -top-12 -left-12 w-48 h-48 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none group-hover:bg-emerald-500/10 transition-colors" />
 
             <div className="grid md:grid-cols-12 gap-6 lg:gap-10 items-center">

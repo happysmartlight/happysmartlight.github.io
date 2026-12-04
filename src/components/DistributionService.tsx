@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Award, Zap, Cpu, Star, ExternalLink, ShieldCheck, Mail, Phone, ShoppingCart } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
+import LedEdge from "./LedEdge";
 
 interface ChipItem {
   id: string;
@@ -86,7 +87,7 @@ export default function DistributionService() {
   ];
 
   return (
-    <section id="distribution" className="relative py-[65px] overflow-hidden border-t border-white/5 bg-slate-950/20">
+    <section id="distribution" className="relative py-[65px] overflow-hidden border-t border-white/5">
       
       {/* Dynamic graphic accents */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-sky-500/5 rounded-full blur-[180px] pointer-events-none -z-10" />
@@ -94,7 +95,8 @@ export default function DistributionService() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Banner header badge */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6 border border-white/10 rounded-3xl bg-gradient-to-r from-slate-900/80 to-[#0e0d16] p-6 sm:p-8 mb-16 shadow-glow-dual/10">
+        <div className="group relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6 border border-white/10 rounded-3xl bg-gradient-to-r from-slate-900/80 to-[#0e0d16] p-6 sm:p-8 mb-16 shadow-glow-dual/10">
+          <LedEdge tone="dual" />
           <div className="flex items-center space-x-4">
             <div className="w-14 h-14 rounded-2xl bg-[#00e5ff]/10 border border-[#00e5ff]/35 flex items-center justify-center text-2xl relative">
               <Award className="w-8 h-8 text-[#00e5ff] animate-pulse" />
@@ -172,6 +174,7 @@ export default function DistributionService() {
                   } ${isActive ? (isPink ? "border-neon-pink-bright/50 bg-neon-pink/5" : "border-neon-blue-bright/50 bg-neon-blue/5") : "border-white/5"}`}
                   id={`chip-card-${chip.id}`}
                 >
+                  <LedEdge tone={isPink ? "pink" : "blue"} />
                   <div className="p-6">
                     {/* Header line */}
                     <div className="flex justify-between items-center mb-4">

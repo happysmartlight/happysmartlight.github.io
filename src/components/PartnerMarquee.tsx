@@ -78,7 +78,7 @@ function renderLogo(partner: Partner, key: string) {
 
 export default function PartnerMarquee() {
   return (
-    <section className="relative py-14 border-t border-white/5 overflow-hidden" id="partners">
+    <section className="relative py-14 border-t border-white/5 overflow-hidden bg-gradient-to-b from-transparent via-transparent to-cyber-dark" id="partners">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 text-center">
         <h2 className="font-display font-bold text-2xl sm:text-3xl text-white tracking-tight">
           Đối Tác &amp;{" "}

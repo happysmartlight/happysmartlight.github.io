@@ -17,6 +17,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
+import LedEdge from "./LedEdge";
 
 interface ProjectEstimatorProps {
   preFilledProduct: string;
@@ -260,9 +261,9 @@ export default function ProjectEstimator({ preFilledProduct }: ProjectEstimatorP
   };
 
   return (
-    <section id="estimator" className="relative py-[65px] overflow-hidden border-t border-white/5 bg-slate-950/20">
-      <div className="absolute top-1/3 left-0 w-80 h-80 bg-neon-pink-bright/5 rounded-full blur-[100px] pointer-events-none -z-10 animate-pulse" />
-      <div className="absolute bottom-1/3 right-0 w-80 h-80 bg-neon-blue-bright/5 rounded-full blur-[100px] pointer-events-none -z-10 animate-pulse" />
+    <section id="estimator" className="relative py-[65px] overflow-hidden border-t border-white/5">
+      <div className="absolute top-1/3 left-0 w-80 h-80 bg-neon-pink-bright/5 rounded-full blur-[100px] pointer-events-none -z-10" />
+      <div className="absolute bottom-1/3 right-0 w-80 h-80 bg-neon-blue-bright/5 rounded-full blur-[100px] pointer-events-none -z-10" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Title */}
@@ -283,7 +284,8 @@ export default function ProjectEstimator({ preFilledProduct }: ProjectEstimatorP
 
         <div className="max-w-4xl mx-auto flex flex-col gap-8" id="estimator-layout">
           {/* Row 1: Product/Combo Advisor */}
-          <div className="bg-glass p-6 sm:p-8 rounded-3xl border border-white/10" id="estimator-advisor-box">
+          <div className="group relative bg-glass p-6 sm:p-8 rounded-3xl border border-white/10" id="estimator-advisor-box">
+            <LedEdge tone="blue" />
             <div className="flex items-center justify-between pb-4 border-b border-white/5">
               <div className="flex items-center space-x-2">
                 <Wand2 className="w-5 h-5 text-neon-blue-bright" />
@@ -426,7 +428,8 @@ export default function ProjectEstimator({ preFilledProduct }: ProjectEstimatorP
           </div>
 
           {/* Row 2: Contact Form */}
-          <div className="bg-glass p-6 sm:p-8 rounded-3xl border border-white/10" id="estimator-contact-box">
+          <div className="group relative bg-glass p-6 sm:p-8 rounded-3xl border border-white/10" id="estimator-contact-box">
+            <LedEdge tone="pink" />
             <AnimatePresence mode="wait">
               {!submitted ? (
                 <motion.form

@@ -1,7 +1,8 @@
-// Cảnh 3D phần "Giới thiệu" trang chủ: 8.192 điểm sáng (đúng số LED tối đa của một mạch HSL 4X) xếp thành 4 hình,
-// mỗi hình ứng với một thẻ: chip ESP32-S3 + đường mạch toả ra (Công nghệ), quỹ đạo thiết bị quanh bộ điều khiển
-// (Hệ sinh thái mở), ma trận LED 128 × 64 chạy hiệu ứng (Sáng tạo), khiên tổ ong + vòng bảo vệ (Bền bỉ).
-// Đổi thẻ thì cùng 8.192 điểm đó bay sang hình mới. Chỉ nạp qua import() động trong About.tsx.
+// Cảnh 3D phần "Giới thiệu" trang chủ (khung dính full màn hình, chạy theo cuộn): 8.192 điểm sáng (đúng số LED tối
+// đa của một mạch HSL 4X) mở đầu là thiên hà xoắn 4 nhánh, cuộn tới đâu các điểm bay sang hình của thẻ tới đó: chip
+// ESP32-S3 + đường mạch toả ra (Công nghệ), quỹ đạo thiết bị quanh bộ điều khiển (Hệ sinh thái mở), ma trận LED
+// 128 × 64 chạy hiệu ứng (Sáng tạo), khiên tổ ong + vòng bảo vệ (Bền bỉ). Đường bay gắn với vị trí cuộn (cuộn ngược
+// thì bay ngược). Chỉ nạp qua import() động trong About.tsx.
 import {
   BufferAttribute,
   BufferGeometry,
@@ -19,28 +20,32 @@ import {
 } from "three";
 import type { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
 import { BLUE, PINK, PURPLE, WHITE, clamp, dotTexture, dust, ledPointsMaterial, lerp, makeBloom, makeRenderer, palette, setLedScale, smooth } from "./common";
+import { ABOUT_HOLD, ABOUT_INTRO, ABOUT_STOPS } from "./aboutSteps";
+import { createStage, type Box, type StageOverlays } from "./stage";
 import type { Quality } from "./support";
 
 /** Số điểm sáng của cảnh: 128 × 64 = 8.192 = số LED tối đa của một mạch HSL 4X (4 cổng × 2.048). */
 export const ABOUT_LEDS = 8192;
 const N = ABOUT_LEDS;
-export const ABOUT_FORMS = 4;
 
 export interface AboutEngineOptions {
-  /** Khung chứa canvas (nằm trong khung sân khấu dính của About.tsx). */
+  /** Khung chứa canvas (khung dính full màn hình của About.tsx). */
   host: HTMLElement;
+  /** Phần cuộn bao ngoài khung dính: vị trí cuộn trong phần này quyết định hình đang xem. */
+  section: HTMLElement;
   quality: Quality;
   /** Có chuột: cảnh nghiêng nhẹ theo chuột. Màn cảm ứng: máy quay tự trôi chậm. */
   interactive: boolean;
-  /** Hình lúc mở (không bay, để khớp ảnh chờ phía dưới). */
-  form: number;
+  overlays: StageOverlays;
+  /** Thẻ đang hiện (0..3), -1 khi đang ở tiêu đề mở đầu / giữa hai thẻ. */
+  onStep(step: number): void;
   onReady(): void;
   onError(error: unknown): void;
 }
 
 export interface AboutEngine {
-  /** Đổi hình: 0 chip, 1 quỹ đạo, 2 ma trận, 3 khiên. instant = đặt ngay, không bay (dùng khi chụp ảnh chờ). */
-  setForm(i: number, instant?: boolean): void;
+  /** Ép vị trí cuộn (chụp ảnh chờ); null = theo cuộn thật. centered: đặt hình giữa khung, không chừa chỗ chữ. */
+  preview(p: number | null, centered?: boolean): void;
   snapshot(type?: string, quality?: number): string;
   dispose(): void;
 }
@@ -675,9 +680,75 @@ function shieldForm(): Form {
 }
 
 // ---------------------------------------------------------------------------------------------------------------
+// 00 · Mở đầu: thiên hà xoắn 4 nhánh dựng từ đủ 8.192 điểm (lõi sáng ấm, nhánh hồng / xanh / tím, bụi sao mờ), quay
+// chậm, xung sáng chạy dọc nhánh từ lõi ra. Cuộn tới hình 1 thì các điểm này gom lại thành chip.
+// ---------------------------------------------------------------------------------------------------------------
+function galaxyForm(): Form {
+  const r = rng(51);
+  const bd = new Builder();
+  // Xấp xỉ phân bố chuẩn (tổng 4 số ngẫu nhiên đều), độ lệch chuẩn ~1.
+  const gauss = () => (r() + r() + r() + r() - 2) / 0.577;
+  const R0 = 0.32;
+  const R = 4.4;
+  // 1: lõi. a = bán kính, b = góc.
+  const CORE = 1500;
+  for (let i = 0; i < CORE; i++) {
+    const rr = Math.min(1.4, Math.abs(gauss()) * 0.36);
+    const ang = r() * TAU;
+    bd.add(Math.cos(ang) * rr, gauss() * 0.15 * Math.exp(-rr * 1.5), Math.sin(ang) * rr, 0.05, 1, rr, ang);
+  }
+  // 2..5: 4 nhánh xoắn logarit (kind = 2 + nhánh), dày ở trong, loe dần ra ngoài.
+  const ARM = 5600;
+  for (let i = 0; i < ARM; i++) {
+    const arm = i % 4;
+    const u = Math.pow(r(), 0.85);
+    const rr = R0 + u * (R - R0) + gauss() * 0.08;
+    const ang = arm * (TAU / 4) + Math.log(Math.max(R0, rr) / R0) * 1.5 + gauss() * (0.1 + 0.12 * u);
+    bd.add(Math.cos(ang) * rr, gauss() * (0.09 - 0.05 * u), Math.sin(ang) * rr, 0.046 - 0.01 * u, 2 + arm, rr, ang);
+  }
+  // 0: bụi sao giữa các nhánh. a = bán kính, b = góc.
+  const need = N - bd.n;
+  for (let i = 0; i < need; i++) {
+    const rr = 0.6 + Math.pow(r(), 0.7) * R * 1.12;
+    const ang = r() * TAU;
+    bd.add(Math.cos(ang) * rr, gauss() * 0.16, Math.sin(ang) * rr, 0.034, 0, rr, ang);
+  }
+  const ARM_C = [PINK, BLUE, PURPLE, TEAL];
+  return finish(bd, { target: [0, 0, 0], fit: 4.6, fitY: 2.7, phi: 1.1, theta: 0.35 }, 52, (base, kind, a, b) => (t, P, C) => {
+    // Xung sáng chạy từ lõi ra mép, 2 xung lệch nhau nửa chu kỳ.
+    const h1 = ((t * 0.55) % 3) * 2.2 - 0.6;
+    const h2 = (((t * 0.55 + 1.5) % 3) * 2.2) - 0.6;
+    for (let i = 0; i < N; i++) {
+      const i3 = i * 3;
+      const k = kind[i];
+      const rr = a[i];
+      const ang = b[i] + t * (k === 1 ? 0.32 : 0.09);
+      P[i3] = Math.cos(ang) * rr;
+      P[i3 + 1] = base[i3 + 1];
+      P[i3 + 2] = Math.sin(ang) * rr;
+      const tw = 0.85 + 0.15 * Math.sin(t * 1.9 + i * 12.9898);
+      if (k === 1) {
+        const v = (0.32 + 1.1 * Math.exp(-rr * 2.4)) * tw;
+        write(C, i, tmpA.copy(WHITE).lerp(GOLD, clamp(rr * 1.6)).multiplyScalar(v));
+      } else if (k === 0) {
+        const v = 0.05 + 0.07 * Math.pow(0.5 + 0.5 * Math.sin(t * 0.8 + i * 7.31), 6);
+        writeRGB(C, i, v * 0.6, v * 0.8, v * 1.4);
+      } else {
+        const d1 = (rr - h1) / 0.35;
+        const d2 = (rr - h2) / 0.35;
+        const pulse = Math.exp(-d1 * d1) + Math.exp(-d2 * d2);
+        const v = (0.22 + 0.75 * Math.exp(-(rr - R0) / 1.7)) * tw + 0.9 * pulse;
+        tmpA.copy(ARM_C[k - 2]).lerp(WHITE, clamp(0.55 - rr * 0.3) + 0.3 * pulse);
+        write(C, i, tmpA.multiplyScalar(v));
+      }
+    }
+  });
+}
+
+// ---------------------------------------------------------------------------------------------------------------
 
 export function createAboutEngine(opts: AboutEngineOptions): AboutEngine {
-  const { host } = opts;
+  const { host, section, overlays } = opts;
   let quality = opts.quality;
 
   const renderer = makeRenderer(quality);
@@ -702,17 +773,19 @@ export function createAboutEngine(opts: AboutEngineOptions): AboutEngine {
   (grid.material as Material).opacity = 0.22;
   scene.add(grid);
 
+  // Hình 0 = thiên hà mở đầu, 1..4 = hình của 4 thẻ.
   let forms: Form[];
   try {
-    forms = [chipForm(), orbitForm(), matrixForm(), shieldForm()];
+    forms = [galaxyForm(), chipForm(), orbitForm(), matrixForm(), shieldForm()];
   } catch (error) {
-    // Lỗi dựng hình: trả về một engine rỗng, component tự quay về ảnh tĩnh.
+    // Lỗi dựng hình: trả về một engine rỗng, component tự quay về bản tĩnh.
     queueMicrotask(() => opts.onError(error));
     canvas.remove();
     renderer.dispose();
     dot.dispose();
-    return { setForm() {}, snapshot: () => "", dispose() {} };
+    return { preview() {}, snapshot: () => "", dispose() {} };
   }
+  const LAST = forms.length - 1;
 
   const geo = new BufferGeometry();
   const posAttr = new BufferAttribute(new Float32Array(N * 3), 3).setUsage(DynamicDrawUsage);
@@ -726,15 +799,14 @@ export function createAboutEngine(opts: AboutEngineOptions): AboutEngine {
   points.frustumCulled = false;
   scene.add(points);
 
-  // ---- Bay giữa các hình ----
+  // ---- Bay giữa hai hình theo vị trí cuộn ----
   const P = posAttr.array as Float32Array;
   const C = colAttr.array as Float32Array;
   const S = sizeAttr.array as Float32Array;
-  const TP = new Float32Array(N * 3);
-  const TC = new Float32Array(N * 3);
-  const fromP = new Float32Array(N * 3);
-  const fromC = new Float32Array(N * 3);
-  const fromS = new Float32Array(N);
+  const PA = new Float32Array(N * 3);
+  const CA = new Float32Array(N * 3);
+  const PB = new Float32Array(N * 3);
+  const CB = new Float32Array(N * 3);
   const dirs = new Float32Array(N * 3);
   {
     const r = rng(7);
@@ -745,30 +817,21 @@ export function createAboutEngine(opts: AboutEngineOptions): AboutEngine {
       dirs[i * 3 + 2] = z;
     }
   }
-  let form = clamp(Math.round(opts.form), 0, ABOUT_FORMS - 1);
-  let morphT = -1;
-  const DELAY = 0.7;
-  const DUR = 1.25;
+  /** Phần đoạn bay dành cho độ trễ: điểm gần tâm hình mới về chỗ trước, điểm xa về sau. */
+  const SPREAD = 0.45;
   let sizeK = 1;
-  function applySizes() {
-    const base = forms[form].size;
-    for (let i = 0; i < N; i++) S[i] = base[i] * sizeK;
-    sizeAttr.needsUpdate = true;
-  }
 
-  // ---- Máy quay: mỗi hình một góc nhìn, chuyển mượt; trôi chậm + nghiêng theo chuột ----
-  const cam = { tx: 0, ty: 0, tz: 0, fit: 4.5, fitY: 4.5, phi: 1.3, theta: 0 };
-  const snapCam = () => {
-    const c = forms[form].cam;
-    cam.tx = c.target[0];
-    cam.ty = c.target[1];
-    cam.tz = c.target[2];
-    cam.fit = c.fit;
-    cam.fitY = c.fitY ?? c.fit;
-    cam.phi = c.phi;
-    cam.theta = c.theta;
-  };
-  snapCam();
+  // ---- Vị trí cuộn, chữ trên khung, phần màn hình trống (stage.ts) ----
+  const stage = createStage({
+    host,
+    section,
+    overlays,
+    stops: ABOUT_STOPS,
+    hold: ABOUT_HOLD,
+    introEnd: ABOUT_INTRO,
+    onStep: (s) => opts.onStep(s),
+  });
+
   const mouse = { x: 0, y: 0, sx: 0, sy: 0 };
   const onPointer = (e: PointerEvent) => {
     if (e.pointerType !== "mouse") return;
@@ -789,10 +852,10 @@ export function createAboutEngine(opts: AboutEngineOptions): AboutEngine {
     composer?.setSize(W, H);
     camera.aspect = W / H;
     camera.updateProjectionMatrix();
-    // Khung nhỏ (điện thoại) thì điểm to hơn một chút cho khỏi lấm tấm; không bloom thì quầng rộng hơn.
+    // Màn nhỏ (điện thoại) thì điểm to hơn một chút cho khỏi lấm tấm; không bloom thì quầng rộng hơn.
     setLedScale(mat, renderer, camera, H, composer ? 0.18 : 0.3);
-    sizeK = clamp(620 / Math.max(W, H), 1, 1.45) * (composer ? 1 : 1.1);
-    if (morphT < 0) applySizes();
+    sizeK = clamp(520 / Math.min(W, H), 1, 1.45) * (composer ? 1 : 1.1);
+    stage.resize(W, H);
   }
   const ro = new ResizeObserver(resize);
   ro.observe(host);
@@ -806,28 +869,39 @@ export function createAboutEngine(opts: AboutEngineOptions): AboutEngine {
 
   const sph = new Spherical();
   const camTarget = new Vector3();
+  const free: Box = { x0: 0, y0: 0, x1: 1, y1: 1 };
   let clock = 0;
   let last = performance.now();
   let shown = false;
   let probeFrames = 0;
   let probeTime = 0;
 
-  function frame(dt: number) {
+  function frame() {
     const t = clock;
-    const f = forms[form];
-    f.update(t, TP, TC);
-    if (morphT >= 0) {
-      morphT += dt;
-      const d = f.delay;
+    // Vị trí trên chuỗi hình: 0 thiên hà → 1 chip (mốc 1) → ... → 4 khiên (mốc 4).
+    const s = clamp(1 - stage.intro + stage.f, 0, LAST);
+    const i0 = Math.min(LAST, Math.floor(s));
+    const i1 = Math.min(LAST, i0 + 1);
+    const u = i0 === i1 ? 0 : s - i0;
+    const A = forms[i0];
+    const B = forms[i1];
+    if (u < 1e-3 || u > 1 - 1e-3) {
+      const F = u < 0.5 ? A : B;
+      F.update(t, P, C);
+      for (let i = 0; i < N; i++) S[i] = F.size[i] * sizeK;
+    } else {
+      A.update(t, PA, CA);
+      B.update(t, PB, CB);
+      const d = B.delay;
       for (let i = 0; i < N; i++) {
-        const k = smooth((morphT - d[i] * DELAY) / DUR);
-        const s = Math.sin(Math.PI * k);
+        const k = smooth((u - d[i] * SPREAD) / (1 - SPREAD));
+        const sw = Math.sin(Math.PI * k);
         const i3 = i * 3;
-        let x = lerp(fromP[i3], TP[i3], k) + dirs[i3] * 1.5 * s;
-        const y = lerp(fromP[i3 + 1], TP[i3 + 1], k) + dirs[i3 + 1] * 1.5 * s;
-        let z = lerp(fromP[i3 + 2], TP[i3 + 2], k) + dirs[i3 + 2] * 1.5 * s;
+        let x = lerp(PA[i3], PB[i3], k) + dirs[i3] * 1.5 * sw;
+        const y = lerp(PA[i3 + 1], PB[i3 + 1], k) + dirs[i3 + 1] * 1.5 * sw;
+        let z = lerp(PA[i3 + 2], PB[i3 + 2], k) + dirs[i3 + 2] * 1.5 * sw;
         // Xoáy quanh trục đứng giữa đường bay.
-        const ang = 0.9 * s;
+        const ang = 0.9 * sw;
         const ca = Math.cos(ang);
         const sa = Math.sin(ang);
         const xr = x * ca - z * sa;
@@ -836,45 +910,42 @@ export function createAboutEngine(opts: AboutEngineOptions): AboutEngine {
         P[i3] = x;
         P[i3 + 1] = y;
         P[i3 + 2] = z;
-        const glow = 1 + 0.7 * s;
-        C[i3] = lerp(fromC[i3], TC[i3], k) * glow;
-        C[i3 + 1] = lerp(fromC[i3 + 1], TC[i3 + 1], k) * glow;
-        C[i3 + 2] = lerp(fromC[i3 + 2], TC[i3 + 2], k) * glow;
-        S[i] = lerp(fromS[i], f.size[i] * sizeK, k) * (1 + 0.35 * s);
+        const glow = 1 + 0.7 * sw;
+        C[i3] = lerp(CA[i3], CB[i3], k) * glow;
+        C[i3 + 1] = lerp(CA[i3 + 1], CB[i3 + 1], k) * glow;
+        C[i3 + 2] = lerp(CA[i3 + 2], CB[i3 + 2], k) * glow;
+        S[i] = lerp(A.size[i], B.size[i], k) * sizeK * (1 + 0.35 * sw);
       }
-      sizeAttr.needsUpdate = true;
-      if (morphT > DELAY + DUR) {
-        morphT = -1;
-        applySizes();
-      }
-    } else {
-      P.set(TP);
-      C.set(TC);
     }
     posAttr.needsUpdate = true;
     colAttr.needsUpdate = true;
+    sizeAttr.needsUpdate = true;
 
-    // Máy quay đuổi theo góc nhìn của hình hiện tại.
-    const k = 1 - Math.exp(-dt * 2.4);
-    const c = f.cam;
-    cam.tx += (c.target[0] - cam.tx) * k;
-    cam.ty += (c.target[1] - cam.ty) * k;
-    cam.tz += (c.target[2] - cam.tz) * k;
-    cam.fit += (c.fit - cam.fit) * k;
-    cam.fitY += ((c.fitY ?? c.fit) - cam.fitY) * k;
-    cam.phi += (c.phi - cam.phi) * k;
-    cam.theta += (c.theta - cam.theta) * k;
+    // Máy quay: trộn góc nhìn của hai hình kề nhau, lùi ra một chút giữa đường bay.
+    const ca = A.cam;
+    const cb = B.cam;
+    camTarget.set(lerp(ca.target[0], cb.target[0], u), lerp(ca.target[1], cb.target[1], u), lerp(ca.target[2], cb.target[2], u));
+    const fit = lerp(ca.fit, cb.fit, u);
+    const fitY = lerp(ca.fitY ?? ca.fit, cb.fitY ?? cb.fit, u);
     if (opts.interactive) {
-      const km = 1 - Math.exp(-dt * 3);
-      mouse.sx += (mouse.x - mouse.sx) * km;
-      mouse.sy += (mouse.y - mouse.sy) * km;
+      mouse.sx += (mouse.x - mouse.sx) * 0.05;
+      mouse.sy += (mouse.y - mouse.sy) * 0.05;
     }
+    // Lùi đủ xa để nửa bề ngang (fit) / nửa chiều cao (fitY) của hình vừa phần màn hình trống.
+    stage.free(free);
+    const fw = Math.max(40, free.x1 - free.x0);
+    const fh = Math.max(40, free.y1 - free.y0);
     const tanV = Math.tan(((camera.fov / 2) * Math.PI) / 180);
-    const r = Math.max((cam.fit * 1.12) / (tanV * camera.aspect), (cam.fitY * 1.15) / tanV) + cam.fit * 0.35;
-    sph.set(r, cam.phi + 0.05 * Math.sin(t * 0.17) + mouse.sy * 0.08, cam.theta + 0.2 * Math.sin(t * 0.21) + mouse.sx * 0.22);
-    camTarget.set(cam.tx, cam.ty, cam.tz);
+    const dist = (Math.max((fit * 1.12 * H) / (tanV * fw), (fitY * 1.15 * H) / (tanV * fh)) + fit * 0.35) * (1 + 0.14 * Math.sin(Math.PI * u));
+    sph.set(
+      dist,
+      lerp(ca.phi, cb.phi, u) + 0.05 * Math.sin(t * 0.17) + mouse.sy * 0.08,
+      lerp(ca.theta, cb.theta, u) + 0.2 * Math.sin(t * 0.21) + mouse.sx * 0.22,
+    );
     camera.position.setFromSpherical(sph).add(camTarget);
     camera.lookAt(camTarget);
+    // Dời khung chiếu để tâm hình rơi vào giữa phần trống.
+    camera.setViewOffset(W, H, W / 2 - (free.x0 + free.x1) / 2, H / 2 - (free.y0 + free.y1) / 2, W, H);
     sky.rotation.y = t * 0.01;
 
     if (composer) composer.render();
@@ -889,7 +960,8 @@ export function createAboutEngine(opts: AboutEngineOptions): AboutEngine {
     if (!visible || document.hidden || !W) return;
     clock += dt;
     try {
-      frame(dt);
+      stage.update(dt);
+      frame();
     } catch (error) {
       cancelAnimationFrame(raf);
       opts.onError(error);
@@ -916,30 +988,19 @@ export function createAboutEngine(opts: AboutEngineOptions): AboutEngine {
   raf = requestAnimationFrame(tick);
 
   return {
-    setForm(i, instant = false) {
-      const next = clamp(Math.round(i), 0, ABOUT_FORMS - 1);
-      if (next === form && !instant) return;
-      if (instant || !shown) {
-        form = next;
-        morphT = -1;
-        snapCam();
-        applySizes();
-        return;
-      }
-      fromP.set(P);
-      fromC.set(C);
-      fromS.set(S);
-      form = next;
-      morphT = 0;
+    preview(p, c = false) {
+      stage.preview(p, c);
     },
     snapshot(type = "image/webp", q = 0.9) {
-      frame(0);
+      stage.update(0);
+      frame();
       return canvas.toDataURL(type, q);
     },
     dispose() {
       cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();
+      stage.dispose();
       window.removeEventListener("pointermove", onPointer);
       composer?.dispose();
       geo.dispose();

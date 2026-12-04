@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import { Cpu, ShieldCheck, Sparkles, Orbit, Timer, LayoutGrid, Wifi, Crosshair } from "lucide-react";
-import { motion } from "motion/react";
+import { ChevronDown, Cpu, ShieldCheck, Sparkles, Orbit, Timer, LayoutGrid, Wifi, Crosshair } from "lucide-react";
 import { usePrefersReducedMotion } from "../hooks/perf";
 import { canRun3D, hasFinePointer, qualityTier } from "./scene3d/support";
+import { ABOUT_STOPS } from "./scene3d/aboutSteps";
+import { useLazyEngine } from "./scene3d/useLazyEngine";
 import type { AboutEngine } from "./scene3d/aboutEngine";
 
 // Counts from 0 up to `value` once the element scrolls into view (easeOutCubic).
@@ -73,8 +74,8 @@ function CountUp({
 }
 
 /**
- * 4 thẻ, mỗi thẻ một hình trên sân khấu 3D (scene3d/aboutEngine.ts, cùng thứ tự): chip, quỹ đạo, ma trận, khiên.
- * `hud` = dòng thông số ở góc dưới sân khấu: chỉ ghi điều đã có trên trang (hero, trang sản phẩm).
+ * 4 thẻ, mỗi thẻ một hình của cảnh 3D (scene3d/aboutEngine.ts, cùng thứ tự): chip, quỹ đạo, ma trận, khiên.
+ * `hud` = dòng thông số cuối thẻ: chỉ ghi điều đã có trên trang (hero, trang sản phẩm).
  */
 const brandPillars = [
   {
@@ -135,7 +136,7 @@ const brandPillars = [
   },
 ];
 
-/** Ảnh chụp sẵn từng hình (chụp từ chính engine, xem AI_CLAUDE.md mục 7). */
+/** Ảnh chụp sẵn từng hình (thẻ của bản tĩnh; chụp từ chính engine, xem AI_CLAUDE.md mục 7). */
 const POSTERS = [1, 2, 3, 4].map((n) => `/img/home/about-3d-${n}.webp`);
 
 const stats = [
@@ -179,314 +180,281 @@ const stats = [
   },
 ];
 
+function Heading({ big = false }: { big?: boolean }) {
+  return (
+    <>
+      <span className="font-mono text-xs font-bold uppercase tracking-widest text-neon-blue-bright">Về Happy Smart Light</span>
+      <h2 className={`mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl ${big ? "lg:text-5xl" : ""}`}>
+        Kỷ Nguyên Mới Của{" "}
+        <span className="bg-gradient-to-r from-neon-pink-bright to-neon-blue-bright bg-clip-text text-transparent">Ánh Sáng Thông Minh</span>
+      </h2>
+      <p className="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
+        Chúng tôi sinh ra để thúc đẩy sự sáng tạo nghệ thuật ánh sáng của người Việt. Bằng việc cung cấp các thiết bị điều khiển LED thông minh thế hệ mới, chúng tôi giúp mọi ý tưởng chiếu sáng từ phòng ngủ cá nhân, xe độ độc bản, đến các sân khấu ca nhạc bùng nổ, rực rỡ trở thành hiện thực hiện đại.
+      </p>
+    </>
+  );
+}
+
+/** 8.192 = 4 cổng × 2.048: trên 1.024 LED một cổng là chế độ Ultra Power HSL, luôn nhắc tản nhiệt. */
+function LedNote({ className = "flex" }: { className?: string }) {
+  return (
+    <p className={`items-start gap-2.5 rounded-xl border border-white/10 bg-slate-950/70 px-3 py-2.5 font-mono text-[10px] uppercase leading-relaxed tracking-widest text-slate-400 ${className}`}>
+      <span aria-hidden="true" className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-neon-pink shadow-[0_0_6px_#ff2d95]" />
+      <span>
+        Cả 4 hình dựng từ cùng <span className="text-slate-200">8.192 điểm sáng</span>: đúng số LED tối đa một mạch HSL 4X (4 cổng × 2.048, chế độ
+        Ultra Power HSL: cần tản nhiệt cho chip ESP32-S3).
+      </span>
+    </p>
+  );
+}
+
+type Pillar = (typeof brandPillars)[number];
+
+/** Thẻ một trụ cột: số thứ tự, biểu tượng, tên, mô tả, dòng thông số. flat = nằm trong khung ảnh của bản tĩnh. */
+function PillarCard({ p, i, flat = false }: { p: Pillar; i: number; flat?: boolean }) {
+  return (
+    <article
+      id={`about-pillar-${i}`}
+      className={`relative overflow-hidden p-5 sm:p-6 ${flat ? "" : `rounded-2xl border bg-slate-950/85 shadow-2xl md:backdrop-blur-md ${p.active}`}`}
+    >
+      <span
+        aria-hidden="true"
+        className={`pointer-events-none absolute right-4 top-3 select-none bg-clip-text font-display text-5xl font-extrabold leading-none text-transparent sm:right-5 sm:text-6xl ${p.bar} ${p.numShadow}`}
+      >
+        {String(i + 1).padStart(2, "0")}
+      </span>
+      <p className="font-mono text-[11px] uppercase tracking-widest text-slate-400">
+        <span className={`font-bold ${p.accent}`}>{String(i + 1).padStart(2, "0")}</span>
+        <span className="text-slate-600"> / 04 · </span>
+        {p.short}
+      </p>
+      <div className={`mt-3 h-1 w-14 rounded-full ${p.bar}`} />
+      <div className="mt-4 flex items-center gap-3 pr-16 sm:pr-20">
+        <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/5 ${p.glow}`}>
+          <p.Icon className={`h-6 w-6 ${p.iconClass}`} />
+        </div>
+        <h3 className="font-display text-lg font-semibold leading-snug text-white sm:text-xl">{p.title}</h3>
+      </div>
+      <p className="mt-3 text-[13px] leading-relaxed text-slate-300 sm:text-sm">{p.desc}</p>
+      <p className="mt-4 flex items-center gap-2 border-t border-white/5 pt-3 font-mono text-[10px] uppercase tracking-widest text-slate-300 sm:text-[11px]">
+        <span aria-hidden="true" className={`h-1.5 w-1.5 shrink-0 rounded-full ${p.seg}`} />
+        <span className="truncate">{p.hud}</span>
+      </p>
+    </article>
+  );
+}
+
+function Stats() {
+  return (
+    <div className="bg-glass rounded-3xl border border-white/10 p-8" id="about-stats-panel">
+      <div className="grid grid-cols-2 gap-y-10 text-center md:grid-cols-4" id="about-stats-grid">
+        {stats.map((s, i) => (
+          <div key={s.label} className="relative space-y-2 px-2">
+            {/* Vạch chia dọc giữa các cột (từ md) */}
+            {i > 0 && (
+              <span className="absolute left-0 top-1/2 hidden h-14 w-px -translate-y-1/2 bg-gradient-to-b from-transparent via-white/20 to-transparent md:block" />
+            )}
+            <s.icon className={`mx-auto h-5 w-5 ${s.iconColor}`} strokeWidth={1.75} />
+            <span className={`block font-display text-3xl font-bold sm:text-4xl ${s.numClass}`}>
+              <CountUp value={s.value} decimals={s.decimals} prefix={s.prefix} suffix={s.suffix} />
+            </span>
+            <span className="block font-mono text-[10px] uppercase tracking-widest text-slate-500 sm:text-xs">{s.label}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 /**
- * Phần "Giới thiệu". Sân khấu dính (sticky) + 4 thẻ cuộn qua: thẻ nằm giữa vùng đọc là thẻ đang chọn, và 8.192
- * điểm sáng trên sân khấu bay sang hình của thẻ đó. Máy tính: sân khấu cột trái, thẻ cột phải. Điện thoại / máy tính
- * bảng: sân khấu dính ngay dưới thanh menu, thẻ trượt lên bên dưới.
- * HTML tĩnh (SSR) và máy không chạy 3D (scene3d/support) = ảnh chụp sẵn của từng hình, đổi theo thẻ: bố cục giống
- * hệt bản 3D nên không nhảy khi chuyển.
+ * Phần "Giới thiệu". HTML tĩnh (SSR) = tiêu đề + lưới 4 thẻ (ảnh chụp sẵn của từng hình) + hàng số liệu. Máy đủ khoẻ
+ * (scene3d/support) thì phần đầu dài ra thành khung dính full màn hình như hero: mở đầu là thiên hà 8.192 điểm sáng
+ * cùng tiêu đề, cuộn tới thẻ nào thì các điểm bay sang hình của thẻ đó (scene3d/aboutEngine.ts, chạy theo vị trí cuộn).
+ * Thanh số 01–04 (bên phải trên máy tính, dưới thanh menu trên điện thoại; ẩn khi tiêu đề còn hiện) nhảy thẳng tới
+ * thẻ. Hàng số liệu nằm sau khung dính.
  */
 export default function About() {
-  const [active, setActive] = useState(0);
-  const activeRef = useRef(0);
   const [mode, setMode] = useState<"static" | "3d">("static");
-  const [ready, setReady] = useState(false);
+  const [step, setStep] = useState(-1);
+  const scrollRef = useRef<HTMLDivElement>(null);
   const stickyRef = useRef<HTMLDivElement>(null);
   const hostRef = useRef<HTMLDivElement>(null);
-  const cardRefs = useRef<(HTMLElement | null)[]>([]);
-  const engineRef = useRef<AboutEngine | null>(null);
+  const introRef = useRef<HTMLDivElement>(null);
+  const introBoxRef = useRef<HTMLDivElement>(null);
+  const railRef = useRef<HTMLOListElement>(null);
+  const hintRef = useRef<HTMLDivElement>(null);
+  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const reduced = usePrefersReducedMotion();
 
   useEffect(() => {
     if (canRun3D()) setMode("3d");
   }, []);
 
-  /**
-   * Đường "tiêu điểm" (toạ độ Y trên màn hình) tính theo vị trí sân khấu KHI ĐÃ DÍNH, nên cố định khi cuộn.
-   * Máy tính: ngang tâm sân khấu. Điện thoại: giữa vùng còn lại dưới sân khấu.
-   */
-  const focusLine = () => {
-    const el = stickyRef.current;
-    if (!el) return window.innerHeight / 2;
-    const top = parseFloat(getComputedStyle(el).top) || 0;
-    const h = el.offsetHeight;
-    return window.matchMedia("(min-width: 1024px)").matches ? top + h / 2 : (top + h + window.innerHeight) / 2;
-  };
-
-  // Thẻ gần đường tiêu điểm nhất là thẻ đang chọn.
-  useEffect(() => {
-    let raf = 0;
-    const measure = () => {
-      raf = 0;
-      const line = focusLine();
-      let best = activeRef.current;
-      let bestD = Infinity;
-      cardRefs.current.forEach((el, i) => {
-        if (!el) return;
-        const r = el.getBoundingClientRect();
-        const d = Math.abs(r.top + r.height / 2 - line);
-        if (d < bestD) {
-          bestD = d;
-          best = i;
-        }
+  // Engine dựng khi khung dính còn cách màn hình 1 màn, huỷ khi đã cuộn xa (giải phóng WebGL context).
+  const fail = () => setMode("static");
+  useLazyEngine<AboutEngine>(
+    mode === "3d",
+    scrollRef,
+    async () => {
+      const host = hostRef.current;
+      const section = scrollRef.current;
+      if (!host || !section) return null;
+      const { createAboutEngine } = await import("./scene3d/aboutEngine");
+      const engine = createAboutEngine({
+        host,
+        section,
+        quality: qualityTier(),
+        interactive: hasFinePointer(),
+        overlays: { intro: introRef.current, introBox: introBoxRef.current, rail: railRef.current, hint: hintRef.current, cards: cardRefs.current },
+        onStep: setStep,
+        onReady: () => {},
+        onError: fail,
       });
-      if (best !== activeRef.current) {
-        activeRef.current = best;
-        setActive(best);
-        engineRef.current?.setForm(best);
-      }
-    };
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(measure);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    measure();
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, []);
-
-  // Engine chỉ tải khi sân khấu sắp cuộn tới (giống demo POI).
-  useEffect(() => {
-    const host = hostRef.current;
-    if (mode !== "3d" || !host) return;
-    let cancelled = false;
-    let engine: AboutEngine | null = null;
-    const fail = () => {
-      if (cancelled) return;
-      engine?.dispose();
-      engine = null;
-      engineRef.current = null;
-      setReady(false);
-      setMode("static");
-    };
-    const start = () => {
-      import("./scene3d/aboutEngine")
-        .then(({ createAboutEngine }) => {
-          if (cancelled) return;
-          engine = createAboutEngine({
-            host,
-            quality: qualityTier(),
-            interactive: hasFinePointer(),
-            form: activeRef.current,
-            // Canvas hiện dần trong 0,8 s (aboutEngine): giữ ảnh chờ phía dưới tới lúc đó, không thì loé đen.
-            onReady: () => window.setTimeout(() => !cancelled && setReady(true), 900),
-            onError: fail,
-          });
-          engineRef.current = engine;
-          if (import.meta.env.DEV) (window as unknown as { __hslAbout?: AboutEngine }).__hslAbout = engine;
-        })
-        .catch(fail);
-    };
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          io.disconnect();
-          start();
-        }
-      },
-      { rootMargin: "400px 0px" },
-    );
-    io.observe(host);
-    return () => {
-      cancelled = true;
-      io.disconnect();
-      engine?.dispose();
-      engineRef.current = null;
-    };
-  }, [mode]);
-
-  // Bấm vạch tiến độ trên sân khấu: cuộn thẻ đó vào đường tiêu điểm.
-  const goTo = (i: number) => {
-    const el = cardRefs.current[i];
-    if (!el) return;
-    const r = el.getBoundingClientRect();
-    window.scrollTo({ top: window.scrollY + r.top + r.height / 2 - focusLine(), behavior: reduced ? "auto" : "smooth" });
-  };
-
-  const pillar = brandPillars[active];
-  const caption = (
-    <p className="font-mono text-[10px] uppercase leading-relaxed tracking-widest text-slate-500">
-      Cả 4 hình dựng từ cùng <span className="text-slate-300">8.192 điểm sáng</span>: đúng số LED tối đa một mạch HSL 4X
-      điều khiển (4 cổng × 2.048).
-    </p>
+      if (import.meta.env.DEV) (window as unknown as { __hslAbout?: AboutEngine }).__hslAbout = engine;
+      return engine;
+    },
+    fail,
   );
 
+  /** Cuộn thẳng tới thẻ i (cùng công thức vị trí cuộn với engine). */
+  const jump = (i: number) => {
+    const section = scrollRef.current;
+    const sticky = stickyRef.current;
+    if (!section || !sticky) return;
+    const total = section.offsetHeight - sticky.clientHeight;
+    const top = section.getBoundingClientRect().top + window.scrollY + ABOUT_STOPS[i] * total;
+    window.scrollTo({ top, behavior: reduced ? "auto" : "smooth" });
+  };
+
+  if (mode === "static") return <StaticAbout />;
+
   return (
-    <section id="about" className="relative overflow-x-clip py-[65px]">
-      {/* Background radial glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-purple-900/10 rounded-full blur-[120px] pointer-events-none -z-10" />
+    <section id="about" className="relative">
+      <div ref={scrollRef} className="group/about relative h-[440svh] md:h-[500svh]">
+        <div ref={stickyRef} className="sticky top-0 isolate h-svh min-h-[600px] overflow-hidden bg-cyber-dark">
+          {/* Ảnh chụp thiên hà mở đầu: hiện trong lúc tải cảnh 3D (canvas hiện dần đè lên). */}
+          <picture>
+            <source media="(max-aspect-ratio: 1/1)" srcSet="/img/home/about-3d-m.webp" />
+            <img src="/img/home/about-3d.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+          </picture>
+          <div ref={hostRef} aria-hidden="true" className="pointer-events-none absolute inset-0" />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-cyber-dark to-transparent" />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-cyber-dark to-transparent" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center max-w-3xl mx-auto mb-10 lg:mb-16" id="about-intro">
-          <span className="font-mono text-xs text-neon-blue-bright uppercase tracking-widest font-bold">
-            VỀ HAPPY SMART LIGHT
-          </span>
-          <h2 className="mt-2 font-display font-bold text-3xl sm:text-4xl text-white tracking-tight">
-            Kỷ Nguyên Mới Của{" "}
-            <span className="bg-gradient-to-r from-neon-pink-bright to-neon-blue-bright bg-clip-text text-transparent">
-              Ánh Sáng Thông Minh
-            </span>
-          </h2>
-          <p className="mt-4 text-slate-400 text-sm sm:text-base leading-relaxed">
-            Chúng tôi sinh ra để thúc đẩy sự sáng tạo nghệ thuật ánh sáng của người Việt. Bằng việc cung cấp các thiết bị điều khiển LED thông minh thế hệ mới, chúng tôi giúp mọi ý tưởng chiếu sáng từ phòng ngủ cá nhân, xe độ độc bản, đến các sân khấu ca nhạc bùng nổ, rực rỡ trở thành hiện thực hiện đại.
-          </p>
-        </div>
-
-        <div className="relative lg:grid lg:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)] lg:gap-12 xl:gap-16">
-          {/* Sân khấu. Điện thoại: dính dưới thanh menu (cao 64px khi đã cuộn), nền đặc để thẻ trượt xuống dưới nó.
-              Lớp bọc là "contents" dưới lg để khối dính nằm chung khối cha với các thẻ (không thì không có chỗ để dính). */}
-          <div className="max-lg:contents">
-            <div
-              ref={stickyRef}
-              className="sticky top-16 z-20 -mx-4 bg-cyber-dark px-4 pb-3 pt-2 sm:-mx-6 sm:px-6 lg:top-[max(6rem,calc(50svh-21rem))] lg:mx-0 lg:bg-transparent lg:p-0"
-            >
-              <div
-                className="relative h-[40svh] min-h-[260px] max-h-[460px] overflow-hidden rounded-3xl border border-white/10 bg-black lg:h-[min(calc(100svh-10rem),40rem)] lg:max-h-none"
-                id="about-stage"
-              >
-                {!ready &&
-                  POSTERS.map((src, i) => (
-                    <img
-                      key={src}
-                      src={src}
-                      alt=""
-                      aria-hidden="true"
-                      loading="lazy"
-                      decoding="async"
-                      className={`absolute inset-0 h-full w-full object-cover motion-safe:transition-opacity motion-safe:duration-700 ${
-                        i === active ? "opacity-100" : "opacity-0"
-                      }`}
-                    />
-                  ))}
-                <div ref={hostRef} aria-hidden="true" className="pointer-events-none absolute inset-0" />
-
-                {/* Lớp tối mép trên / dưới cho chữ trên sân khấu dễ đọc. */}
-                <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-black/75 to-transparent" />
-                <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/85 to-transparent" />
-
-                <div className="pointer-events-none absolute inset-x-4 top-3.5 flex items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-widest sm:inset-x-5 sm:top-4">
-                  <p className="text-slate-400" aria-live="polite">
-                    <span className={`font-bold ${pillar.accent}`}>{String(active + 1).padStart(2, "0")}</span>
-                    <span className="text-slate-600"> / 04 · </span>
-                    <span className="text-slate-200">{pillar.short}</span>
-                  </p>
-                  <p className="flex items-center gap-1.5 rounded-full border border-white/10 bg-black/60 px-2 py-0.5 text-slate-300">
-                    <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-neon-pink shadow-[0_0_6px_#ff2d95]" />
-                    8.192 LED
-                  </p>
-                </div>
-
-                <div className="absolute inset-x-4 bottom-3 sm:inset-x-5 sm:bottom-4">
-                  <p className="mb-2.5 truncate font-mono text-[10px] uppercase tracking-widest text-slate-300 sm:text-[11px]">{pillar.hud}</p>
-                  <div role="group" aria-label="Chọn mục giới thiệu" className="flex gap-1.5">
-                    {brandPillars.map((p, i) => (
-                      <button
-                        key={p.title}
-                        type="button"
-                        aria-label={`Mục ${i + 1}: ${p.title}`}
-                        aria-current={i === active ? "step" : undefined}
-                        onClick={() => goTo(i)}
-                        className="group/seg flex-1 cursor-pointer py-1.5"
-                      >
-                        <span
-                          className={`block h-1 rounded-full transition-colors duration-500 ${
-                            i === active ? p.seg : i < active ? "bg-white/35" : "bg-white/10 group-hover/seg:bg-white/25"
-                          }`}
-                        />
-                      </button>
-                    ))}
-                  </div>
-                </div>
+          {/* Mở đầu: tiêu đề phần + lớp tối phía sau, mờ dần khi các điểm gom thành hình 1 (engine ghi opacity / transform). */}
+          <div ref={introRef} className="pointer-events-none absolute inset-0 z-10">
+            <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[62%] bg-gradient-to-b from-cyber-dark via-cyber-dark/80 to-transparent md:landscape:hidden" />
+            <div aria-hidden="true" className="absolute inset-y-0 left-0 hidden w-[58%] bg-gradient-to-r from-cyber-dark from-10% via-cyber-dark/80 via-45% to-transparent md:landscape:block" />
+            <div className="relative mx-auto flex h-full max-w-7xl items-start px-4 pt-24 sm:px-6 sm:pt-28 md:landscape:items-center md:landscape:pt-0 lg:px-8">
+              <div ref={introBoxRef} className="max-w-xl">
+                <Heading big />
+                <LedNote className="mt-5 hidden max-w-lg sm:flex" />
               </div>
-              <div className="mt-3 hidden lg:block">{caption}</div>
-              {/* Điện thoại: thẻ trượt dưới sân khấu thì mờ dần vào nền. */}
-              <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-full h-8 bg-gradient-to-b from-cyber-dark to-transparent lg:hidden" />
             </div>
           </div>
 
-          <div className="pt-3 lg:pt-0">
-            <div className="mb-[10svh] lg:hidden">{caption}</div>
-            <ol className="space-y-[14svh] lg:space-y-[24svh] lg:pb-[28svh]" id="about-bento-grid">
-              {brandPillars.map((p, idx) => {
-                const on = idx === active;
-                return (
-                  <motion.li
-                    key={p.title}
-                    ref={(el: HTMLLIElement | null) => {
-                      cardRefs.current[idx] = el;
+          {/* Thẻ từng trụ cột: điện thoại / màn dọc nằm dưới đáy (chừa góc phải dưới cho nút Zalo + lên đầu trang), màn
+              ngang từ md: bên trái giữa khung. Engine đo các khung này để đặt hình vào phần còn trống. */}
+          <div className="pointer-events-none absolute inset-0 z-10">
+            <div className="relative mx-auto h-full max-w-7xl px-4 sm:px-6 lg:px-8">
+              {brandPillars.map((p, i) => (
+                <div
+                  key={p.title}
+                  className="absolute bottom-4 left-3 right-[72px] sm:bottom-6 sm:left-6 md:landscape:bottom-auto md:landscape:left-6 md:landscape:right-auto md:landscape:top-1/2 md:landscape:w-[25rem] md:landscape:-translate-y-1/2 lg:landscape:left-8"
+                >
+                  <div
+                    ref={(el) => {
+                      cardRefs.current[i] = el;
                     }}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: "-80px" }}
-                    transition={{ duration: 0.5 }}
-                    id={`about-pillar-${idx}`}
+                    style={{ opacity: 0, visibility: "hidden" }}
+                    className="mx-auto max-w-md md:landscape:mx-0"
                   >
-                    <div
-                      className={`relative overflow-hidden rounded-2xl border p-6 backdrop-blur-md transition-[opacity,background-color,border-color,box-shadow] duration-500 max-md:backdrop-blur-none sm:p-7 ${
-                        on ? `${p.active} bg-slate-900/70` : "border-white/5 bg-slate-950/50 opacity-50 hover:opacity-80"
+                    <PillarCard p={p} i={i} />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="pointer-events-none absolute inset-x-0 bottom-6 z-10">
+            <div className="mx-auto flex max-w-7xl px-4 sm:px-6 lg:px-8">
+              <div ref={hintRef} className="flex flex-col items-start gap-1 font-mono text-[11px] uppercase tracking-widest text-slate-400">
+                <span>Cuộn để 8.192 điểm sáng đổi hình</span>
+                <ChevronDown className="h-4 w-4 animate-bounce text-neon-blue-bright" />
+              </div>
+            </div>
+          </div>
+
+          {/* Thanh chọn thẻ, ẩn khi tiêu đề còn hiện. Máy tính (màn ngang): cột bên phải. Điện thoại / màn dọc: hàng số dưới thanh menu. */}
+          <nav
+            aria-label="Chọn mục giới thiệu"
+            className="absolute inset-x-0 top-[76px] z-20 transition-opacity duration-500 group-data-[intro=1]/about:pointer-events-none group-data-[intro=1]/about:opacity-0 md:landscape:inset-x-auto md:landscape:right-6 md:landscape:top-1/2 md:landscape:-translate-y-1/2 lg:landscape:right-8"
+          >
+            <ol
+              ref={railRef}
+              className="mx-auto flex w-max gap-1 rounded-full border border-white/10 bg-slate-950/85 p-1 md:landscape:flex-col md:landscape:gap-0.5 md:landscape:rounded-2xl md:landscape:p-1.5 md:landscape:backdrop-blur-md"
+            >
+              {brandPillars.map((p, i) => {
+                const on = i === step;
+                return (
+                  <li key={p.title}>
+                    <button
+                      type="button"
+                      aria-label={`Mục ${i + 1}: ${p.title}`}
+                      aria-current={on ? "step" : undefined}
+                      onClick={() => jump(i)}
+                      className={`flex cursor-pointer items-center gap-2 rounded-full px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors md:landscape:w-full md:landscape:rounded-xl md:landscape:px-3 md:landscape:py-2 ${
+                        on ? "bg-white/10 text-white" : "text-slate-500 hover:bg-white/5 hover:text-slate-200"
                       }`}
                     >
-                      {/* Số thứ tự lớn: sáng + phát quang khi thẻ đang chọn. */}
-                      <span
-                        aria-hidden="true"
-                        className={`pointer-events-none absolute top-3 right-5 origin-top-right select-none bg-clip-text font-display text-5xl font-extrabold sm:text-6xl leading-none text-transparent transition-all duration-500 ${p.bar} ${
-                          on ? `scale-110 opacity-100 ${p.numShadow}` : "opacity-25"
-                        }`}
-                      >
-                        {String(idx + 1).padStart(2, "0")}
-                      </span>
-
-                      <div className={`mb-5 h-1 rounded-full transition-all duration-500 ${p.bar} ${on ? "w-16" : "w-10"}`} />
-                      <div className="flex items-center gap-4 pr-16 sm:pr-20">
-                        <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${p.glow}`}>
-                          <p.Icon className={`h-6 w-6 ${p.iconClass}`} />
-                        </div>
-                        <h3 className="font-display text-lg font-medium text-white sm:text-xl">{p.title}</h3>
-                      </div>
-                      <p className="mt-4 font-sans text-[13px] font-light leading-relaxed text-slate-400 sm:text-sm">{p.desc}</p>
-
-                      {/* Vạch sáng đáy thẻ: chạy kín khi thẻ đang chọn. */}
-                      <div className="relative mt-6 h-[2px] w-full overflow-hidden rounded-full bg-slate-900">
-                        <div
-                          className={`h-[2px] bg-gradient-to-r from-neon-pink to-neon-blue transition-all duration-700 ${
-                            on ? "w-full opacity-100" : "w-1/3 opacity-50"
-                          }`}
-                        />
-                      </div>
-                    </div>
-                  </motion.li>
+                      <span className={`font-bold ${on ? p.accent : ""}`}>0{i + 1}</span>
+                      <span className={`${on ? "inline" : "hidden"} md:landscape:inline`}>{p.short}</span>
+                      <span aria-hidden="true" className={`hidden h-1.5 w-1.5 rounded-full md:landscape:ml-auto md:landscape:block ${on ? p.seg : "bg-white/10"}`} />
+                    </button>
+                  </li>
                 );
               })}
             </ol>
-          </div>
+          </nav>
         </div>
+      </div>
 
-        {/* Localized Dev & Core Metrics stats */}
-        <div className="mt-16 bg-glass p-8 rounded-3xl border border-white/10" id="about-stats-panel">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-y-10 text-center" id="about-stats-grid">
-            {stats.map((s, i) => (
-              <div key={i} className="relative px-2 space-y-2">
-                {/* Vertical neon divider between columns (md+ only) */}
-                {i > 0 && (
-                  <span className="hidden md:block absolute left-0 top-1/2 -translate-y-1/2 h-14 w-px bg-gradient-to-b from-transparent via-white/20 to-transparent" />
-                )}
+      <div className="relative mx-auto max-w-7xl px-4 pb-[65px] pt-6 sm:px-6 lg:px-8">
+        <Stats />
+      </div>
+    </section>
+  );
+}
 
-                <s.icon className={`w-5 h-5 mx-auto ${s.iconColor}`} strokeWidth={1.75} />
-
-                <span className={`block font-display font-bold text-3xl sm:text-4xl ${s.numClass}`}>
-                  <CountUp value={s.value} decimals={s.decimals} prefix={s.prefix} suffix={s.suffix} />
-                </span>
-
-                <span className="block text-[10px] sm:text-xs font-mono tracking-widest uppercase text-slate-500">
-                  {s.label}
-                </span>
-              </div>
-            ))}
-          </div>
+/** Bản tĩnh (SSR, máy không chạy 3D, "giảm chuyển động"): tiêu đề + 4 thẻ, mỗi thẻ ảnh chụp sẵn của hình + hàng số liệu. */
+function StaticAbout() {
+  return (
+    <section id="about" className="relative overflow-hidden py-[65px]">
+      <div className="pointer-events-none absolute left-1/2 top-1/3 -z-10 h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-purple-900/10 blur-[120px]" />
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto mb-10 max-w-3xl text-center lg:mb-14" id="about-intro">
+          <Heading />
+          <LedNote className="mx-auto mt-6 flex max-w-xl text-left" />
+        </div>
+        <ol className="grid gap-5 sm:grid-cols-2 lg:gap-6" id="about-bento-grid">
+          {brandPillars.map((p, i) => (
+            <li key={p.title} className={`overflow-hidden rounded-2xl border bg-slate-950/60 ${p.active}`}>
+              <img
+                src={POSTERS[i]}
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                decoding="async"
+                width={960}
+                height={540}
+                className="aspect-[16/9] w-full bg-black object-cover"
+              />
+              <PillarCard p={p} i={i} flat />
+            </li>
+          ))}
+        </ol>
+        <div className="mt-16">
+          <Stats />
         </div>
       </div>
     </section>

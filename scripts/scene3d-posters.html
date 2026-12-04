@@ -2,7 +2,7 @@
 <style>body{margin:0;background:#000;overflow:hidden}#stage{position:fixed;left:0;top:0}</style></head><body>
 <div id="stage"></div>
 <!--
-  Trang chỉ dùng lúc dev: chụp ảnh chờ (poster) của hero + POI + 4 hình phần Giới thiệu + phần Sản phẩm + phần Tính năng từ chính engine, ghi vào
+  Trang chỉ dùng lúc dev: chụp ảnh chờ (poster) của hero + POI + phần Giới thiệu + phần Ứng dụng + phần Sản phẩm + phần Tính năng từ chính engine, ghi vào
   public/img/home; và ảnh sản phẩm dựng 3D của Matrix / POI (productShot.ts) vào public/img/products/<id>:
   await shootProducts()  (nên mở trang ở màn hình mật độ điểm ảnh 2× để ảnh được khử răng cưa).
   1) python scripts/scene3d-posters-save.py   (server nhận ảnh, chỉ nghe 127.0.0.1:8766)
@@ -15,6 +15,8 @@ import { createHeroEngine } from "/src/components/scene3d/heroEngine.ts";
 import { createPoiEngine } from "/src/components/scene3d/poiEngine.ts";
 import { createAboutEngine } from "/src/components/scene3d/aboutEngine.ts";
 import { ABOUT_STOPS } from "/src/components/scene3d/aboutSteps.ts";
+import { createAppsEngine } from "/src/components/scene3d/appsEngine.ts";
+import { APPS_STOPS } from "/src/components/scene3d/appsSteps.ts";
 import { createProductShot, SHOT_VIEWS } from "/src/components/scene3d/productShot.ts";
 import { createShowroomEngine } from "/src/components/scene3d/showroomEngine.ts";
 import { createEcoEngine } from "/src/components/scene3d/ecoEngine.ts";
@@ -73,6 +75,22 @@ window.shootAbout = (form, w = 960, h = 540, q = 0.8) => shootAboutStage(ABOUT_S
 window.shootAbouts = async () => {
   const out = [await shootAboutStage(0, 1600, 900, "about-3d.webp"), await shootAboutStage(0, 750, 1500, "about-3d-m.webp")];
   for (let i = 0; i < ABOUT_STOPS.length; i++) out.push(await shootAbout(i));
+  return out;
+};
+// Phần Ứng dụng thực tế: ảnh chờ mở đầu của khung dính (ngang 1600 × 900, dọc 750 × 1500, hình POI cùng tiêu đề) và
+// mỗi ứng dụng một ảnh 16:9 giữa khung (thẻ của bản tĩnh, apps-3d-1..6.webp).
+window.shootAppsStage = async (p, w, h, name, centered = false, q = 0.8, t = 3200) => {
+  const { section, host } = box(w, h);
+  const e = await new Promise((res, rej) => {
+    const en = createAppsEngine({ host, section, quality: "high", interactive: false, overlays: { intro: null, introBox: null, rail: null, hint: null, cards: [] }, onStep: () => {}, onReady: () => res(en), onError: rej });
+  });
+  e.preview(p, centered); await wait(t);
+  const url = e.snapshot("image/png"); e.dispose();
+  return save(url, w, h, name, q);
+};
+window.shootApps = async () => {
+  const out = [await shootAppsStage(0, 1600, 900, "apps-3d.webp"), await shootAppsStage(0, 750, 1500, "apps-3d-m.webp")];
+  for (let i = 0; i < APPS_STOPS.length; i++) out.push(await shootAppsStage(APPS_STOPS[i], 960, 540, `apps-3d-${i + 1}.webp`, true));
   return out;
 };
 // Phần Sản phẩm (bàn xoay): ảnh chờ toàn cảnh mở đầu của khung dính (ngang 1600 × 900, dọc 750 × 1500).
@@ -138,6 +156,7 @@ window.shootAll = async () => [
   await shootPoi(1280, 720, "poi-light.webp", 0.82, "logo", 200),
   await shootPoi(720, 720, "poi-light-square.webp", 0.82, "logo", 200),
   ...(await shootAbouts()),
+  ...(await shootApps()),
   ...(await shootShowrooms()),
   ...(await shootEcos()),
   ...(await shootFeatures()),

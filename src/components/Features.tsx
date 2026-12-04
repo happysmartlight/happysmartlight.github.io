@@ -139,7 +139,7 @@ export default function Features() {
   if (mode === "static") return <StaticFeatures />;
 
   return (
-    <section id="features" ref={sectionRef} className="group/feat relative h-[560svh] border-t border-white/5 md:h-[640svh]">
+    <section id="features" data-stage="" ref={sectionRef} className="group/feat relative h-[560svh] border-t border-white/5 md:h-[640svh]">
       <div ref={stickyRef} className="sticky top-0 isolate h-svh min-h-[600px] overflow-hidden bg-cyber-dark">
         {/* Ảnh chụp toàn cảnh mở đầu: hiện trong lúc tải cảnh 3D (canvas hiện dần đè lên). */}
         <picture>

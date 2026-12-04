@@ -26,7 +26,7 @@ export default function Home() {
       setTimeout(() => {
         const el = document.getElementById(targetId);
         if (el) {
-          const offset = 75;
+          const offset = el.hasAttribute("data-stage") ? 0 : 75;
           const bodyRect = document.body.getBoundingClientRect().top;
           const elementRect = el.getBoundingClientRect().top;
           const offsetPosition = elementRect - bodyRect - offset;
@@ -41,7 +41,7 @@ export default function Home() {
     const targetId = sectionId === "contact" ? "estimator" : sectionId;
     const el = document.getElementById(targetId);
     if (el) {
-      const offset = 75;
+      const offset = el.hasAttribute("data-stage") ? 0 : 75;
       const top = el.getBoundingClientRect().top - document.body.getBoundingClientRect().top - offset;
       window.scrollTo({ top, behavior: "smooth" });
     }

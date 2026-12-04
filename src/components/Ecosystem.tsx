@@ -171,7 +171,7 @@ export default function Ecosystem() {
   const current = softwareNodes.find((n) => n.id === software) ?? softwareNodes[0];
 
   return (
-    <section id="ecosystem" ref={sectionRef} className="group/eco relative h-[480svh] border-t border-white/5 md:h-[540svh]">
+    <section id="ecosystem" data-stage="" ref={sectionRef} className="group/eco relative h-[480svh] border-t border-white/5 md:h-[540svh]">
       <div ref={stickyRef} className="sticky top-0 isolate h-svh min-h-[600px] overflow-hidden bg-cyber-dark">
         {/* Ảnh chụp toàn cảnh mở đầu: hiện trong lúc tải cảnh 3D (canvas hiện dần đè lên). */}
         <picture>

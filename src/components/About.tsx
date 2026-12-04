@@ -329,7 +329,7 @@ export default function About() {
   if (mode === "static") return <StaticAbout />;
 
   return (
-    <section id="about" className="relative">
+    <section id="about" data-stage="" className="relative">
       <div ref={scrollRef} className="group/about relative h-[440svh] md:h-[500svh]">
         <div ref={stickyRef} className="sticky top-0 isolate h-svh min-h-[600px] overflow-hidden bg-cyber-dark">
           {/* Ảnh chụp thiên hà mở đầu: hiện trong lúc tải cảnh 3D (canvas hiện dần đè lên). */}

@@ -47,7 +47,8 @@ export default function Layout() {
     const doScroll = () => {
       const element = document.getElementById(targetId);
       if (element) {
-        const offset = 75;
+        // Phần 3D full màn hình (data-stage, khung dính top-0): tới đúng đầu phần; phần thường chừa thanh menu.
+        const offset = element.hasAttribute("data-stage") ? 0 : 75;
         const bodyRect = document.body.getBoundingClientRect().top;
         const elementRect = element.getBoundingClientRect().top;
         const offsetPosition = elementRect - bodyRect - offset;

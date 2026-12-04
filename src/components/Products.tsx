@@ -220,7 +220,7 @@ export default function Products({ onQuoteRequested, onViewProductDetails, onVie
   if (mode === "static") return <StaticProducts {...actions} />;
 
   return (
-    <section id="products" ref={sectionRef} className="group/prod relative h-[440svh] border-t border-white/5 md:h-[500svh]">
+    <section id="products" data-stage="" ref={sectionRef} className="group/prod relative h-[440svh] border-t border-white/5 md:h-[500svh]">
       <div ref={stickyRef} className="sticky top-0 isolate h-svh min-h-[600px] overflow-hidden bg-cyber-dark">
         {/* Ảnh chụp toàn cảnh mở đầu: hiện trong lúc tải cảnh 3D (canvas hiện dần đè lên). */}
         <picture>

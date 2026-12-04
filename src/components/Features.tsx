@@ -1,225 +1,357 @@
-import { Wifi, Network, Activity, Sliders, Layers, Smartphone } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
-import { FeatureItem } from "../types";
+import { Activity, ChevronDown, Layers, Network, Sliders, Smartphone, Wifi } from "lucide-react";
+import { usePrefersReducedMotion } from "../hooks/perf";
+import { canRun3D, qualityTier } from "./scene3d/support";
+import { FEATURE_STOPS } from "./scene3d/featuresSteps";
+import type { FeaturesEngine } from "./scene3d/featuresEngine";
 
+/** Thứ tự = thứ tự trạm trong cảnh 3D (scene3d/featuresEngine.ts) và ảnh features-3d-1..6.webp. */
+const FEATURES = [
+  {
+    id: "wifi",
+    short: "Wi-Fi",
+    kicker: "Kết nối không dây",
+    title: "Điều khiển LED qua Wi-Fi tốc độ cao",
+    body: "Hai chế độ thu phát: Trạm (Client) bắt vào router có sẵn, hoặc Điểm truy cập (AP) tự phát Wi-Fi nội bộ cho các buổi diễn lưu động. Ăng-ten rời cắm cổng IPEX.",
+    tags: ["Client · STA", "AP Mode", "Wi-Fi 2,4 GHz"],
+    Icon: Wifi,
+    tone: "blue",
+  },
+  {
+    id: "protocols",
+    short: "Giao thức",
+    kicker: "Đa giao thức",
+    title: "Đa giao thức đồng bộ chuyên nghiệp",
+    body: "Tương thích các luồng kịch bản tốc độ cao phổ biến: ARGB HSL độc quyền, xLights (E1.31 / DDP), LedFx, Art-Net và TPM2.net, tự động chuyển đổi thông minh.",
+    tags: ["ARGB HSL", "E1.31", "DDP", "Art-Net", "TPM2.net"],
+    Icon: Network,
+    tone: "pink",
+  },
+  {
+    id: "sync",
+    short: "Đồng bộ",
+    kicker: "Đồng bộ đa điểm",
+    title: "Nhiều bộ điều khiển, một nhịp sáng",
+    body: "Đồng bộ thời gian thực qua UDP multicast: ghép nhiều tủ điều khiển Happy Smart Light chạy chung kịch bản, cùng một khung hình, loại bỏ lệch pha (frame tearing).",
+    tags: ["UDP multicast", "Nhiều bộ điều khiển", "Cùng khung hình"],
+    Icon: Activity,
+    tone: "blue",
+  },
+  {
+    id: "integration",
+    short: "xLights · LedFx",
+    kicker: "Tích hợp phần mềm",
+    title: "Tích hợp sẵn xLights / LedFx / HSL Suite",
+    body: "Lồng sơ đồ LED pixel vào timeline xLights để múa theo nhạc với kịch bản lễ hội có sẵn, hoặc dùng LedFx cho dải LED đổi màu theo âm thanh trực tiếp.",
+    tags: ["xLights", "LedFx", "HSL Suite"],
+    Icon: Sliders,
+    tone: "pink",
+  },
+  {
+    id: "versatile",
+    short: "Mọi kiểu LED",
+    kicker: "Mọi cấp độ thi công",
+    title: "Tối ưu cho mọi kết cấu LED",
+    body: "Một bộ điều khiển cho nhiều kiểu lắp đặt: thanh LED, màn ma trận LED, LED gầm ô tô hay gậy POI vẽ ảo ảnh bằng ánh sáng.",
+    tags: ["Thanh LED", "Ma trận", "Gầm ô tô", "POI"],
+    Icon: Layers,
+    tone: "blue",
+  },
+  {
+    id: "dashboard",
+    short: "Dashboard",
+    kicker: "Cấu hình trên điện thoại",
+    title: "Web Dashboard ngay trên trình duyệt",
+    body: "Không cần cài app: mở trình duyệt điện thoại, vào địa chỉ IP của mạch để chọn loại chip LED (WS2812, SK6812, GS8208…) và đặt giới hạn dòng điện tối đa, tránh quá tải nguồn.",
+    tags: ["WS2812", "SK6812", "GS8208", "Giới hạn dòng"],
+    Icon: Smartphone,
+    tone: "pink",
+  },
+] as const;
+type Feature = (typeof FEATURES)[number];
+
+const TONE = {
+  blue: { text: "text-neon-blue-bright", box: "border-neon-blue/30 bg-neon-blue/10", dot: "bg-neon-blue shadow-[0_0_8px_#00e5ff]", hover: "hover:border-neon-blue/40" },
+  pink: { text: "text-neon-pink-bright", box: "border-neon-pink/30 bg-neon-pink/10", dot: "bg-neon-pink shadow-[0_0_8px_#ff2d95]", hover: "hover:border-neon-pink/40" },
+} as const;
+
+const N = FEATURES.length;
+const still = (i: number) => `/img/home/features-3d-${i + 1}.webp`;
+
+/**
+ * Phần Tính năng. HTML tĩnh (SSR) = tiêu đề + lưới 6 thẻ, mỗi thẻ một ảnh chụp từ cảnh 3D. Máy đủ khoẻ
+ * (scene3d/support) thì section dài ra thành khung dính full màn hình như hero: bo HSL 4X ở giữa, 6 trạm mô phỏng
+ * xếp vòng quanh, cuộn tới đâu máy quay bay qua trạm tới đó, chú thích từng tính năng hiện theo. Thanh số 01–06
+ * (bên phải trên máy tính, dưới thanh menu trên điện thoại; ẩn khi tiêu đề còn hiện) nhảy thẳng tới trạm.
+ */
 export default function Features() {
-  const features: FeatureItem[] = [
-    {
-      id: "wifi",
-      title: "Điều Khiển LED Qua Wi-Fi Tốc Độ Cao",
-      description: "Hỗ trợ 2 chế độ thu phát linh hoạt: Chế độ Trạm (Client Mode - kết nối đồng bộ router nhà mạng) hoặc chế độ Điểm truy cập tự phát (AP Mode - tự phát Wi-Fi nội bộ cho các kịch bản lưu động). Cự ly thu anten cực xa.",
-      iconName: "wifi",
-      color: "blue",
-    },
-    {
-      id: "protocols",
-      title: "Đa Giao Thức Đồng Bộ Chuyên Nghiệp",
-      description: "Tương thích hoàn toàn với các luồng kịch bản tốc độ cao phổ biến trên thế giới: ARGB HSL Sync độc quyền, xLights (E1.31 / DDP), LedFx (Audio reactive streams), Art-Net dmx và TPM2.net. Tự động chuyển đổi thông minh.",
-      iconName: "network",
-      color: "pink",
-    },
-    {
-      id: "sync",
-      title: "Giải Pháp Đồng Bộ Đa Điểm Không Độ Trễ",
-      description: "Ứng dụng thuật toán đồng bộ thời gian thực chuẩn UDP multicast/multidrop, giúp ghép nối vô số tủ điều khiển Happy Smart Light cùng nhịp chạy kịch bản mượt mà, loại bỏ lệch pha (Frame tearing).",
-      iconName: "activity",
-      color: "blue",
-    },
-    {
-      id: "integration",
-      title: "Tích Hợp Sẵn xLights / LedFx / HSL Suite",
-      description: "Dễ dàng lồng ghép sơ đồ LED pixel vào timeline xLights múa nhạc theo kịch bản lễ hội có sẵn, hoặc dùng LedFx đồng bộ màu dải LED nhấp nháy chuyển trạng thái tốc độ cao.",
-      iconName: "sliders",
-      color: "pink",
-    },
-    {
-      id: "versatile",
-      title: "Tối Ưu Cho Mọi Cấp Độ Thi Công",
-      description: "Mạch điện chịu nạp tải cường độ mạnh, tương thích tuyệt hảo các kết cấu hình học LED khác nhau: Kênh LED Thanh (Lines), Bảng Ma Trận LED (Matrix Canvas), LED Gầm Ô Tô, hay các thiết bị quay múa POI ảo ảnh.",
-      iconName: "layers",
-      color: "blue",
-    },
-    {
-      id: "dashboard",
-      title: "Web Dashboard Cấu Hình Bằng Điện Thoại",
-      description: "Không cần cài đặt app phức tạp. Chỉ cần truy cập nhanh qua IP từ trình duyệt điện thoại để thực hiện quản lý, định hình loại chip LED (WS2812, SK6812, GS8208,...), giới hạn dòng điện tối đa để loại trừ cháy nổ.",
-      iconName: "smartphone",
-      color: "pink",
-    },
-  ];
+  const [mode, setMode] = useState<"static" | "3d">("static");
+  const [step, setStep] = useState(-1);
+  const sectionRef = useRef<HTMLElement>(null);
+  const stickyRef = useRef<HTMLDivElement>(null);
+  const hostRef = useRef<HTMLDivElement>(null);
+  const introRef = useRef<HTMLDivElement>(null);
+  const hintRef = useRef<HTMLDivElement>(null);
+  const capRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const reduced = usePrefersReducedMotion();
 
-  const getIcon = (name: string, colorClass: string) => {
-    switch (name) {
-      case "wifi":
-        return <Wifi className={`w-6 h-6 ${colorClass}`} />;
-      case "network":
-        return <Network className={`w-6 h-6 ${colorClass}`} />;
-      case "activity":
-        return <Activity className={`w-6 h-6 ${colorClass}`} />;
-      case "sliders":
-        return <Sliders className={`w-6 h-6 ${colorClass}`} />;
-      case "layers":
-        return <Layers className={`w-6 h-6 ${colorClass}`} />;
-      case "smartphone":
-        return <Smartphone className={`w-6 h-6 ${colorClass}`} />;
-      default:
-        return <Wifi className={`w-6 h-6 ${colorClass}`} />;
-    }
+  useEffect(() => {
+    if (canRun3D()) setMode("3d");
+  }, []);
+
+  // Engine chỉ tải khi phần này sắp cuộn tới.
+  useEffect(() => {
+    const host = hostRef.current;
+    const section = sectionRef.current;
+    if (mode !== "3d" || !host || !section) return;
+    let cancelled = false;
+    let engine: FeaturesEngine | null = null;
+    const fail = () => {
+      if (cancelled) return;
+      engine?.dispose();
+      engine = null;
+      setMode("static");
+    };
+    const start = () => {
+      import("./scene3d/featuresEngine")
+        .then(({ createFeaturesEngine }) => {
+          if (cancelled) return;
+          engine = createFeaturesEngine({
+            host,
+            section,
+            quality: qualityTier(),
+            overlays: { intro: introRef.current, hint: hintRef.current, caps: capRefs.current },
+            onStep: (s) => !cancelled && setStep(s),
+            onReady: () => {},
+            onError: fail,
+          });
+          if (import.meta.env.DEV) (window as unknown as { __hslFeatures?: FeaturesEngine }).__hslFeatures = engine;
+        })
+        .catch(fail);
+    };
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          io.disconnect();
+          start();
+        }
+      },
+      { rootMargin: "600px 0px" },
+    );
+    io.observe(section);
+    return () => {
+      cancelled = true;
+      io.disconnect();
+      engine?.dispose();
+    };
+  }, [mode]);
+
+  /** Cuộn thẳng tới trạm i (cùng công thức vị trí cuộn với engine). */
+  const jump = (i: number) => {
+    const section = sectionRef.current;
+    const sticky = stickyRef.current;
+    if (!section || !sticky) return;
+    const total = section.offsetHeight - sticky.clientHeight;
+    const top = section.getBoundingClientRect().top + window.scrollY + FEATURE_STOPS[i] * total;
+    window.scrollTo({ top, behavior: reduced ? "auto" : "smooth" });
   };
 
-  return (
-    <section id="features" className="relative py-[65px] overflow-hidden bg-[#080710]/50 border-t border-white/5">
-      {/* Background neon glows */}
-      <div className="absolute top-1/3 left-1/4 w-80 h-80 bg-neon-blue-bright/5 rounded-full blur-[100px] pointer-events-none -z-10" />
-      <div className="absolute bottom-1/3 right-1/4 w-80 h-80 bg-neon-pink-bright/5 rounded-full blur-[100px] pointer-events-none -z-10" />
+  if (mode === "static") return <StaticFeatures />;
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center max-w-3xl mx-auto mb-16" id="features-header">
-          <span className="font-mono text-xs text-neon-pink-bright uppercase tracking-widest font-bold">
-            ƯU ĐIỂM CẠNH TRANH VƯỢT TRỘI
-          </span>
-          <h2 className="mt-2 font-display font-bold text-3xl sm:text-4xl text-white tracking-tight">
-            Thiết Kế Đột Phá,{" "}
-            <span className="bg-gradient-to-r from-neon-pink-bright to-neon-blue-bright bg-clip-text text-transparent">
-              Hiệu Năng Vô Song
-            </span>
-          </h2>
-          <p className="mt-4 text-slate-400 text-sm sm:text-base leading-relaxed">
-            Dành cho cả người dùng phổ thông (mở điện thoại là sài) và chuyên gia ánh sáng (cần can thiệp sâu các luồng tin DMX thế giới).
-          </p>
+  return (
+    <section id="features" ref={sectionRef} className="group/feat relative h-[560svh] border-t border-white/5 md:h-[640svh]">
+      <div ref={stickyRef} className="sticky top-0 isolate h-svh min-h-[600px] overflow-hidden bg-cyber-dark">
+        {/* Ảnh chụp toàn cảnh mở đầu: hiện trong lúc tải cảnh 3D (canvas hiện dần đè lên). */}
+        <picture>
+          <source media="(max-aspect-ratio: 1/1)" srcSet="/img/home/features-3d-m.webp" />
+          <img src="/img/home/features-3d.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+        </picture>
+        <div ref={hostRef} aria-hidden="true" className="pointer-events-none absolute inset-0" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-cyber-dark to-transparent" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-cyber-dark to-transparent" />
+
+        {/* Mở đầu: tiêu đề phần + lớp tối phía sau, mờ dần khi máy quay bay vào trạm 1 (engine ghi opacity / transform). */}
+        <div ref={introRef} className="pointer-events-none absolute inset-0 z-10">
+          <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[70%] bg-gradient-to-b from-cyber-dark via-cyber-dark/80 to-transparent md:landscape:hidden" />
+          <div aria-hidden="true" className="absolute inset-y-0 left-0 hidden w-[62%] bg-gradient-to-r from-cyber-dark from-10% via-cyber-dark/80 via-45% to-transparent md:landscape:block" />
+          <div className="relative mx-auto flex h-full max-w-7xl items-start px-4 pt-24 sm:px-6 sm:pt-28 md:landscape:items-center md:landscape:pt-0 lg:px-8">
+            <div className="max-w-xl">
+              <span className="font-mono text-xs font-bold uppercase tracking-widest text-neon-pink-bright">Ưu điểm cạnh tranh vượt trội</span>
+              <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+                Thiết Kế Đột Phá,{" "}
+                <span className="bg-gradient-to-r from-neon-pink-bright to-neon-blue-bright bg-clip-text text-transparent">Hiệu Năng Vô Song</span>
+              </h2>
+              <p className="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
+                Dành cho cả người dùng phổ thông (mở điện thoại là dùng) và chuyên gia ánh sáng (cần can thiệp sâu các luồng tin DMX thế giới).
+              </p>
+              <ul className="mt-5 hidden flex-wrap gap-2 sm:flex">
+                {FEATURES.map((f, i) => (
+                  <li key={f.id} className="flex items-center gap-1.5 rounded-md border border-white/10 bg-slate-950/80 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wide text-slate-300">
+                    <span className={`font-bold ${TONE[f.tone].text}`}>0{i + 1}</span>
+                    {f.short}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </div>
 
-        {/* Features list grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="features-list-grid">
-          {features.map((feat, idx) => {
-            const isPink = feat.color === "pink";
+        {/* Chú thích từng trạm: điện thoại / màn dọc nằm dưới đáy (chừa góc phải dưới cho nút Zalo + lên đầu trang),
+            màn ngang từ md: bên trái giữa khung. */}
+        <div className="pointer-events-none absolute inset-0 z-10">
+          <div className="relative mx-auto h-full max-w-7xl px-4 sm:px-6 lg:px-8">
+            {FEATURES.map((f, i) => (
+              <div
+                key={f.id}
+                className="absolute bottom-24 left-4 right-[72px] sm:left-6 md:landscape:bottom-auto md:landscape:left-6 md:landscape:right-auto md:landscape:top-1/2 md:landscape:w-[23rem] md:landscape:-translate-y-1/2 lg:landscape:left-8"
+              >
+                <div
+                  ref={(el) => {
+                    capRefs.current[i] = el;
+                  }}
+                  style={{ opacity: 0, visibility: "hidden" }}
+                  className="mx-auto max-w-sm md:landscape:mx-0"
+                >
+                  <FeatureCaption f={f} i={i} />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="pointer-events-none absolute inset-x-0 bottom-6 z-10">
+          <div className="mx-auto flex max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div ref={hintRef} className="flex flex-col items-start gap-1 font-mono text-[11px] uppercase tracking-widest text-slate-400">
+              <span>Cuộn để đi qua 6 công nghệ</span>
+              <ChevronDown className="h-4 w-4 animate-bounce text-neon-blue-bright" />
+            </div>
+          </div>
+        </div>
+
+        {/* Thanh chọn trạm, ẩn khi tiêu đề còn hiện. Máy tính (màn ngang): cột bên phải. Điện thoại / màn dọc: hàng số dưới thanh menu. */}
+        <nav
+          aria-label="Chọn tính năng"
+          className="absolute inset-x-0 top-[76px] z-20 transition-opacity duration-500 group-data-[intro=1]/feat:pointer-events-none group-data-[intro=1]/feat:opacity-0 md:landscape:inset-x-auto md:landscape:right-6 md:landscape:top-1/2 md:landscape:-translate-y-1/2 lg:landscape:right-8"
+        >
+          <ol className="mx-auto flex w-max gap-1 rounded-full border border-white/10 bg-slate-950/85 p-1 md:landscape:flex-col md:landscape:gap-0.5 md:landscape:rounded-2xl md:landscape:p-1.5 md:landscape:backdrop-blur-md">
+            {FEATURES.map((f, i) => {
+              const on = i === step;
+              return (
+                <li key={f.id}>
+                  <button
+                    type="button"
+                    aria-current={on ? "step" : undefined}
+                    onClick={() => jump(i)}
+                    className={`flex cursor-pointer items-center gap-2 rounded-full px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors md:landscape:w-full md:landscape:rounded-xl md:landscape:px-3 md:landscape:py-2 ${
+                      on ? "bg-white/10 text-white" : "text-slate-500 hover:bg-white/5 hover:text-slate-200"
+                    }`}
+                  >
+                    <span className={`font-bold ${on ? TONE[f.tone].text : ""}`}>0{i + 1}</span>
+                    <span className={`${on ? "inline" : "hidden"} md:landscape:inline`}>{f.short}</span>
+                    <span aria-hidden="true" className={`hidden h-1.5 w-1.5 rounded-full md:landscape:ml-auto md:landscape:block ${on ? TONE[f.tone].dot : "bg-white/10"}`} />
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+        </nav>
+      </div>
+    </section>
+  );
+}
+
+function FeatureCaption({ f, i }: { f: Feature; i: number }) {
+  const tone = TONE[f.tone];
+  return (
+    <div className="rounded-2xl border border-white/10 bg-slate-950/85 p-4 shadow-2xl sm:p-5 md:backdrop-blur-md">
+      <div className="flex items-center gap-3">
+        <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border ${tone.box}`}>
+          <f.Icon className={`h-4 w-4 ${tone.text}`} />
+        </span>
+        <p className="font-mono text-[11px] uppercase tracking-widest text-slate-400">
+          <span className={`font-bold ${tone.text}`}>0{i + 1}</span>
+          <span className="text-slate-600"> / 0{N} · </span>
+          {f.kicker}
+        </p>
+      </div>
+      <h3 className="mt-3 font-display text-lg font-bold leading-snug text-white sm:text-2xl">{f.title}</h3>
+      <p className="mt-1.5 text-[13px] leading-relaxed text-slate-300 sm:text-sm">{f.body}</p>
+      {/* Điện thoại: bỏ hàng thẻ để chừa chỗ cho trạm 3D phía trên. */}
+      <ul className="mt-3 hidden flex-wrap gap-1.5 sm:flex">
+        {f.tags.map((tag) => (
+          <li key={tag} className="rounded-md border border-white/10 bg-slate-900 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide text-slate-200">
+            {tag}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/** Bản tĩnh (SSR, máy không chạy 3D, "giảm chuyển động"): lưới 6 thẻ, ảnh mỗi thẻ chụp từ đúng trạm trong cảnh 3D. */
+function StaticFeatures() {
+  return (
+    <section id="features" className="relative overflow-hidden border-t border-white/5 bg-[#080710]/50 py-[65px]">
+      <div className="pointer-events-none absolute left-1/4 top-1/3 -z-10 h-80 w-80 rounded-full bg-neon-blue-bright/5 blur-[100px]" />
+      <div className="pointer-events-none absolute bottom-1/3 right-1/4 -z-10 h-80 w-80 rounded-full bg-neon-pink-bright/5 blur-[100px]" />
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto mb-14 max-w-3xl text-center" id="features-header">
+          <span className="font-mono text-xs font-bold uppercase tracking-widest text-neon-pink-bright">Ưu điểm cạnh tranh vượt trội</span>
+          <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            Thiết Kế Đột Phá,{" "}
+            <span className="bg-gradient-to-r from-neon-pink-bright to-neon-blue-bright bg-clip-text text-transparent">Hiệu Năng Vô Song</span>
+          </h2>
+          <p className="mt-4 text-sm leading-relaxed text-slate-400 sm:text-base">
+            Dành cho cả người dùng phổ thông (mở điện thoại là dùng) và chuyên gia ánh sáng (cần can thiệp sâu các luồng tin DMX thế giới).
+          </p>
+        </div>
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3" id="features-list-grid">
+          {FEATURES.map((f, i) => {
+            const tone = TONE[f.tone];
             return (
-              <motion.div
-                key={feat.id}
+              <motion.article
+                key={f.id}
                 initial={{ opacity: 0, y: 15 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.4, delay: idx * 0.05 }}
-                className={`flex flex-col justify-between p-6 rounded-2xl bg-slate-950/40 backdrop-blur-md max-md:backdrop-blur-none max-md:bg-slate-950/60 border border-white/5 hover:bg-slate-950/80 transition-[background-color,border-color,box-shadow] duration-300 relative group overflow-hidden ${
-                  isPink
-                    ? "hover:border-neon-pink/40 hover:shadow-glow-pink/5"
-                    : "hover:border-neon-blue/40 hover:shadow-glow-blue/5"
-                }`}
-                id={`feature-item-${feat.id}`}
+                transition={{ duration: 0.4, delay: (i % 3) * 0.06 }}
+                id={`feature-item-${f.id}`}
+                className={`group relative overflow-hidden rounded-2xl border border-white/10 bg-slate-950/60 transition-colors duration-300 ${tone.hover}`}
               >
-                <div>
-                  {/* Decorative spotlight background glow */}
-                  <div className={`absolute top-0 right-0 w-24 h-24 rounded-full blur-2xl -z-10 transition-opacity duration-300 opacity-20 group-hover:opacity-40 ${
-                    isPink ? "bg-neon-pink" : "bg-neon-blue"
-                  }`} />
-
-                  <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-6 border transition-transform duration-300 group-hover:scale-105 ${
-                    isPink
-                      ? "bg-neon-pink/10 border-neon-pink/20"
-                      : "bg-neon-blue/10 border-neon-blue/20"
-                  }`}>
-                    {getIcon(feat.iconName, isPink ? "text-neon-pink-bright" : "text-neon-blue-bright")}
-                  </div>
-
-                  <h3 className="font-display font-medium text-base text-zinc-100 group-hover:text-white transition-colors duration-200 mb-3">
-                    {feat.title}
-                  </h3>
-
-                  <p className="font-sans font-light text-xs text-slate-400 leading-relaxed">
-                    {feat.description}
-                  </p>
+                <div className="relative aspect-[4/3] overflow-hidden bg-black">
+                  <img
+                    src={still(i)}
+                    alt={`Mô phỏng 3D: ${f.title}`}
+                    loading="lazy"
+                    decoding="async"
+                    width={800}
+                    height={600}
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-slate-950 to-transparent" />
+                  <span className="absolute left-4 top-4 flex items-center gap-2 rounded-full border border-white/10 bg-black/60 px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest text-slate-300">
+                    <span className={`font-bold ${tone.text}`}>0{i + 1}</span>
+                    {f.kicker}
+                  </span>
                 </div>
-
-                {/* Interactive Visual Simulation Panels */}
-                {feat.id === "wifi" && (
-                  <div className="mt-5 h-12 w-full bg-black/40 rounded-lg flex items-center justify-center relative overflow-hidden border border-white/5">
-                    <div className="flex items-center space-x-2 text-[9px] font-mono text-slate-400 relative z-10">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
-                      <span>AP MODE (HSL_WIFI_AP)</span>
-                      <div className="flex items-end gap-0.5 h-3 ml-1.5">
-                        <div className="w-1 h-1 bg-emerald-500" />
-                        <div className="w-1 h-1.5 bg-emerald-500 animate-pulse" />
-                        <div className="w-1 h-2.5 bg-emerald-500 animate-pulse [animation-delay:0.1s]" />
-                        <div className="w-1 h-3 bg-emerald-500/30" />
-                      </div>
-                    </div>
-                    <div className="absolute inset-0 flex items-center justify-center opacity-10 pointer-events-none">
-                      <div className="w-8 h-8 rounded-full border border-neon-blue animate-ping" />
-                      <div className="w-16 h-16 rounded-full border border-neon-blue/70 animate-ping [animation-delay:0.3s]" />
-                    </div>
+                <div className="p-5 pt-2">
+                  <div className="flex items-center gap-3">
+                    <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border ${tone.box}`}>
+                      <f.Icon className={`h-4 w-4 ${tone.text}`} />
+                    </span>
+                    <h3 className="font-display text-base font-semibold text-white">{f.title}</h3>
                   </div>
-                )}
-
-                {feat.id === "protocols" && (
-                  <div className="mt-5 h-12 w-full bg-black/40 rounded-lg flex items-center justify-around px-3 border border-white/5 font-mono text-[8px] text-slate-500 overflow-hidden">
-                    <span className="animate-pulse duration-1000 text-neon-pink-bright">ARGB HSL</span>
-                    <span className="text-slate-700">➔</span>
-                    <span className="animate-pulse duration-700 text-neon-blue-bright">xLights DDP</span>
-                    <span className="text-slate-700">➔</span>
-                    <span className="animate-pulse duration-500 text-purple-400">Art-Net</span>
-                  </div>
-                )}
-
-                {feat.id === "sync" && (
-                  <div className="mt-5 h-12 w-full bg-black/40 rounded-lg flex items-center justify-center gap-4 border border-white/5">
-                    <div className="flex items-center space-x-1 font-mono text-[8px] text-slate-500 mr-1">
-                      <span>SYNC GROUP</span>
-                    </div>
-                    <div className="flex space-x-2">
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#00e5ff] animate-pulse" style={{ boxShadow: "0 0 8px #00e5ff" }} />
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#00e5ff] animate-pulse" style={{ boxShadow: "0 0 8px #00e5ff", animationDelay: "0.15s" }} />
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#00e5ff] animate-pulse" style={{ boxShadow: "0 0 8px #00e5ff", animationDelay: "0.3s" }} />
-                    </div>
-                    <span className="text-[7px] font-mono text-emerald-400 border border-emerald-500/20 px-1 rounded">0ms delay</span>
-                  </div>
-                )}
-
-                {feat.id === "integration" && (
-                  <div className="mt-5 h-12 w-full bg-black/40 rounded-lg flex items-end justify-center gap-1.5 pb-2 px-3 border border-white/5">
-                    <span className="text-[8px] font-mono text-slate-500 mr-auto mb-1.5">AUDIO REACTIVE</span>
-                    {Array.from({ length: 8 }).map((_, i) => (
-                      <div
-                        key={i}
-                        className="w-1 bg-[#ff2d95] rounded-t-sm origin-bottom"
-                        style={{
-                          height: `${10 + (i % 3) * 6}px`,
-                          boxShadow: "0 0 4px #ff2d95",
-                          animation: `pulse 0.6s ease-in-out infinite alternate`,
-                          animationDelay: `${i * 0.08}s`,
-                        }}
-                      />
+                  <p className="mt-3 text-xs font-light leading-relaxed text-slate-400">{f.body}</p>
+                  <ul className="mt-3 flex flex-wrap gap-1.5">
+                    {f.tags.map((tag) => (
+                      <li key={tag} className="rounded-md border border-white/10 bg-slate-900 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide text-slate-300">
+                        {tag}
+                      </li>
                     ))}
-                  </div>
-                )}
-
-                {feat.id === "versatile" && (
-                  <div className="mt-5 h-12 w-full bg-black/40 rounded-lg flex items-center justify-around px-3 border border-white/5">
-                    <span className="text-[8px] font-mono text-slate-500">PRESETS:</span>
-                    <div className="flex gap-2">
-                      <span className="px-1.5 py-0.5 rounded bg-slate-900 border border-white/10 text-[8px] font-mono text-[#00e5ff]">STRIP</span>
-                      <span className="px-1.5 py-0.5 rounded bg-slate-900 border border-white/10 text-[8px] font-mono text-[#00e5ff]">MATRIX</span>
-                      <span className="px-1.5 py-0.5 rounded bg-slate-900 border border-[#00e5ff]/30 text-[8px] font-mono text-white bg-[#00e5ff]/10">POI WAND</span>
-                    </div>
-                  </div>
-                )}
-
-                {feat.id === "dashboard" && (
-                  <div className="mt-5 h-12 w-full bg-black/40 rounded-lg flex items-center justify-between px-3 border border-white/5 font-mono text-[8px]">
-                    <div className="flex items-center space-x-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                      <span className="text-slate-400">AMP LIMIT: 15A</span>
-                    </div>
-                    <div className="flex items-center space-x-2">
-                      <span className="text-slate-500">BRIGHT:</span>
-                      <div className="w-12 h-1.5 bg-slate-800 rounded-full relative">
-                        <div className="absolute top-0 left-0 h-full w-4/5 bg-neon-pink rounded-full animate-pulse" />
-                        <div className="absolute top-1/2 -translate-y-1/2 left-[80%] w-2.5 h-2.5 rounded-full bg-white border border-neon-pink shadow-md" />
-                      </div>
-                      <span className="text-white">80%</span>
-                    </div>
-                  </div>
-                )}
-              </motion.div>
+                  </ul>
+                </div>
+              </motion.article>
             );
           })}
         </div>

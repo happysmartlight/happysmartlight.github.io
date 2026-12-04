@@ -2,7 +2,7 @@
 <style>body{margin:0;background:#000;overflow:hidden}#stage{position:fixed;left:0;top:0}</style></head><body>
 <div id="stage"></div>
 <!--
-  Trang chỉ dùng lúc dev: chụp ảnh chờ (poster) của hero + POI + 4 hình phần Giới thiệu từ chính engine, ghi vào
+  Trang chỉ dùng lúc dev: chụp ảnh chờ (poster) của hero + POI + 4 hình phần Giới thiệu + phần Tính năng từ chính engine, ghi vào
   public/img/home; và ảnh sản phẩm dựng 3D của Matrix / POI (productShot.ts) vào public/img/products/<id>:
   await shootProducts()  (nên mở trang ở màn hình mật độ điểm ảnh 2× để ảnh được khử răng cưa).
   1) python scripts/scene3d-posters-save.py   (server nhận ảnh, chỉ nghe 127.0.0.1:8766)
@@ -17,6 +17,8 @@ import { createAboutEngine } from "/src/components/scene3d/aboutEngine.ts";
 import { createProductShot, SHOT_VIEWS } from "/src/components/scene3d/productShot.ts";
 import { createShowroomEngine } from "/src/components/scene3d/showroomEngine.ts";
 import { createEcoEngine } from "/src/components/scene3d/ecoEngine.ts";
+import { createFeaturesEngine } from "/src/components/scene3d/featuresEngine.ts";
+import { FEATURE_STOPS } from "/src/components/scene3d/featuresSteps.ts";
 const stage = document.getElementById("stage");
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 function box(w, h) {
@@ -85,6 +87,22 @@ window.shootEco = async (w, h, name, q = 0.8, t = 2600) => {
   const url = e.snapshot("image/png"); e.dispose();
   return save(url, w, h, name, q);
 };
+// Phần Tính năng: toàn cảnh mở đầu (ảnh chờ của khung dính: ngang 1600 × 900, dọc 750 × 1500) và mỗi trạm một ảnh
+// 4:3 không dời cảnh (thẻ của bản tĩnh, features-3d-1..6.webp).
+window.shootFeature = async (p, w, h, name, centered = false, q = 0.8, t = 2600) => {
+  const { section, host } = box(w, h);
+  const e = await new Promise((res, rej) => {
+    const en = createFeaturesEngine({ host, section, quality: "high", overlays: { intro: null, hint: null, caps: [] }, onStep: () => {}, onReady: () => res(en), onError: rej });
+  });
+  e.preview(p, centered); await wait(t);
+  const url = e.snapshot("image/png"); e.dispose();
+  return save(url, w, h, name, q);
+};
+window.shootFeatures = async () => {
+  const out = [await shootFeature(0, 1600, 900, "features-3d.webp"), await shootFeature(0, 750, 1500, "features-3d-m.webp")];
+  for (let i = 0; i < FEATURE_STOPS.length; i++) out.push(await shootFeature(FEATURE_STOPS[i], 800, 600, `features-3d-${i + 1}.webp`, true));
+  return out;
+};
 // Ảnh sản phẩm: mỗi góc một ảnh 1600 × 864 (khung thẻ / trang chi tiết), góc "hero" thêm ảnh chia sẻ 1200 × 648.
 window.shootProduct = async (product, view, w = 1600, h = 864, q = 0.86) => {
   const { host } = box(w, h);
@@ -112,6 +130,7 @@ window.shootAll = async () => [
   ...(await shootShowrooms()),
   await shootEco(1040, 1040, "eco-3d.webp"),
   await shootEco(600, 1040, "eco-3d-m.webp"),
+  ...(await shootFeatures()),
 ];
 window.shootShowrooms = async () => {
   const out = [];

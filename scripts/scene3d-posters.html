@@ -2,7 +2,8 @@
 <style>body{margin:0;background:#000;overflow:hidden}#stage{position:fixed;left:0;top:0}</style></head><body>
 <div id="stage"></div>
 <!--
-  Trang chỉ dùng lúc dev: chụp ảnh chờ (poster) của hero + POI từ chính engine, ghi vào public/img/home.
+  Trang chỉ dùng lúc dev: chụp ảnh chờ (poster) của hero + POI + 4 hình phần Giới thiệu từ chính engine, ghi vào
+  public/img/home.
   1) python scripts/scene3d-posters-save.py   (server nhận ảnh, chỉ nghe 127.0.0.1:8766)
   2) npm run dev, mở http://127.0.0.1:3000/scripts/scene3d-posters.html trong Chrome
   3) Console: await shootAll()
@@ -11,6 +12,7 @@
 <script type="module">
 import { createHeroEngine } from "/src/components/scene3d/heroEngine.ts";
 import { createPoiEngine } from "/src/components/scene3d/poiEngine.ts";
+import { createAboutEngine } from "/src/components/scene3d/aboutEngine.ts";
 const stage = document.getElementById("stage");
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 function box(w, h) {
@@ -48,12 +50,23 @@ window.shootPoi = async (w, h, name, q = 0.82, img = "logo", rpm = 170, t = 2500
   const url = e.snapshot("image/png"); e.dispose();
   return save(url, w, h, name, q);
 };
+// Phần Giới thiệu: mỗi hình một ảnh vuông (khung sân khấu dùng object-cover, tỉ lệ thay đổi theo màn hình).
+window.shootAbout = async (form, w = 960, h = 960, q = 0.8, t = 3200) => {
+  const { host } = box(w, h);
+  const e = await new Promise((res, rej) => {
+    const en = createAboutEngine({ host, quality: "high", interactive: false, form, onReady: () => res(en), onError: rej });
+  });
+  await wait(t);
+  const url = e.snapshot("image/png"); e.dispose();
+  return save(url, w, h, `about-3d-${form + 1}.webp`, q);
+};
 window.shootAll = async () => [
   await shootHero(1600, 900, "hero-3d.webp", 0.82),
   await shootHero(750, 1500, "hero-3d-mobile.webp", 0.8),
   // POI tĩnh: 200 vòng/phút để vệt kín cả vòng (người xem ảnh tĩnh không có thanh tốc độ).
   await shootPoi(1280, 720, "poi-light.webp", 0.82, "logo", 200),
   await shootPoi(720, 720, "poi-light-square.webp", 0.82, "logo", 200),
+  await shootAbout(0), await shootAbout(1), await shootAbout(2), await shootAbout(3),
 ];
 window.ready = true;
 </script></body></html>

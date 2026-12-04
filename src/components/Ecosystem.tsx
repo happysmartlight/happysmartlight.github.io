@@ -3,6 +3,11 @@ import { Laptop, Cpu, Layers, Radio, Network, SlidersHorizontal, Info } from "lu
 import { motion, AnimatePresence } from "motion/react";
 import { useInView } from "../hooks/perf";
 import { createFlow, type Flow } from "./ecosystemFlow";
+import { canRun3D, hasFinePointer, qualityTier } from "./scene3d/support";
+import type { EcoEngine, EcoSoftware } from "./scene3d/ecoEngine";
+
+/** Nhãn trên sơ đồ 3D: ẩn tới khi engine đặt vị trí lần đầu. */
+const LABEL = "absolute left-0 top-0 max-w-[46%] rounded-md border border-white/10 bg-black/65 px-2 py-1 leading-tight opacity-0 backdrop-blur-sm transition-opacity duration-500";
 
 interface SoftwareNode {
   id: string;
@@ -91,8 +96,81 @@ export default function Ecosystem() {
   const ch1Ref = useRef<HTMLDivElement>(null);
   const ch2Ref = useRef<HTMLDivElement>(null);
   const flowRef = useRef<Flow | null>(null);
+  const inViewRef = useRef(inView);
+  inViewRef.current = inView;
+
+  // Máy chạy được 3D: sơ đồ 3D (scene3d/ecoEngine.ts). Không thì (hoặc engine lỗi): sơ đồ 2D bên dưới.
+  const [mode, setMode] = useState<"static" | "3d">("static");
+  const [ready3d, setReady3d] = useState(false);
+  const hostRef = useRef<HTMLDivElement>(null);
+  const labelApp = useRef<HTMLDivElement>(null);
+  const labelRouter = useRef<HTMLDivElement>(null);
+  const labelCtrl = useRef<HTMLDivElement>(null);
+  const labelLeds = useRef<HTMLDivElement>(null);
+  const engineRef = useRef<EcoEngine | null>(null);
+  const softwareRef = useRef(selectedNodeId);
+  softwareRef.current = selectedNodeId;
 
   useEffect(() => {
+    if (canRun3D()) setMode("3d");
+  }, []);
+
+  useEffect(() => {
+    const host = hostRef.current;
+    if (mode !== "3d" || !host) return;
+    let cancelled = false;
+    let engine: EcoEngine | null = null;
+    const fail = () => {
+      if (cancelled) return;
+      engine?.dispose();
+      engine = null;
+      engineRef.current = null;
+      setReady3d(false);
+      setMode("static");
+    };
+    const start = () => {
+      import("./scene3d/ecoEngine")
+        .then(({ createEcoEngine }) => {
+          if (cancelled) return;
+          engine = createEcoEngine({
+            host,
+            quality: qualityTier(),
+            interactive: hasFinePointer(),
+            software: softwareRef.current as EcoSoftware,
+            labels: { app: labelApp.current, router: labelRouter.current, ctrl: labelCtrl.current, leds: labelLeds.current },
+            // Canvas hiện dần trong 0,8 s: giữ ảnh chờ phía dưới tới lúc đó.
+            onReady: () => window.setTimeout(() => !cancelled && setReady3d(true), 900),
+            onError: fail,
+          });
+          engineRef.current = engine;
+          if (import.meta.env.DEV) (window as unknown as { __hslEco?: EcoEngine }).__hslEco = engine;
+        })
+        .catch(fail);
+    };
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          io.disconnect();
+          start();
+        }
+      },
+      { rootMargin: "400px 0px" },
+    );
+    io.observe(host);
+    return () => {
+      cancelled = true;
+      io.disconnect();
+      engine?.dispose();
+      engineRef.current = null;
+    };
+  }, [mode]);
+
+  useEffect(() => {
+    engineRef.current?.setSoftware(selectedNodeId as EcoSoftware);
+  }, [selectedNodeId]);
+
+  useEffect(() => {
+    if (mode !== "static") return;
     const canvas = flowCanvasRef.current;
     const container = schematicRef.current;
     const nodes = [appNodeRef, routerIconRef, routerNodeRef, ctrlIconRef, ctrlNodeRef, ledsRef, ch1Ref, ch2Ref].map((r) => r.current);
@@ -107,12 +185,14 @@ export default function Ecosystem() {
       still: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false,
     });
     flowRef.current = flow;
+    flow.setRunning(inViewRef.current);
     return () => {
       flow.dispose();
       flowRef.current = null;
     };
-    // Tạo một lần; đổi phần mềm đi qua setTheme bên dưới.
-  }, []);
+    // Tạo khi vào chế độ tĩnh; đổi phần mềm đi qua setTheme bên dưới.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mode]);
 
   useEffect(() => {
     flowRef.current?.setTheme(selectedNode.particleColor, selectedNode.flowDirection);
@@ -279,6 +359,37 @@ export default function Ecosystem() {
 
               {/* Centered Vertical Canvas */}
               <div ref={schematicRef} className="relative w-full h-[520px] bg-black/50 border border-white/5 rounded-2xl p-6 flex flex-col justify-between items-center overflow-hidden" id="schematic-canvas">
+                {mode === "3d" ? (
+                  <>
+                    {!ready3d && (
+                      <picture>
+                        <source media="(max-width: 639px)" srcSet="/img/home/eco-3d-m.webp" />
+                        <img src="/img/home/eco-3d.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+                      </picture>
+                    )}
+                    <div ref={hostRef} aria-hidden="true" className="pointer-events-none absolute inset-0" />
+                    {/* Nhãn bám theo vật thể 3D (engine đặt vị trí mỗi khung). */}
+                    <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden font-mono uppercase">
+                      <div ref={labelApp} className={`${LABEL} text-center`}>
+                        <span className="block text-[10px] font-bold tracking-wider text-white">{selectedNode.name}</span>
+                        <span className="block text-[8px] text-slate-400">Ứng dụng phát dữ liệu</span>
+                      </div>
+                      <div ref={labelRouter} className={LABEL}>
+                        <span className="block text-[9px] font-bold text-slate-200">Wi-Fi Router 2.4GHz</span>
+                        <span className="block text-[8px] text-emerald-400">Truyền tải UDP / HTTP</span>
+                      </div>
+                      <div ref={labelCtrl} className={LABEL}>
+                        <span className="block text-[9px] font-bold tracking-wider text-neon-blue-bright">Happy Smart Light 4X</span>
+                        <span className="block text-[8px] text-yellow-500">Level Shifter 3.3V → 5V</span>
+                      </div>
+                      <div ref={labelLeds} className={`${LABEL} text-center`}>
+                        <span className="block text-[9px] font-bold text-pink-400">4 cổng LED · P15 – P18</span>
+                        <span className="block text-[8px] text-slate-400">Đồng bộ hiệu ứng dải LED ARGB</span>
+                      </div>
+                    </div>
+                  </>
+                ) : (
+                  <>
                 {/* Dây nối + dòng hạt sáng + LED sáng (canvas 2D vẽ đè lên các nút, không nhận chuột). */}
                 <canvas ref={flowCanvasRef} aria-hidden="true" className="pointer-events-none absolute inset-0 z-20 h-full w-full" />
 
@@ -350,6 +461,8 @@ export default function Ecosystem() {
                     Đồng bộ hiệu ứng dải LED ARGB siêu tốc
                   </span>
                 </div>
+                  </>
+                )}
               </div>
 
               {/* Protocol summary footer bar with level description */}

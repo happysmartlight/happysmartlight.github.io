@@ -203,6 +203,12 @@ export default function ProductDetailsPage({ productId, onBack, onQuoteRequested
       description: "Không đơn giản là hiển thị dải màu chạy đuổi, Happy Smart LED Matrix Driver Pro tương đương một card máy tính mini hóa, hỗ trợ lập sơ đồ tọa độ và điều khiển trực tiếp các tấm Panel LED (LED Cabin) ghép nối để tạo thành những bức tường LED đa sắc khổng lồ chất lượng cao, đồng bộ mạnh mẽ và mượt mà.",
       badge: "Ông Vua Panel LED",
       glowColor: "blue",
+      // Ảnh dựng 3D (mô hình màn ma trận LED 64 × 32 của trang chủ, scene3d/productModels.ts).
+      images: [
+        "/img/products/matrix/matrix-3d-hero.webp",
+        "/img/products/matrix/matrix-3d-front.webp",
+        "/img/products/matrix/matrix-3d-side.webp"
+      ],
       heroSpecs: [
         { label: "Vi xử lý", value: "ESP32-S3 High-Speed 32-bit MCU với 8MB PSRAM" },
         { label: "Loại LED hỗ trợ", value: "Điều khiển Panel LED ma trận (LED Cabin) ghép chuỗi" },
@@ -380,6 +386,13 @@ export default function ProductDetailsPage({ productId, onBack, onQuoteRequested
       description: "Dành riêng cho nghệ sĩ xiếc ảo thuật, kịch nghệ, múa lửa ảo ảnh POV (Persistance of Vision). Gậy POI của chúng tôi được đóng gọn trong vỏ ống polycarbonate chống nứt vỡ chịu lực quăng quật va đập đập cực cao. Nghệ nhân quay bằng tay và chỉnh tốc độ (RPM) cho từng ảnh bằng app POI HSL Studio để logo, hình ảnh hiện rõ giữa không trung.",
       badge: "Nghệ Thuật Độc Bản",
       glowColor: "pink",
+      // Ảnh dựng 3D từ thanh Super LED APA102 thật (GLB của trình xem 3D, bản mạch đen), LED đang sáng.
+      images: [
+        "/img/products/poi/poi-3d-hero.webp",
+        "/img/products/poi/poi-3d-pads.webp",
+        "/img/products/poi/poi-3d-back.webp"
+      ],
+      model3d: "thanh-led-apa102",
       heroSpecs: [
         { label: "Mật độ bóng LED", value: "Super LED APA102 siêu dày đặc (tần số quét PWM tới 4.7KHz)" },
         { label: "Tốc độ quay", value: "Nghệ nhân quay tay, chỉnh RPM cho từng ảnh bằng POI HSL Studio" },

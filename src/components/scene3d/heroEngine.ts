@@ -19,7 +19,6 @@ import {
   Matrix4,
   Mesh,
   MeshBasicMaterial,
-  MeshPhysicalMaterial,
   MeshStandardMaterial,
   PerspectiveCamera,
   QuadraticBezierCurve3,
@@ -30,15 +29,13 @@ import {
   SpriteMaterial,
   TubeGeometry,
   Vector3,
-  type BufferGeometry,
   type Material,
   type Object3D,
   type Texture,
 } from "three";
-import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import type { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
 import { BOARDS, type BoardConfig } from "../board3d/boards";
+import { boardMaterials, disposeBoards, loadBoards, type Owned } from "./boardModel";
 import { BLUE, PINK, PURPLE, WHITE, buildEnvironment, clamp, dotTexture, dust, haloPoints, lerp, makeBloom, makeRenderer, palette, ringTexture, smooth } from "./common";
 import type { Quality } from "./support";
 
@@ -207,8 +204,7 @@ export function createHeroEngine(opts: HeroEngineOptions): HeroEngine {
   scene.add(sky);
 
   // ---- Bo mạch: cùng GLB và cách đổi vật liệu như board3d/engine.ts ----
-  const owned: { geometries: BufferGeometry[]; materials: Material[] } = { geometries: [], materials: [] };
-  const boardRoots: Object3D[] = [];
+  const owned: Owned = { geometries: [], materials: [] };
   let disposed = false;
   let failed = false;
   let boardReady = false;
@@ -219,12 +215,8 @@ export function createHeroEngine(opts: HeroEngineOptions): HeroEngine {
     opts.onError(error);
   };
 
-  // Cả hai bo phủ hàn trắng, pad mạ vàng (giống bo thật): dùng chung vật liệu.
-  const pad = new MeshStandardMaterial({ color: "#f3cf74", metalness: 0.7, roughness: 0.42 });
-  const mask = new MeshPhysicalMaterial({ color: "#f4f3ee", roughness: 0.42, clearcoat: 0.35, clearcoatRoughness: 0.4 });
-  const silk = new MeshStandardMaterial({ color: "#0b0b0d", roughness: 0.7, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
-  const substrate = new MeshStandardMaterial({ color: "#e9e6da", roughness: 0.8 });
-  owned.materials.push(pad, mask, silk, substrate);
+  // Cả hai bo phủ hàn trắng, pad mạ vàng (giống bo thật): dùng chung vật liệu (boardModel.ts).
+  const mats = boardMaterials(owned);
 
   // Mỗi bo một nhóm đặt sẵn vị trí; dải LED của bo dựng trong toạ độ của nhóm đó.
   const groups = UNITS.map((u) => {
@@ -236,83 +228,19 @@ export function createHeroEngine(opts: HeroEngineOptions): HeroEngine {
     return g;
   });
 
-  const loader = new GLTFLoader();
-  loader.setMeshoptDecoder(MeshoptDecoder);
-  let pending = UNITS.length;
-  UNITS.forEach((u, i) =>
-    loader.load(
-      u.board.src,
-      (gltf) => {
-        if (disposed || failed) return;
-        try {
-          buildBoard(gltf.scene, u.board, groups[i]);
-        } catch (error) {
-          fail(error);
-          return;
-        }
-        if (--pending > 0) return;
-        boardReady = true;
-        bootT = clock;
-        canvas.style.opacity = "1";
-        opts.onReady();
-      },
-      undefined,
-      fail,
-    ),
+  const boardRoots = loadBoards(
+    UNITS.map((u, i) => ({ board: u.board, parent: groups[i] })),
+    mats,
+    owned,
+    () => !disposed && !failed,
+    () => {
+      boardReady = true;
+      bootT = clock;
+      canvas.style.opacity = "1";
+      opts.onReady();
+    },
+    fail,
   );
-
-  function buildBoard(root: Object3D, board: BoardConfig, parent: Group) {
-    const ledColor = board.powerLedColor ?? "#22ff66";
-    const ledOn = new MeshStandardMaterial({ color: ledColor, emissive: ledColor, emissiveIntensity: 5, roughness: 0.4 });
-    owned.materials.push(ledOn);
-    const old = new Set<Material>();
-    const hsl = { h: 0, s: 0, l: 0 };
-    const comp = (name: string, src: MeshStandardMaterial) => {
-      const color = src.color ? src.color.clone() : new Color("#888888");
-      color.getHSL(hsl);
-      if (name === board.powerLed && hsl.h > 0.25 && hsl.h < 0.45) return ledOn;
-      const m = new MeshStandardMaterial({ color, roughness: 0.55, metalness: 0.05 });
-      owned.materials.push(m);
-      if (name === "U4" && hsl.l > 0.95) {
-        m.color.set("#b9bdc4");
-        m.metalness = 1;
-        m.roughness = 0.36;
-      } else if (!/^C\d+$/.test(name) && hsl.s > 0.35 && hsl.h > 0.08 && hsl.h < 0.14 && hsl.l > 0.3) {
-        m.metalness = 1;
-        m.roughness = 0.3;
-      } else if (hsl.s < 0.25 && hsl.l > 0.45) {
-        m.metalness = 0.95;
-        m.roughness = 0.34;
-      } else if (hsl.l < 0.12) m.roughness = 0.6;
-      return m;
-    };
-    const outer = new Group();
-    outer.scale.setScalar(100);
-    const inner = new Group();
-    inner.position.set(-board.center[0], -board.center[1], -board.center[2]);
-    inner.add(root);
-    outer.add(inner);
-    parent.add(outer);
-    boardRoots.push(outer);
-    const container = root.getObjectByName("SUBSTRATE")?.parent ?? root;
-    for (const obj of container.children) {
-      const name = obj.name;
-      obj.traverse((o) => {
-        const mesh = o as Mesh;
-        if (!mesh.isMesh) return;
-        (Array.isArray(mesh.material) ? mesh.material : [mesh.material]).forEach((m) => old.add(m));
-        owned.geometries.push(mesh.geometry);
-        if (name.startsWith("CU_")) mesh.material = pad;
-        else if (name.startsWith("MASK")) mesh.material = mask;
-        else if (name.startsWith("SILK")) {
-          mesh.material = silk;
-          mesh.renderOrder = 1;
-        } else if (name === "SUBSTRATE") mesh.material = substrate;
-        else mesh.material = comp(name, mesh.material as MeshStandardMaterial);
-      });
-    }
-    old.forEach((m) => m.dispose());
-  }
 
   // ---- Dải LED + dây nối cổng (4 dải của 4X, 2 dải của 2X PRO) ----
   const spacing = quality === "high" ? 0.25 : 0.33;
@@ -672,11 +600,7 @@ export function createHeroEngine(opts: HeroEngineOptions): HeroEngine {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("pointermove", onPointer);
       composer?.dispose();
-      for (const root of boardRoots)
-        root.traverse((o) => {
-          const mesh = o as Mesh;
-          if (mesh.isMesh) mesh.geometry.dispose();
-        });
+      disposeBoards(boardRoots);
       owned.geometries.forEach((g) => g.dispose());
       owned.materials.forEach((m) => m.dispose());
       grid.geometry.dispose();

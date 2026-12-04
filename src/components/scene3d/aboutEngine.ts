@@ -3,7 +3,6 @@
 // (Hệ sinh thái mở), ma trận LED 128 × 64 chạy hiệu ứng (Sáng tạo), khiên tổ ong + vòng bảo vệ (Bền bỉ).
 // Đổi thẻ thì cùng 8.192 điểm đó bay sang hình mới. Chỉ nạp qua import() động trong About.tsx.
 import {
-  AdditiveBlending,
   BufferAttribute,
   BufferGeometry,
   Color,
@@ -14,13 +13,12 @@ import {
   PerspectiveCamera,
   Points,
   Scene,
-  ShaderMaterial,
   Spherical,
   Vector3,
   type Material,
 } from "three";
 import type { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
-import { BLUE, PINK, PURPLE, WHITE, clamp, dotTexture, dust, lerp, makeBloom, makeRenderer, palette, smooth } from "./common";
+import { BLUE, PINK, PURPLE, WHITE, clamp, dotTexture, dust, ledPointsMaterial, lerp, makeBloom, makeRenderer, palette, setLedScale, smooth } from "./common";
 import type { Quality } from "./support";
 
 /** Số điểm sáng của cảnh: 128 × 64 = 8.192 = số LED tối đa của một mạch HSL 4X (4 cổng × 2.048). */
@@ -678,31 +676,6 @@ function shieldForm(): Form {
 
 // ---------------------------------------------------------------------------------------------------------------
 
-const VERT = /* glsl */ `
-attribute vec3 aColor;
-attribute float size;
-uniform float uScale;
-varying vec3 vColor;
-void main() {
-  vColor = aColor;
-  vec4 mv = modelViewMatrix * vec4(position, 1.0);
-  gl_PointSize = max(1.5, size * uScale / -mv.z);
-  gl_Position = projectionMatrix * mv;
-}`;
-// Lõi tròn sáng + quầng mờ (quầng to hơn khi không có bloom). Cộng màu (additive) nên không cần sắp xếp.
-const FRAG = /* glsl */ `
-uniform float uGlow;
-varying vec3 vColor;
-void main() {
-  vec2 p = gl_PointCoord * 2.0 - 1.0;
-  float d = dot(p, p);
-  if (d > 1.0) discard;
-  float core = 1.0 - smoothstep(0.06, 0.26, d);
-  float glow = (1.0 - d) * (1.0 - d) * uGlow;
-  gl_FragColor = vec4(vColor * (core + glow), 1.0);
-  #include <colorspace_fragment>
-}`;
-
 export function createAboutEngine(opts: AboutEngineOptions): AboutEngine {
   const { host } = opts;
   let quality = opts.quality;
@@ -748,15 +721,7 @@ export function createAboutEngine(opts: AboutEngineOptions): AboutEngine {
   geo.setAttribute("position", posAttr);
   geo.setAttribute("aColor", colAttr);
   geo.setAttribute("size", sizeAttr);
-  const mat = new ShaderMaterial({
-    vertexShader: VERT,
-    fragmentShader: FRAG,
-    uniforms: { uScale: { value: 1 }, uGlow: { value: 0.2 } },
-    transparent: true,
-    depthWrite: false,
-    blending: AdditiveBlending,
-    toneMapped: false,
-  });
+  const mat = ledPointsMaterial();
   const points = new Points(geo, mat);
   points.frustumCulled = false;
   scene.add(points);
@@ -824,10 +789,9 @@ export function createAboutEngine(opts: AboutEngineOptions): AboutEngine {
     composer?.setSize(W, H);
     camera.aspect = W / H;
     camera.updateProjectionMatrix();
-    mat.uniforms.uScale.value = (H * renderer.getPixelRatio()) / (2 * Math.tan(((camera.fov / 2) * Math.PI) / 180));
     // Khung nhỏ (điện thoại) thì điểm to hơn một chút cho khỏi lấm tấm; không bloom thì quầng rộng hơn.
+    setLedScale(mat, renderer, camera, H, composer ? 0.18 : 0.3);
     sizeK = clamp(620 / Math.max(W, H), 1, 1.45) * (composer ? 1 : 1.1);
-    mat.uniforms.uGlow.value = composer ? 0.18 : 0.3;
     if (morphT < 0) applySizes();
   }
   const ro = new ResizeObserver(resize);

@@ -3,7 +3,8 @@
 <div id="stage"></div>
 <!--
   Trang chỉ dùng lúc dev: chụp ảnh chờ (poster) của hero + POI + 4 hình phần Giới thiệu từ chính engine, ghi vào
-  public/img/home.
+  public/img/home; và ảnh sản phẩm dựng 3D của Matrix / POI (productShot.ts) vào public/img/products/<id>:
+  await shootProducts()  (nên mở trang ở màn hình mật độ điểm ảnh 2× để ảnh được khử răng cưa).
   1) python scripts/scene3d-posters-save.py   (server nhận ảnh, chỉ nghe 127.0.0.1:8766)
   2) npm run dev, mở http://127.0.0.1:3000/scripts/scene3d-posters.html trong Chrome
   3) Console: await shootAll()
@@ -13,6 +14,9 @@
 import { createHeroEngine } from "/src/components/scene3d/heroEngine.ts";
 import { createPoiEngine } from "/src/components/scene3d/poiEngine.ts";
 import { createAboutEngine } from "/src/components/scene3d/aboutEngine.ts";
+import { createProductShot, SHOT_VIEWS } from "/src/components/scene3d/productShot.ts";
+import { createShowroomEngine } from "/src/components/scene3d/showroomEngine.ts";
+import { createEcoEngine } from "/src/components/scene3d/ecoEngine.ts";
 const stage = document.getElementById("stage");
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 function box(w, h) {
@@ -24,11 +28,12 @@ function box(w, h) {
   section.appendChild(host); stage.appendChild(section);
   return { section, host };
 }
-async function save(dataUrl, w, h, name, q) {
+async function save(dataUrl, w, h, name, q, type = "image/webp") {
   const img = new Image(); img.src = dataUrl; await img.decode();
   const c = document.createElement("canvas"); c.width = w; c.height = h;
-  c.getContext("2d").drawImage(img, 0, 0, w, h);
-  const out = c.toDataURL("image/webp", q);
+  const x = c.getContext("2d"); x.imageSmoothingQuality = "high";
+  x.drawImage(img, 0, 0, w, h);
+  const out = c.toDataURL(type, q);
   const r = await fetch("http://127.0.0.1:8766/" + name, { method: "POST", headers: { "Content-Type": "text/plain" }, body: out });
   return name + ": " + (await r.text()) + " bytes";
 }
@@ -60,6 +65,43 @@ window.shootAbout = async (form, w = 960, h = 960, q = 0.8, t = 3200) => {
   const url = e.snapshot("image/png"); e.dispose();
   return save(url, w, h, `about-3d-${form + 1}.webp`, q);
 };
+// Phòng trưng bày (phần Sản phẩm): mỗi bệ một ảnh 21:9 (máy tính) + 4:3 (điện thoại, tên đuôi -m).
+window.shootShowroom = async (index, w = 1680, h = 720, mobile = false, q = 0.8, t = 2600) => {
+  const { host } = box(w, h);
+  const e = await new Promise((res, rej) => {
+    const en = createShowroomEngine({ host, quality: "high", interactive: false, index, onReady: () => res(en), onError: rej });
+  });
+  await wait(t);
+  const url = e.snapshot("image/png"); e.dispose();
+  return save(url, w, h, `showroom-3d-${index + 1}${mobile ? "-m" : ""}.webp`, q);
+};
+// Sơ đồ 3D phần Hệ sinh thái (phần mềm mặc định xLights): khung vuông (máy tính) + khung dọc (điện thoại).
+window.shootEco = async (w, h, name, q = 0.8, t = 2600) => {
+  const { host } = box(w, h);
+  const e = await new Promise((res, rej) => {
+    const en = createEcoEngine({ host, quality: "high", interactive: false, software: "xlights", labels: {}, onReady: () => res(en), onError: rej });
+  });
+  await wait(t);
+  const url = e.snapshot("image/png"); e.dispose();
+  return save(url, w, h, name, q);
+};
+// Ảnh sản phẩm: mỗi góc một ảnh 1600 × 864 (khung thẻ / trang chi tiết), góc "hero" thêm ảnh chia sẻ 1200 × 648.
+window.shootProduct = async (product, view, w = 1600, h = 864, q = 0.86) => {
+  const { host } = box(w, h);
+  const e = await new Promise((res, rej) => {
+    const en = createProductShot({ host, product, onReady: () => res(en), onError: rej });
+  });
+  await wait(300);
+  const url = e.snapshot(view, "image/png"); e.dispose();
+  const out = [await save(url, w, h, `products/${product}/${product}-3d-${view}.webp`, q)];
+  if (view === "hero") out.push(await save(url, 1200, 648, `products/${product}/${product}-og.jpg`, 0.88, "image/jpeg"));
+  return out;
+};
+window.shootProducts = async () => {
+  const out = [];
+  for (const p of Object.keys(SHOT_VIEWS)) for (const v of Object.keys(SHOT_VIEWS[p])) out.push(...(await shootProduct(p, v)));
+  return out;
+};
 window.shootAll = async () => [
   await shootHero(1600, 900, "hero-3d.webp", 0.82),
   await shootHero(750, 1500, "hero-3d-mobile.webp", 0.8),
@@ -67,6 +109,14 @@ window.shootAll = async () => [
   await shootPoi(1280, 720, "poi-light.webp", 0.82, "logo", 200),
   await shootPoi(720, 720, "poi-light-square.webp", 0.82, "logo", 200),
   await shootAbout(0), await shootAbout(1), await shootAbout(2), await shootAbout(3),
+  ...(await shootShowrooms()),
+  await shootEco(1040, 1040, "eco-3d.webp"),
+  await shootEco(600, 1040, "eco-3d-m.webp"),
 ];
+window.shootShowrooms = async () => {
+  const out = [];
+  for (let i = 0; i < 4; i++) out.push(await shootShowroom(i), await shootShowroom(i, 960, 720, true));
+  return out;
+};
 window.ready = true;
 </script></body></html>

@@ -19,7 +19,7 @@ const PRODUCT_META: Record<string, { title: string; description: string; image: 
   matrix: {
     title: "LED Matrix Driver Pro — Điều Khiển Ma Trận LED | HSL",
     description: "Matrix Driver Pro — bộ điều khiển ma trận LED chuyên nghiệp của Happy Smart Light cho màn hình LED, mặt dựng và hiệu ứng pixel quy mô lớn.",
-    image: "/img/led-props/matrix4.jpg",
+    image: "/img/products/matrix/matrix-og.jpg",
     name: "Happy Smart LED Matrix Driver Pro",
     priceVnd: null,
   },
@@ -33,7 +33,7 @@ const PRODUCT_META: Record<string, { title: string; description: string; image: 
   poi: {
     title: "Happy POI Performance Wand — Gậy LED Biểu Diễn | HSL",
     description: "Happy POI Performance Wand — gậy múa LED biểu diễn POV, Super LED APA102 tần số cao, pin sạc bền, đồng bộ không dây — dành cho nghệ sĩ trình diễn POI chuyên nghiệp.",
-    image: "/img/poi-tools/visual-poi/full-poi.jpg",
+    image: "/img/products/poi/poi-og.jpg",
     name: "Happy POI Performance Wand (Gậy LED Biểu Diễn)",
     priceVnd: null,
   },

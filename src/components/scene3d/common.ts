@@ -10,12 +10,15 @@ import {
   DoubleSide,
   Mesh,
   MeshBasicMaterial,
+  DynamicDrawUsage,
   PlaneGeometry,
   PMREMGenerator,
+  PerspectiveCamera,
   Points,
   PointsMaterial,
   SRGBColorSpace,
   Scene,
+  ShaderMaterial,
   Vector2,
   WebGLRenderer,
   type Camera,
@@ -152,4 +155,81 @@ export function palette(x: number, out: Color): Color {
   const f = x * (STOPS.length - 1);
   const i = Math.floor(f);
   return out.copy(STOPS[i]).lerp(STOPS[i + 1], f - i);
+}
+
+// ---- Điểm LED (shader riêng): lõi tròn sáng + quầng mờ, kích thước theo đơn vị cảnh, cộng màu (additive) ----
+const LED_VERT = /* glsl */ `
+attribute vec3 aColor;
+attribute float size;
+uniform float uScale;
+varying vec3 vColor;
+void main() {
+  vColor = aColor;
+  vec4 mv = modelViewMatrix * vec4(position, 1.0);
+  gl_PointSize = max(1.5, size * uScale / -mv.z);
+  gl_Position = projectionMatrix * mv;
+}`;
+const LED_FRAG = /* glsl */ `
+uniform float uGlow;
+varying vec3 vColor;
+void main() {
+  vec2 p = gl_PointCoord * 2.0 - 1.0;
+  float d = dot(p, p);
+  if (d > 1.0) discard;
+  float core = 1.0 - smoothstep(0.06, 0.26, d);
+  float glow = (1.0 - d) * (1.0 - d) * uGlow;
+  gl_FragColor = vec4(vColor * (core + glow), 1.0);
+  #include <colorspace_fragment>
+}`;
+
+/** Vật liệu cho mọi lớp điểm LED của một cảnh. Gọi setLedScale mỗi khi đổi cỡ khung. */
+export function ledPointsMaterial(): ShaderMaterial {
+  return new ShaderMaterial({
+    vertexShader: LED_VERT,
+    fragmentShader: LED_FRAG,
+    uniforms: { uScale: { value: 1 }, uGlow: { value: 0.2 } },
+    transparent: true,
+    depthWrite: false,
+    blending: AdditiveBlending,
+    toneMapped: false,
+  });
+}
+
+/** Cỡ điểm theo chiều cao khung (px thật) và góc nhìn; glow = độ rộng quầng (to hơn khi không có bloom). */
+export function setLedScale(mat: ShaderMaterial, renderer: WebGLRenderer, camera: PerspectiveCamera, cssHeight: number, glow: number) {
+  mat.uniforms.uScale.value = (cssHeight * renderer.getPixelRatio()) / (2 * Math.tan(((camera.fov / 2) * Math.PI) / 180));
+  mat.uniforms.uGlow.value = glow;
+}
+
+export interface LedLayer {
+  points: Points;
+  pos: Float32Array;
+  col: Float32Array;
+  size: Float32Array;
+  /** Đánh dấu cần gửi lại lên GPU (gọi sau khi ghi pos / col / size). */
+  flush(pos?: boolean, col?: boolean, size?: boolean): void;
+}
+
+/** Một lớp n điểm LED (vị trí trong toạ độ của nhóm chứa nó). */
+export function ledLayer(n: number, mat: ShaderMaterial): LedLayer {
+  const g = new BufferGeometry();
+  const pa = new BufferAttribute(new Float32Array(n * 3), 3).setUsage(DynamicDrawUsage);
+  const ca = new BufferAttribute(new Float32Array(n * 3), 3).setUsage(DynamicDrawUsage);
+  const sa = new BufferAttribute(new Float32Array(n), 1).setUsage(DynamicDrawUsage);
+  g.setAttribute("position", pa);
+  g.setAttribute("aColor", ca);
+  g.setAttribute("size", sa);
+  const points = new Points(g, mat);
+  points.frustumCulled = false;
+  return {
+    points,
+    pos: pa.array as Float32Array,
+    col: ca.array as Float32Array,
+    size: sa.array as Float32Array,
+    flush(p = false, c = true, z = false) {
+      if (p) pa.needsUpdate = true;
+      if (c) ca.needsUpdate = true;
+      if (z) sa.needsUpdate = true;
+    },
+  };
 }

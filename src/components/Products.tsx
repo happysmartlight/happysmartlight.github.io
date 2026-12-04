@@ -5,6 +5,7 @@ import { Product } from "../types";
 import { discountPercent } from "../price";
 import ProductMedia from "./ProductMedia";
 import { PRODUCTS_WITH_3D } from "./board3d/products3d";
+import ProductShowroom from "./ProductShowroom";
 
 interface ProductsProps {
   onQuoteRequested: (productName: string) => void;
@@ -17,8 +18,8 @@ interface ProductsProps {
 const MEDIA: Record<string, { src: string; alt: string; focus?: string }> = {
   "hsl2x-pro": { src: "/img/products/hsl2x-pro/hsl2x-3d-hero.webp", alt: "Bo mạch HSL 2X PRO, ảnh dựng 3D từ file thiết kế" },
   hsl4x: { src: "/img/products/hsl4x/hsl4x-3d-hero.webp", alt: "Bo mạch HSL 4X, ảnh dựng 3D từ file thiết kế" },
-  matrix: { src: "/img/led-props/matrix4.jpg", alt: "Màn hình ma trận LED hiển thị hình pixel", focus: "50% 58%" },
-  poi: { src: "/img/poi-tools/visual-poi/full-poi.jpg", alt: "Thanh LED của gậy POI" },
+  matrix: { src: "/img/products/matrix/matrix-3d-hero.webp", alt: "Màn hình ma trận LED 64 × 32 hiển thị phổ nhạc, hình pixel và chữ chạy, ảnh dựng 3D" },
+  poi: { src: "/img/products/poi/poi-3d-hero.webp", alt: "Thanh Super LED APA102 hai mặt của gậy POI đang sáng, ảnh dựng 3D từ file thiết kế" },
 };
 
 export default function Products({ onQuoteRequested, onViewProductDetails, onView3D }: ProductsProps) {
@@ -170,7 +171,7 @@ export default function Products({ onQuoteRequested, onViewProductDetails, onVie
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16" id="products-heading">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10" id="products-heading">
           <div className="max-w-2xl">
             <span className="font-mono text-xs text-[#00f0ff] uppercase tracking-widest font-bold">
               THIẾT BỊ ĐIỀU KHIỂN CHUYÊN DỤNG
@@ -186,6 +187,9 @@ export default function Products({ onQuoteRequested, onViewProductDetails, onVie
             </p>
           </div>
         </div>
+
+        {/* Phòng trưng bày 3D: bàn xoay 4 bệ, cùng thứ tự với lưới thẻ bên dưới. */}
+        <ProductShowroom onViewProductDetails={onViewProductDetails} />
 
         {/* Products Grid */}
         <div className="grid lg:grid-cols-2 gap-8" id="products-grid">

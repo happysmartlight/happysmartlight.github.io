@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ChevronDown, Eye, Flame, Music, Rotate3d, Sparkles, Waves, Zap } from "lucide-react";
 import { canRun3D, qualityTier } from "./scene3d/support";
+import { useLazyEngine } from "./scene3d/useLazyEngine";
 import type { HeroEffect, HeroEngine } from "./scene3d/heroEngine";
 
 interface HeroProps {
@@ -44,40 +45,40 @@ export default function Hero({ onNavigate }: HeroProps) {
     if (canRun3D()) setMode("3d");
   }, []);
 
-  useEffect(() => {
-    if (mode !== "3d") return;
-    let cancelled = false;
-    let engine: HeroEngine | null = null;
-    const fail = () => {
-      if (cancelled) return;
-      engine?.dispose();
-      engine = null;
-      engineRef.current = null;
-      setReady(false);
-      setMode("static");
-    };
-    import("./scene3d/heroEngine")
-      .then(({ createHeroEngine }) => {
-        if (cancelled || !canvasHostRef.current || !sectionRef.current) return;
-        engine = createHeroEngine({
-          host: canvasHostRef.current,
-          section: sectionRef.current,
-          quality: qualityTier(),
-          overlays: { copy: copyRef.current, cap1: cap1Ref.current, cap2: cap2Ref.current, cap3: cap3Ref.current, cap4: cap4Ref.current, hint: hintRef.current },
-          onReady: () => !cancelled && setReady(true),
-          onError: fail,
-        });
-        engine.setEffect(effectRef.current);
-        engineRef.current = engine;
-        if (import.meta.env.DEV) (window as unknown as { __hslHero?: HeroEngine }).__hslHero = engine;
-      })
-      .catch(fail);
-    return () => {
-      cancelled = true;
-      engine?.dispose();
-      engineRef.current = null;
-    };
-  }, [mode]);
+  // Engine dựng khi hero còn cách màn hình 1 màn, huỷ khi đã cuộn xa (giải phóng WebGL context cho các phần sau).
+  const fail = () => {
+    engineRef.current = null;
+    setReady(false);
+    setMode("static");
+  };
+  useLazyEngine<{ dispose(): void }>(
+    mode === "3d",
+    sectionRef,
+    async () => {
+      const host = canvasHostRef.current;
+      const section = sectionRef.current;
+      if (!host || !section) return null;
+      const { createHeroEngine } = await import("./scene3d/heroEngine");
+      const engine = createHeroEngine({
+        host,
+        section,
+        quality: qualityTier(),
+        overlays: { copy: copyRef.current, cap1: cap1Ref.current, cap2: cap2Ref.current, cap3: cap3Ref.current, cap4: cap4Ref.current, hint: hintRef.current },
+        onReady: () => setReady(true),
+        onError: fail,
+      });
+      engine.setEffect(effectRef.current);
+      engineRef.current = engine;
+      if (import.meta.env.DEV) (window as unknown as { __hslHero?: HeroEngine }).__hslHero = engine;
+      return {
+        dispose() {
+          if (engineRef.current === engine) engineRef.current = null;
+          engine.dispose();
+        },
+      };
+    },
+    fail,
+  );
 
   const pickEffect = (fx: HeroEffect) => {
     effectRef.current = fx;

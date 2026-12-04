@@ -468,6 +468,8 @@ export function createHeroEngine(opts: HeroEngineOptions): HeroEngine {
   const ro = new ResizeObserver(resize);
   ro.observe(host);
   resize();
+  // Đặt chữ đúng vị trí cuộn ngay (engine dựng lại giữa chừng thì không thấy chú thích nhảy ra muộn).
+  applyOverlays(scrollP);
 
   let visible = true;
   const io = new IntersectionObserver((entries) => {
@@ -613,14 +615,22 @@ export function createHeroEngine(opts: HeroEngineOptions): HeroEngine {
       renderer.dispose();
       renderer.forceContextLoss();
       canvas.remove();
+      // Về trạng thái ban đầu của trang (chữ mở đầu hiện, chú thích ẩn): engine có thể được dựng lại khi cuộn quay lại.
       section.style.removeProperty("--hero-intro");
       delete section.dataset.intro;
-      for (const el of [overlays.copy, overlays.cap1, overlays.cap2, overlays.cap3, overlays.cap4, overlays.hint]) {
+      for (const el of [overlays.copy, overlays.hint]) {
         if (!el) continue;
         el.style.opacity = "";
         el.style.transform = "";
         el.style.pointerEvents = "";
         el.style.visibility = "";
+      }
+      for (const el of [overlays.cap1, overlays.cap2, overlays.cap3, overlays.cap4]) {
+        if (!el) continue;
+        el.style.opacity = "0";
+        el.style.transform = "";
+        el.style.pointerEvents = "none";
+        el.style.visibility = "hidden";
       }
     },
   };

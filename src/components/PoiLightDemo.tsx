@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { canRun3D, hasFinePointer, qualityTier } from "./scene3d/support";
+import { useLazyEngine } from "./scene3d/useLazyEngine";
 import type { PoiEngine, PoiImage } from "./scene3d/poiEngine";
 
 const IMAGES: { id: PoiImage; label: string }[] = [
@@ -10,7 +11,7 @@ const IMAGES: { id: PoiImage; label: string }[] = [
 
 /**
  * Demo POI trong thẻ "Ứng dụng": 2 gậy (1 gậy trên màn hẹp) quay, vệt sáng ghép thành hình.
- * Engine three.js chỉ tải khi khung sắp cuộn tới; máy không chạy 3D thì hiện ảnh chụp sẵn.
+ * Engine three.js chỉ dựng khi khung sắp cuộn tới, huỷ khi đã cuộn xa; máy không chạy 3D thì hiện ảnh chụp sẵn.
  */
 export default function PoiLightDemo() {
   const boxRef = useRef<HTMLDivElement>(null);
@@ -26,54 +27,40 @@ export default function PoiLightDemo() {
     if (canRun3D()) setMode("3d");
   }, []);
 
-  useEffect(() => {
-    const box = boxRef.current;
-    if (mode !== "3d" || !box) return;
-    let cancelled = false;
-    let engine: PoiEngine | null = null;
-    const fail = () => {
-      if (cancelled) return;
-      engine?.dispose();
-      engine = null;
-      engineRef.current = null;
-      setReady(false);
-      setMode("static");
-    };
-    const start = () => {
-      import("./scene3d/poiEngine")
-        .then(({ createPoiEngine }) => {
-          if (cancelled) return;
-          engine = createPoiEngine({
-            host: box,
-            quality: qualityTier(),
-            interactive: hasFinePointer(),
-            onReady: () => !cancelled && setReady(true),
-            onError: fail,
-          });
-          engine.setImage(settings.current.image);
-          engine.setRpm(settings.current.rpm);
-          engineRef.current = engine;
-          if (import.meta.env.DEV) (window as unknown as { __hslPoi?: PoiEngine }).__hslPoi = engine;
-        })
-        .catch(fail);
-    };
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          io.disconnect();
-          start();
-        }
-      },
-      { rootMargin: "300px 0px" },
-    );
-    io.observe(box);
-    return () => {
-      cancelled = true;
-      io.disconnect();
-      engine?.dispose();
-      engineRef.current = null;
-    };
-  }, [mode]);
+  // Engine dựng khi khung còn cách màn hình 1 màn, huỷ khi đã cuộn xa (giải phóng WebGL context).
+  const fail = () => {
+    engineRef.current = null;
+    setReady(false);
+    setMode("static");
+  };
+  useLazyEngine<{ dispose(): void }>(
+    mode === "3d",
+    boxRef,
+    async () => {
+      const box = boxRef.current;
+      if (!box) return null;
+      const { createPoiEngine } = await import("./scene3d/poiEngine");
+      const engine = createPoiEngine({
+        host: box,
+        quality: qualityTier(),
+        interactive: hasFinePointer(),
+        onReady: () => setReady(true),
+        onError: fail,
+      });
+      engine.setImage(settings.current.image);
+      engine.setRpm(settings.current.rpm);
+      engineRef.current = engine;
+      if (import.meta.env.DEV) (window as unknown as { __hslPoi?: PoiEngine }).__hslPoi = engine;
+      return {
+        dispose() {
+          if (engineRef.current === engine) engineRef.current = null;
+          setReady(false);
+          engine.dispose();
+        },
+      };
+    },
+    fail,
+  );
 
   const pickImage = (id: PoiImage) => {
     setImage(id);

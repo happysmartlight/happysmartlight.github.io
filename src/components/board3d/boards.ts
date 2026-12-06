@@ -91,6 +91,13 @@ const mmOf = (size: { w: number; h: number; t: number }) =>
 const mm = mmOf(HSL2X);
 const mm4 = mmOf(HSL4X);
 
+/**
+ * HSL 2X PRO 1S r2.1 (bản pin Li-ion 1S). Khung bao tính cả ăng-ten của module: phíp 57,9 × 20 mm
+ * (KiCad x 78,4..136,3), module nhô thêm 6 mm tới x 142,31. Toạ độ mm tính từ góc trên-trái của phíp (78,4 ; 51,6).
+ */
+const HSL2X_1S = { w: 63.91, h: 20, t: 1.6 };
+const mm1s = mmOf(HSL2X_1S);
+
 /** Thanh LED hai mặt 430 × 23 mm (dự án KiCad Thanh_poi_SK9822_EC20_C2909059, bản v2). */
 const BAR = { w: 430, h: 23, t: 1.6 };
 const mmBar = mmOf(BAR);
@@ -116,6 +123,42 @@ export const BOARDS: Record<string, BoardConfig> = {
       { id: "btn", label: "Nút BTN", desc: "Nút chức năng, tự gán theo kiểu nhấn: nhấn ngắn, nhấn giữ, nhấn đôi.", at: mm(29.12, 14.62, "bottom", 0.2), side: "bottom", part: "BTN" },
       { id: "rst", label: "Nút RST", desc: "Khởi động lại mạch.", at: mm(32.62, 14.62, "bottom", 0.2), side: "bottom", part: "RST" },
       { id: "btnpad", label: "BTN / GND_BTN", desc: "Hai điểm hàn nút nhấn rời, chung tín hiệu với nút BTN trên mạch.", at: mm(22.92, 6.63, "bottom", 0.02), side: "bottom" },
+    ],
+  },
+  // HSL 2X PRO 1S r2.1: bản chạy pin Li-ion 1S, nhúng trong bài /post-news/hsl-2x-pro-1s-pin-li-ion-sac-type-c/ (chưa có trang sản phẩm).
+  // GLB: scripts/hsl2x-pro-1s (make_render_board.py -> kicad-cli pcb export glb chỉ pad + chữ in + phủ hàn -> prep_glb.mjs).
+  // Chú thích lấy từ netlist và chữ in của bản r2.1-rc1; chưa ghi gì về firmware bản pin (lúc làm chưa có).
+  "hsl2x-pro-1s": {
+    src: "/models/hsl2x-pro-1s.glb",
+    center: [0.110355, 0.0008, 0.0616],
+    size: HSL2X_1S,
+    lift: { U4: 1.5, J1: 1.05, F2: 0.9, Q10: 0.8, Q1: 0.8, U15: 0.8, U14: 0.8, U5: 0.9, U3: 0.7, D1: 0.7, BOOT1: 0.6, BTN1: 0.6, RST1: 0.6 },
+    frameClass: "aspect-[16/10]",
+    viewAspect: 1.6,
+    // Nhìn từ phía đầu ăng-ten, cổng Type-C quay về người xem.
+    hero: { theta: 0.5, phi: 0.95 },
+    views: [
+      { id: "usb", label: "Cổng sạc Type-C", theta: 0.12, phi: 1.12, distance: 4.6, target: mm1s(30.85, 15) },
+      { id: "ant", label: "Ăng-ten", theta: 1.0, phi: 0.85, distance: 5, target: mm1s(56, 10) },
+    ],
+    hotspots: [
+      { id: "mcu", label: "ESP32-S3", desc: "Vi điều khiển 2 nhân 240 MHz, WiFi 2,4 GHz, Flash 16 MB, PSRAM 8 MB.", at: mm1s(47, 10, "top", 0.33), side: "top", part: "U4" },
+      { id: "ant", label: "Ăng-ten PCB", desc: "Ăng-ten WiFi 2,4 GHz in liền trên module, không cần gắn ăng-ten rời. Phần này nhô ra ngoài mép bo 6 mm.", at: mm1s(60.9, 10, "top", 0.1), side: "top", part: "U4" },
+      { id: "usb", label: "USB Type-C", desc: "Cắm để sạc pin 1S và nạp firmware.", at: mm1s(30.85, 18, "top", 0.26), side: "top", part: "J1" },
+      { id: "batp", label: "BAT+", desc: "Điểm hàn cực dương của pin Li-ion 1S. Có ở cả hai mặt bo.", at: mm1s(22.2, 3), side: "top" },
+      { id: "batn", label: "BAT-", desc: "Điểm hàn cực âm của pin. Có ở cả hai mặt bo.", at: mm1s(23.05, 17), side: "top" },
+      { id: "fuse", label: "Cầu chì 15 A", desc: "Nằm trên đường cấp nguồn ra LED+, đứt để ngắt dòng khi chập.", at: mm1s(7.8, 3, "top", 0.22), side: "top", part: "F2" },
+      { id: "ledp", label: "LED+", desc: "Cực dương cấp cho thanh LED, lấy điện áp pin 1S qua cầu chì 15 A. Tắt nguồn thì đường này bị ngắt.", at: mm1s(2.2, 3), side: "top" },
+      { id: "dat", label: "DAT", desc: "Chân dữ liệu của LED 2 dây (APA102, SK9822), cổng P15. Tín hiệu ra cùng mức với LED+ (điện áp pin), không phải 5 V.", at: mm1s(2.2, 8), side: "top" },
+      { id: "clk", label: "CLK", desc: "Chân xung nhịp của LED 2 dây, cổng P16. Tín hiệu ra cùng mức với LED+ (điện áp pin), không phải 5 V.", at: mm1s(2.2, 12), side: "top" },
+      { id: "gnd", label: "GND", desc: "Cực âm cấp cho thanh LED.", at: mm1s(2.2, 17), side: "top" },
+      { id: "btn", label: "Nút BTN (nguồn)", desc: "Nhấn để bật mạch. Giữ lâu để tắt hẳn: mạch và LED được ngắt khỏi pin.", at: mm1s(50, 14.6, "bottom", 0.2), side: "bottom", part: "BTN1" },
+      { id: "btnpad", label: "BTN / GND_BTN", desc: "Hai điểm hàn nút nguồn rời, chung tín hiệu với nút BTN trên mạch.", at: mm1s(43.8, 6.6, "bottom", 0.02), side: "bottom" },
+      { id: "chg", label: "Đèn CHG", desc: "Đèn báo sạc, sáng khi pin đang được sạc.", at: mm1s(38.93, 9.6, "bottom", 0.06), side: "bottom", part: "D2" },
+      { id: "rst", label: "Nút RST", desc: "Khởi động lại mạch.", at: mm1s(53.5, 14.6, "bottom", 0.2), side: "bottom", part: "RST1" },
+      { id: "boot", label: "Nút BOOT", desc: "Đưa chip vào chế độ nạp firmware qua USB.", at: mm1s(41.6, 14.1, "bottom", 0.2), side: "bottom", part: "BOOT1" },
+      { id: "batpB", label: "BAT+ mặt sau", desc: "Nối thẳng với BAT+ mặt trước: hàn pin ở mặt nào cũng được.", at: mm1s(22.2, 3, "bottom", 0.02), side: "bottom" },
+      { id: "batnB", label: "BAT- mặt sau", desc: "Nối thẳng với BAT- mặt trước.", at: mm1s(23.05, 17, "bottom", 0.02), side: "bottom" },
     ],
   },
   // HSL 4X = bo ARGB IPEX V2.0. Hàng chân TTL có trên mô hình nhưng không chú thích (theo yêu cầu của chủ sản phẩm).

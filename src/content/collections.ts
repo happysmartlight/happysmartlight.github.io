@@ -250,6 +250,19 @@ const PORTED_POSTS: CollectionItem[] = [
     excerpt: "Thanh LED hai mặt Happy Smart Light dài 430 mm: 160 Super LED APA102 mỗi mặt, bước 2,6 mm, mỗi LED một tụ lọc 100nF, pad đấu dây mạ vàng ở cả hai mặt, có bản mạch đen và trắng. Xem mô hình 3D xoay được ngay trên trang.",
     html: "",
     date: "2026-12-02"
+  },
+  {
+    slug: "hsl-2x-pro-1s-pin-li-ion-sac-type-c",
+    collection: "post-news",
+    url: "/post-news/hsl-2x-pro-1s-pin-li-ion-sac-type-c/",
+    title: "HSL 2X Pro 1S Sắp Ra Mắt Quý 1/2027: Mạch Điều Khiển LED Chạy Pin Li-ion 1S, Sạc Type-C, Ăng-ten Liền Mạch",
+    metaTitle: "HSL 2X Pro 1S: Mạch Điều Khiển LED Chạy Pin 1S, Sạc Type-C | Happy Smart Light",
+    image: "/img/post-news/hsl2x-pro-1s/banner.webp",
+    bigimg: "/img/post-news/hsl2x-pro-1s/banner.webp",
+    tags: ["hsl-2x-pro-1s", "pin-li-ion", "sac-type-c", "poi", "san-pham", "sap-ra-mat", "3d"],
+    excerpt: "HSL 2X Pro 1S ra mắt quý 1/2027: hàn một cell pin Li-ion 1S vào là dùng, sạc qua cổng Type-C, ăng-ten liền mạch, nút nguồn tắt hẳn mạch và LED, bảo vệ pin nhiều lớp, báo phần trăm pin. Giá dự kiến 1.800.000 VND đã gồm VAT. Có bảng so sánh ưu nhược điểm với 2X Pro và mô hình 3D xoay được ngay trên trang.",
+    html: "",
+    date: "2026-12-06"
   }
 ];
 

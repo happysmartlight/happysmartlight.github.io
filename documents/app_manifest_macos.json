@@ -2,14 +2,27 @@
   "schema": 1,
   "channel": "stable",
   "latest": {
-    "version": "4.4.0",
-    "version_label": "v4.4.0 - December 2026",
-    "release_date": "2026-12-01",
-    "release_notes": "🔒 Cập nhật firmware an toàn và ổn định hơn, hỗ trợ lô mạch ARGB HSL Controller mới.",
+    "version": "4.5.0",
+    "version_label": "v4.5.0 - December 2026",
+    "release_date": "2026-12-08",
+    "release_notes": "🎬 Tab Timecode thiết kế lại: timeline chiếm phần lớn màn hình (gấp khoảng 2,5 lần trên laptop 1366 px).\n- Thư viện thành dải 3 hàng ô nhỏ: Hiệu ứng, Bảng màu, Preset. Mỗi hàng có 4 ô cố định của HSL và tối đa 14 ô bạn\ntự chọn (bấm ☆). Nút \"Tất cả ▾\" mở danh sách đầy đủ có lọc và tìm. Rê chuột lên ô để xem hình động.\n- Kéo tay nắm giữa dải thư viện và timeline để dải cao hơn khi cần.\n- Các nút nhạc gom vào menu \"♪ Nhạc ▾\"; trạng thái và mẹo nằm chung một dòng dưới đáy.\n🖼 Clip trên timeline có hình: hiệu ứng và bảng màu hiện hình quay từ firmware HSL, lặp theo chiều dài clip; clip\nPOI / Matrix hiện chính ảnh của preset; clip Màu tĩnh (Solid) hiện đúng màu đã chọn.\n🧪 Khung \"Mô phỏng\": app tự tạo ánh sáng của mọi mạch trong show ngay tại đầu phát, không gửi gì tới mạch thật.\n- Dừng: thấy hình của từng mạch tại chỗ đầu phát. Phát: chạy theo nhạc, khớp với mạch thật.\n- Ma trận hiện lưới LED, dải LED là thanh dựng đứng. POI / quạt LED chọn Gậy đứng, Xoay tròn hoặc Sân khấu.\n- Nút ⤢: mở khung to nổi trên timeline hoặc cửa sổ riêng. Live view có thêm nguồn \"🧪 Mô phỏng\".\n- Bấm ô hiệu ứng / bảng màu / preset lúc dừng là chạy thử ngay trên khung này. Nút \"📡 Gửi lên mạch\" chọn có cho\nmạch nguồn chạy theo hay không.\n- Trên macOS khung này hiện ảnh mẫu.\n🗂 Ô preset có hình: ảnh POI / Matrix của chính preset; preset hiệu ứng được app mô phỏng thành hình; playlist ghi số\nmục. Rê chuột xem hình lớn kèm cỡ ảnh.\n📦 Thư viện hiệu ứng lấy từ mạch thật hoặc mạch ảo (bỏ thư viện \"Có sẵn\"). Chưa có mạch: bấm \"▣ Thêm mạch ảo\".",
     "arch": "arm64",
     "min_macos": "14.0",
-    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_4.4.0_arm64.dmg",
-    "size": 206599008,
-    "sha256": "c8c1b647b892192853005a9ca56d6460dd4b860524af1b9c6bc31e89500acd15"
+    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_4.5.0_arm64.dmg",
+    "size": 215687371,
+    "sha256": "ccdccec361c668094619aa74e1a31c486fe739dae68cc2f5d9ca3b459bd52640"
+  },
+  "builds": {
+    "arm64": {
+      "version": "4.5.0",
+      "version_label": "v4.5.0 - December 2026",
+      "release_date": "2026-12-08",
+      "release_notes": "🎬 Tab Timecode thiết kế lại: timeline chiếm phần lớn màn hình (gấp khoảng 2,5 lần trên laptop 1366 px).\n- Thư viện thành dải 3 hàng ô nhỏ: Hiệu ứng, Bảng màu, Preset. Mỗi hàng có 4 ô cố định của HSL và tối đa 14 ô bạn\ntự chọn (bấm ☆). Nút \"Tất cả ▾\" mở danh sách đầy đủ có lọc và tìm. Rê chuột lên ô để xem hình động.\n- Kéo tay nắm giữa dải thư viện và timeline để dải cao hơn khi cần.\n- Các nút nhạc gom vào menu \"♪ Nhạc ▾\"; trạng thái và mẹo nằm chung một dòng dưới đáy.\n🖼 Clip trên timeline có hình: hiệu ứng và bảng màu hiện hình quay từ firmware HSL, lặp theo chiều dài clip; clip\nPOI / Matrix hiện chính ảnh của preset; clip Màu tĩnh (Solid) hiện đúng màu đã chọn.\n🧪 Khung \"Mô phỏng\": app tự tạo ánh sáng của mọi mạch trong show ngay tại đầu phát, không gửi gì tới mạch thật.\n- Dừng: thấy hình của từng mạch tại chỗ đầu phát. Phát: chạy theo nhạc, khớp với mạch thật.\n- Ma trận hiện lưới LED, dải LED là thanh dựng đứng. POI / quạt LED chọn Gậy đứng, Xoay tròn hoặc Sân khấu.\n- Nút ⤢: mở khung to nổi trên timeline hoặc cửa sổ riêng. Live view có thêm nguồn \"🧪 Mô phỏng\".\n- Bấm ô hiệu ứng / bảng màu / preset lúc dừng là chạy thử ngay trên khung này. Nút \"📡 Gửi lên mạch\" chọn có cho\nmạch nguồn chạy theo hay không.\n- Trên macOS khung này hiện ảnh mẫu.\n🗂 Ô preset có hình: ảnh POI / Matrix của chính preset; preset hiệu ứng được app mô phỏng thành hình; playlist ghi số\nmục. Rê chuột xem hình lớn kèm cỡ ảnh.\n📦 Thư viện hiệu ứng lấy từ mạch thật hoặc mạch ảo (bỏ thư viện \"Có sẵn\"). Chưa có mạch: bấm \"▣ Thêm mạch ảo\".",
+      "arch": "arm64",
+      "min_macos": "14.0",
+      "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_4.5.0_arm64.dmg",
+      "size": 215687371,
+      "sha256": "ccdccec361c668094619aa74e1a31c486fe739dae68cc2f5d9ca3b459bd52640"
+    }
   }
 }

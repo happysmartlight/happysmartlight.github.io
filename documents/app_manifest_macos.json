@@ -2,27 +2,27 @@
   "schema": 1,
   "channel": "stable",
   "latest": {
-    "version": "4.5.2",
-    "version_label": "v4.5.2 - December 2026",
+    "version": "4.5.3",
+    "version_label": "v4.5.3 - December 2026",
     "release_date": "2026-12-09",
-    "release_notes": "⚡ Tab Timecode mượt hơn hẳn, nhất là lúc biểu diễn:\n- Nhạc phát độc lập: phóng to / thu nhỏ timeline, cuộn, đọc lại danh sách mạch trong lúc phát không còn làm nhạc vấp.\n- Vạch đầu phát chạy mượt, khớp nhạc; cửa sổ phóng to không còn khựng liên tục khi đang phát.\n- Mở tab nhanh hơn, không còn đứng vài giây khi dự án có nhiều mạch ảo.\n- Phóng to / thu nhỏ tức thì, kể cả dự án hàng nghìn clip.\n🖼 Timeline gọn hơn: dải chữ trên clip mỏng lại để hình hiệu ứng nổi bật, track nhạc thấp hơn, thanh cuộn ngang / dọc\nsáng rõ, dễ kéo.",
+    "release_notes": "🖼 Tab Timecode: ô preset ở thư viện hiện hình ngay khi đang dùng. Trước đây sau khi tua trên thước thời gian hoặc\nTạm dừng, ô preset cứ quay vòng chờ mãi, phải mở lại app mới thấy hình.",
     "arch": "arm64",
     "min_macos": "14.0",
-    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_4.5.2_arm64.dmg",
-    "size": 208660354,
-    "sha256": "8dea3ced8415d9fb97331b4929ff30d8387ef69eb72827a96163a9c969a580d7"
+    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_4.5.3_arm64.dmg",
+    "size": 215381147,
+    "sha256": "cd2177e6e961ba503d58041f7a01ceaaa1763e2d2699bc1b2169bd7ee6a83aca"
   },
   "builds": {
     "arm64": {
-      "version": "4.5.2",
-      "version_label": "v4.5.2 - December 2026",
+      "version": "4.5.3",
+      "version_label": "v4.5.3 - December 2026",
       "release_date": "2026-12-09",
-      "release_notes": "⚡ Tab Timecode mượt hơn hẳn, nhất là lúc biểu diễn:\n- Nhạc phát độc lập: phóng to / thu nhỏ timeline, cuộn, đọc lại danh sách mạch trong lúc phát không còn làm nhạc vấp.\n- Vạch đầu phát chạy mượt, khớp nhạc; cửa sổ phóng to không còn khựng liên tục khi đang phát.\n- Mở tab nhanh hơn, không còn đứng vài giây khi dự án có nhiều mạch ảo.\n- Phóng to / thu nhỏ tức thì, kể cả dự án hàng nghìn clip.\n🖼 Timeline gọn hơn: dải chữ trên clip mỏng lại để hình hiệu ứng nổi bật, track nhạc thấp hơn, thanh cuộn ngang / dọc\nsáng rõ, dễ kéo.",
+      "release_notes": "🖼 Tab Timecode: ô preset ở thư viện hiện hình ngay khi đang dùng. Trước đây sau khi tua trên thước thời gian hoặc\nTạm dừng, ô preset cứ quay vòng chờ mãi, phải mở lại app mới thấy hình.",
       "arch": "arm64",
       "min_macos": "14.0",
-      "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_4.5.2_arm64.dmg",
-      "size": 208660354,
-      "sha256": "8dea3ced8415d9fb97331b4929ff30d8387ef69eb72827a96163a9c969a580d7"
+      "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_4.5.3_arm64.dmg",
+      "size": 215381147,
+      "sha256": "cd2177e6e961ba503d58041f7a01ceaaa1763e2d2699bc1b2169bd7ee6a83aca"
     }
   }
 }

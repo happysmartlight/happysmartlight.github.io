@@ -2,13 +2,13 @@
   "schema": 1,
   "channel": "stable",
   "latest": {
-    "version": "4.5.2",
-    "version_label": "v4.5.2 - December 2026",
+    "version": "4.5.3",
+    "version_label": "v4.5.3 - December 2026",
     "release_date": "2026-12-09",
-    "release_notes": "⚡ Tab Timecode mượt hơn hẳn, nhất là lúc biểu diễn:\n- Nhạc phát độc lập: phóng to / thu nhỏ timeline, cuộn, đọc lại danh sách mạch trong lúc phát không còn làm nhạc vấp.\n- Vạch đầu phát chạy mượt, khớp nhạc; cửa sổ phóng to không còn khựng liên tục khi đang phát.\n- Mở tab nhanh hơn, không còn đứng vài giây khi dự án có nhiều mạch ảo.\n- Phóng to / thu nhỏ tức thì, kể cả dự án hàng nghìn clip.\n🖼 Timeline gọn hơn: dải chữ trên clip mỏng lại để hình hiệu ứng nổi bật, track nhạc thấp hơn, thanh cuộn ngang / dọc\nsáng rõ, dễ kéo.",
+    "release_notes": "🖼 Tab Timecode: ô preset ở thư viện hiện hình ngay khi đang dùng. Trước đây sau khi tua trên thước thời gian hoặc\nTạm dừng, ô preset cứ quay vòng chờ mãi, phải mở lại app mới thấy hình.",
     "min_supported_version": "4.5.2",
-    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_Setup_4.5.2.exe",
-    "size": 207726348,
-    "sha256": "d5c89f7fcf6766cedc05886d910741b7c0f4a2c8492c4dd93802842bc0f5e7e2"
+    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_Setup_4.5.3.exe",
+    "size": 207721700,
+    "sha256": "c27f84b69a8d146ebe1518a50743e84ea4a7dd854aa4cb979a0f0c51b0ad26e6"
   }
 }

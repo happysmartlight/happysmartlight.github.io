@@ -2,13 +2,13 @@
   "schema": 1,
   "channel": "stable",
   "latest": {
-    "version": "4.5.1",
-    "version_label": "v4.5.1 - December 2026",
-    "release_date": "2026-12-08",
-    "release_notes": "🎬 Tab Timecode thiết kế lại: timeline chiếm phần lớn màn hình (gấp khoảng 2,5 lần trên laptop 1366 px).\n- Thư viện thành dải 3 hàng ô nhỏ: Hiệu ứng, Bảng màu, Preset. Mỗi hàng có 4 ô cố định của HSL và tối đa 14 ô bạn\ntự chọn (bấm ☆). Nút \"Tất cả ▾\" mở danh sách đầy đủ có lọc và tìm. Rê chuột lên ô để xem hình động.\n- Kéo tay nắm giữa dải thư viện và timeline để dải cao hơn khi cần.\n- Các nút nhạc gom vào menu \"♪ Nhạc ▾\"; trạng thái và mẹo nằm chung một dòng dưới đáy.\n🖼 Clip trên timeline có hình: hiệu ứng và bảng màu hiện hình quay từ firmware HSL, lặp theo chiều dài clip; clip\nPOI / Matrix hiện chính ảnh của preset; clip Màu tĩnh (Solid) hiện đúng màu đã chọn.\n🧪 Khung \"Mô phỏng\": app tự tạo ánh sáng của mọi mạch trong show ngay tại đầu phát, không gửi gì tới mạch thật.\n- Dừng: thấy hình của từng mạch tại chỗ đầu phát. Phát: chạy theo nhạc, khớp với mạch thật.\n- Ma trận hiện lưới LED, dải LED là thanh dựng đứng. POI / quạt LED chọn Gậy đứng, Xoay tròn hoặc Sân khấu.\n- Nút ⤢: mở khung to nổi trên timeline hoặc cửa sổ riêng. Live view có thêm nguồn \"🧪 Mô phỏng\".\n- Bấm ô hiệu ứng / bảng màu / preset lúc dừng là chạy thử ngay trên khung này. Nút \"📡 Gửi lên mạch\" chọn có cho\nmạch nguồn chạy theo hay không.\n- Trên macOS khung này hiện ảnh mẫu.\n🗂 Ô preset có hình: ảnh POI / Matrix của chính preset; preset hiệu ứng được app mô phỏng thành hình; playlist ghi số\nmục. Rê chuột xem hình lớn kèm cỡ ảnh.\n📦 Thư viện hiệu ứng lấy từ mạch thật hoặc mạch ảo (bỏ thư viện \"Có sẵn\"). Chưa có mạch: bấm \"▣ Thêm mạch ảo\".\n🖥 Chế độ Chạy show vừa màn laptop 1366 px: Live view và Camera nằm cạnh nhau, chữ trên nút gọn hơn.",
-    "min_supported_version": "4.5.1",
-    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_Setup_4.5.1.exe",
-    "size": 207699183,
-    "sha256": "c12e8a141d785f1616969b0c9156804d57d2e06fc81acb8d0ad897952376fb3c"
+    "version": "4.5.2",
+    "version_label": "v4.5.2 - December 2026",
+    "release_date": "2026-12-09",
+    "release_notes": "⚡ Tab Timecode mượt hơn hẳn, nhất là lúc biểu diễn:\n- Nhạc phát độc lập: phóng to / thu nhỏ timeline, cuộn, đọc lại danh sách mạch trong lúc phát không còn làm nhạc vấp.\n- Vạch đầu phát chạy mượt, khớp nhạc; cửa sổ phóng to không còn khựng liên tục khi đang phát.\n- Mở tab nhanh hơn, không còn đứng vài giây khi dự án có nhiều mạch ảo.\n- Phóng to / thu nhỏ tức thì, kể cả dự án hàng nghìn clip.\n🖼 Timeline gọn hơn: dải chữ trên clip mỏng lại để hình hiệu ứng nổi bật, track nhạc thấp hơn, thanh cuộn ngang / dọc\nsáng rõ, dễ kéo.",
+    "min_supported_version": "4.5.2",
+    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_Setup_4.5.2.exe",
+    "size": 207726348,
+    "sha256": "d5c89f7fcf6766cedc05886d910741b7c0f4a2c8492c4dd93802842bc0f5e7e2"
   }
 }

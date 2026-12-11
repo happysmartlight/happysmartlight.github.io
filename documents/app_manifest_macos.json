@@ -2,27 +2,27 @@
   "schema": 1,
   "channel": "stable",
   "latest": {
-    "version": "4.6.0",
-    "version_label": "v4.6.0 - December 2026",
+    "version": "4.6.1",
+    "version_label": "v4.6.1 - December 2026",
     "release_date": "2026-12-11",
-    "release_notes": "🔗 Tab Vẽ sơ đồ tự do: nối song song nhiều nhánh LED trên cùng một cổng (tay trái + tay phải, hai nửa thân giáp…),\nvẽ tự do và đặt số tự do, không cần đối xứng.\n- Ô \"Số của bóng kế\": gõ số rồi vẽ. Số đã có bóng thì bóng mới nối song song, sáng y như nhau; số chưa có là bóng mới.\n- Công cụ \"Đặt số\" (phím N), bấm đúp vào bóng để gõ số, chọn cả vùng rồi \"Đặt số…\", chuột phải để rẽ nhánh,\n\"Tách song song\" để tách lại.\n- Thẻ \"Nhánh song song\" liệt kê từng nhánh; ★ là nhánh hiệu ứng chạy theo. Nút \"Dồn số lại\" khi có số bị trống.\n- Đang kéo đường thẳng, gấp khúc, chữ nhật, elip, chữ, tô vùng là thấy ngay số của từng bóng; bóng cùng số sáng viền.\n- Số LED cần cài trên mạch tính theo số thứ tự, nguồn điện tính theo số bóng thật.\n- Bấm đúp giờ là gõ số. Muốn chọn cả đoạn dây thì Shift + bấm đúp.\n▶ Tab Timecode: bấm Phát là đèn chạy gần như ngay, các mạch vẫn bắt đầu cùng lúc.\n🧪 Khung Mô phỏng tối khi chưa dùng hoặc đã Dừng, khớp với đèn thật. Bấm thước thời gian để xem cảnh tại chỗ đó.\n🎨 Tab Thiết bị ARGB có giao diện mới, dễ nhìn hơn.",
+    "release_notes": "🔧 Tab Cấu hình phần cứng gọn hơn, chia thành 5 tab con: Tổng quan và nguồn, Port LED, Nút bấm, Firmware và bộ nhớ,\nHệ thống. Không còn phải cuộn một trang dài.\n- Thanh dưới cùng đếm và ghi rõ các thay đổi chưa lưu. Bấm \"Huỷ sửa đổi\" là trả về như cũ, kể cả khi mạch offline.\n- Danh sách mạch có ô tìm theo tên hoặc IP, lọc nhanh mạch thật / mạch ảo.\n- Thẻ Port ghi sẵn chân cắm và dải LED, ví dụ P15, LED 1 → 256.\n- Sao lưu, Sao chép cấu hình và Hướng dẫn gom vào nút \"⋯ Công cụ\".\n🪟 Mở app không còn cửa sổ lạ nháy lên rồi tắt.",
     "arch": "arm64",
     "min_macos": "14.0",
-    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_4.6.0_arm64.dmg",
-    "size": 212702023,
-    "sha256": "bfd48e6f9a7da69b99562460ec695bebc18ea2507f8de02daaedbd4e7988d603"
+    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_4.6.1_arm64.dmg",
+    "size": 214841319,
+    "sha256": "e6f53d55740763aaf09fde09037cf9b1300ad479b4628c6b130bce47b1880d10"
   },
   "builds": {
     "arm64": {
-      "version": "4.6.0",
-      "version_label": "v4.6.0 - December 2026",
+      "version": "4.6.1",
+      "version_label": "v4.6.1 - December 2026",
       "release_date": "2026-12-11",
-      "release_notes": "🔗 Tab Vẽ sơ đồ tự do: nối song song nhiều nhánh LED trên cùng một cổng (tay trái + tay phải, hai nửa thân giáp…),\nvẽ tự do và đặt số tự do, không cần đối xứng.\n- Ô \"Số của bóng kế\": gõ số rồi vẽ. Số đã có bóng thì bóng mới nối song song, sáng y như nhau; số chưa có là bóng mới.\n- Công cụ \"Đặt số\" (phím N), bấm đúp vào bóng để gõ số, chọn cả vùng rồi \"Đặt số…\", chuột phải để rẽ nhánh,\n\"Tách song song\" để tách lại.\n- Thẻ \"Nhánh song song\" liệt kê từng nhánh; ★ là nhánh hiệu ứng chạy theo. Nút \"Dồn số lại\" khi có số bị trống.\n- Đang kéo đường thẳng, gấp khúc, chữ nhật, elip, chữ, tô vùng là thấy ngay số của từng bóng; bóng cùng số sáng viền.\n- Số LED cần cài trên mạch tính theo số thứ tự, nguồn điện tính theo số bóng thật.\n- Bấm đúp giờ là gõ số. Muốn chọn cả đoạn dây thì Shift + bấm đúp.\n▶ Tab Timecode: bấm Phát là đèn chạy gần như ngay, các mạch vẫn bắt đầu cùng lúc.\n🧪 Khung Mô phỏng tối khi chưa dùng hoặc đã Dừng, khớp với đèn thật. Bấm thước thời gian để xem cảnh tại chỗ đó.\n🎨 Tab Thiết bị ARGB có giao diện mới, dễ nhìn hơn.",
+      "release_notes": "🔧 Tab Cấu hình phần cứng gọn hơn, chia thành 5 tab con: Tổng quan và nguồn, Port LED, Nút bấm, Firmware và bộ nhớ,\nHệ thống. Không còn phải cuộn một trang dài.\n- Thanh dưới cùng đếm và ghi rõ các thay đổi chưa lưu. Bấm \"Huỷ sửa đổi\" là trả về như cũ, kể cả khi mạch offline.\n- Danh sách mạch có ô tìm theo tên hoặc IP, lọc nhanh mạch thật / mạch ảo.\n- Thẻ Port ghi sẵn chân cắm và dải LED, ví dụ P15, LED 1 → 256.\n- Sao lưu, Sao chép cấu hình và Hướng dẫn gom vào nút \"⋯ Công cụ\".\n🪟 Mở app không còn cửa sổ lạ nháy lên rồi tắt.",
       "arch": "arm64",
       "min_macos": "14.0",
-      "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_4.6.0_arm64.dmg",
-      "size": 212702023,
-      "sha256": "bfd48e6f9a7da69b99562460ec695bebc18ea2507f8de02daaedbd4e7988d603"
+      "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_4.6.1_arm64.dmg",
+      "size": 214841319,
+      "sha256": "e6f53d55740763aaf09fde09037cf9b1300ad479b4628c6b130bce47b1880d10"
     }
   }
 }

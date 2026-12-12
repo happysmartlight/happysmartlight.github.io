@@ -2,27 +2,27 @@
   "schema": 1,
   "channel": "stable",
   "latest": {
-    "version": "4.6.1",
-    "version_label": "v4.6.1 - December 2026",
-    "release_date": "2026-12-11",
-    "release_notes": "🔧 Tab Cấu hình phần cứng gọn hơn, chia thành 5 tab con: Tổng quan và nguồn, Port LED, Nút bấm, Firmware và bộ nhớ,\nHệ thống. Không còn phải cuộn một trang dài.\n- Thanh dưới cùng đếm và ghi rõ các thay đổi chưa lưu. Bấm \"Huỷ sửa đổi\" là trả về như cũ, kể cả khi mạch offline.\n- Danh sách mạch có ô tìm theo tên hoặc IP, lọc nhanh mạch thật / mạch ảo.\n- Thẻ Port ghi sẵn chân cắm và dải LED, ví dụ P15, LED 1 → 256.\n- Sao lưu, Sao chép cấu hình và Hướng dẫn gom vào nút \"⋯ Công cụ\".\n🪟 Mở app không còn cửa sổ lạ nháy lên rồi tắt.",
+    "version": "4.7.0",
+    "version_label": "v4.7.0 - December 2026",
+    "release_date": "2026-12-12",
+    "release_notes": "🖼 Tab Matrix Led: khung \"Đang có trên mạch\" hiện hình nhỏ của từng preset, chọn được mạch để xem preset của mạch đó.\n- Chỉ hiện preset ảnh Matrix, gọn hơn và tải hình nhanh hơn.\n- Preset có ảnh không còn trên mạch được đánh dấu đỏ. Từ 2 preset như vậy có nút \"Dọn preset mất ảnh…\".\n- Mạch đang offline: bấm \"⟳ Thử lại\" ngay trong khung.\n🌀 Tab Công cụ POI: preset trên mạch hiện hình POI khi quay, dễ nhận ra hơn. Chỉ hiện preset ảnh POI.\n✨ Tab Timecode: hình preset hiện nhanh hơn. Preset màu tĩnh là một ô màu, hình hiệu ứng đúng màu đã chọn.\n📜 Tab Update & Log: mục \"Có gì mới\" xem lại được ghi chú các phiên bản trước.",
     "arch": "arm64",
     "min_macos": "14.0",
-    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_4.6.1_arm64.dmg",
-    "size": 214841319,
-    "sha256": "e6f53d55740763aaf09fde09037cf9b1300ad479b4628c6b130bce47b1880d10"
+    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_4.7.0_arm64.dmg",
+    "size": 205296977,
+    "sha256": "07b77bc2da2b29792d756eec5b4d400de0387bb73cd7a4e7047aa23cb14273be"
   },
   "builds": {
     "arm64": {
-      "version": "4.6.1",
-      "version_label": "v4.6.1 - December 2026",
-      "release_date": "2026-12-11",
-      "release_notes": "🔧 Tab Cấu hình phần cứng gọn hơn, chia thành 5 tab con: Tổng quan và nguồn, Port LED, Nút bấm, Firmware và bộ nhớ,\nHệ thống. Không còn phải cuộn một trang dài.\n- Thanh dưới cùng đếm và ghi rõ các thay đổi chưa lưu. Bấm \"Huỷ sửa đổi\" là trả về như cũ, kể cả khi mạch offline.\n- Danh sách mạch có ô tìm theo tên hoặc IP, lọc nhanh mạch thật / mạch ảo.\n- Thẻ Port ghi sẵn chân cắm và dải LED, ví dụ P15, LED 1 → 256.\n- Sao lưu, Sao chép cấu hình và Hướng dẫn gom vào nút \"⋯ Công cụ\".\n🪟 Mở app không còn cửa sổ lạ nháy lên rồi tắt.",
+      "version": "4.7.0",
+      "version_label": "v4.7.0 - December 2026",
+      "release_date": "2026-12-12",
+      "release_notes": "🖼 Tab Matrix Led: khung \"Đang có trên mạch\" hiện hình nhỏ của từng preset, chọn được mạch để xem preset của mạch đó.\n- Chỉ hiện preset ảnh Matrix, gọn hơn và tải hình nhanh hơn.\n- Preset có ảnh không còn trên mạch được đánh dấu đỏ. Từ 2 preset như vậy có nút \"Dọn preset mất ảnh…\".\n- Mạch đang offline: bấm \"⟳ Thử lại\" ngay trong khung.\n🌀 Tab Công cụ POI: preset trên mạch hiện hình POI khi quay, dễ nhận ra hơn. Chỉ hiện preset ảnh POI.\n✨ Tab Timecode: hình preset hiện nhanh hơn. Preset màu tĩnh là một ô màu, hình hiệu ứng đúng màu đã chọn.\n📜 Tab Update & Log: mục \"Có gì mới\" xem lại được ghi chú các phiên bản trước.",
       "arch": "arm64",
       "min_macos": "14.0",
-      "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_4.6.1_arm64.dmg",
-      "size": 214841319,
-      "sha256": "e6f53d55740763aaf09fde09037cf9b1300ad479b4628c6b130bce47b1880d10"
+      "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_4.7.0_arm64.dmg",
+      "size": 205296977,
+      "sha256": "07b77bc2da2b29792d756eec5b4d400de0387bb73cd7a4e7047aa23cb14273be"
     }
   }
 }

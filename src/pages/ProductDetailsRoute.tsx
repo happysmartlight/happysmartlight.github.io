@@ -39,6 +39,26 @@ const PRODUCT_META: Record<string, { title: string; description: string; image: 
   },
 };
 
+// Chính sách giao hàng & đổi trả dùng chung cho mọi sản phẩm có giá (Google "Trang thông tin người bán").
+// HSL: đơn dưới 10 triệu phí giao theo đơn vị vận chuyển, tối đa 50.000đ (mạch lẻ luôn dưới 10 triệu);
+// đơn từ 10 triệu miễn phí giao (ghi ở trang Chính sách bán hàng). Không nhận trả hàng.
+const SHIPPING_DETAILS = {
+  "@type": "OfferShippingDetails",
+  shippingRate: { "@type": "MonetaryAmount", maxValue: 50000, currency: "VND" },
+  shippingDestination: { "@type": "DefinedRegion", addressCountry: "VN" },
+  deliveryTime: {
+    "@type": "ShippingDeliveryTime",
+    handlingTime: { "@type": "QuantitativeValue", minValue: 1, maxValue: 3, unitCode: "DAY" },
+    transitTime: { "@type": "QuantitativeValue", minValue: 3, maxValue: 7, unitCode: "DAY" },
+  },
+};
+
+const RETURN_POLICY = {
+  "@type": "MerchantReturnPolicy",
+  applicableCountry: "VN",
+  returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted",
+};
+
 function buildProductJsonLd(pid: string, meta: typeof PRODUCT_META[string]) {
   const url = `${SITE}/san-pham/${pid}/`;
   const json: Record<string, unknown> = {
@@ -57,6 +77,8 @@ function buildProductJsonLd(pid: string, meta: typeof PRODUCT_META[string]) {
       priceCurrency: "VND",
       availability: "https://schema.org/InStock",
       url,
+      shippingDetails: SHIPPING_DETAILS,
+      hasMerchantReturnPolicy: RETURN_POLICY,
     };
   }
   return json;

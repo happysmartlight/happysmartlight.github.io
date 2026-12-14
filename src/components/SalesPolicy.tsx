@@ -78,7 +78,7 @@ export default function SalesPolicy({ onBack }: SalesPolicyProps) {
               </h1>
               <p className="font-mono text-xs text-slate-400 mt-2 flex items-center gap-2">
                 <CheckCircle className="w-3.5 h-3.5 text-emerald-400" />
-                <span>Cập nhật lần cuối: 18 tháng 06, 2026</span>
+                <span>Cập nhật lần cuối: 14 tháng 12, 2026</span>
               </p>
             </div>
           </div>
@@ -153,11 +153,25 @@ export default function SalesPolicy({ onBack }: SalesPolicyProps) {
               </div>
             </section>
 
+            {/* Section 3 — Giao hàng & đổi trả */}
+            <section className="space-y-3">
+              <h2 className="font-display font-bold text-base sm:text-lg text-white flex items-center gap-2.5">
+                <span className="w-1.5 h-6 rounded-full bg-emerald-400" />
+                3. Giao hàng & Đổi trả
+              </h2>
+              <ul className="text-xs text-slate-400 space-y-1.5">
+                <li className="flex items-start gap-2"><Truck className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" /><span><strong className="text-white">Miễn phí giao hàng toàn quốc</strong> cho đơn hàng từ <strong className="text-emerald-300">10.000.000đ</strong>.</span></li>
+                <li className="flex items-start gap-2"><Truck className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" /><span>Đơn hàng dưới 10.000.000đ: phí giao tính theo đơn vị vận chuyển, <strong className="text-white">tối đa 50.000đ</strong> mỗi đơn.</span></li>
+                <li className="flex items-start gap-2"><Truck className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" /><span>Thời gian: chuẩn bị hàng 1–3 ngày, vận chuyển 3–7 ngày.</span></li>
+                <li className="flex items-start gap-2"><AlertTriangle className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" /><span>HSL <strong className="text-white">không nhận trả hàng</strong> sau khi đã bàn giao.</span></li>
+              </ul>
+            </section>
+
             {/* Section 3 — Hóa đơn VAT & nguồn gốc */}
             <section className="space-y-3">
               <h2 className="font-display font-bold text-base sm:text-lg text-white flex items-center gap-2.5">
                 <span className="w-1.5 h-6 rounded-full bg-neon-blue" />
-                3. Hóa đơn VAT & Chứng từ nguồn gốc
+                4. Hóa đơn VAT & Chứng từ nguồn gốc
               </h2>
               <div className="p-4 rounded-xl bg-slate-900/60 border border-emerald-500/10 flex items-start gap-3">
                 <Receipt className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
@@ -171,7 +185,7 @@ export default function SalesPolicy({ onBack }: SalesPolicyProps) {
             <section className="space-y-3">
               <h2 className="font-display font-bold text-base sm:text-lg text-white flex items-center gap-2.5">
                 <span className="w-1.5 h-6 rounded-full bg-neon-pink" />
-                4. Chính sách hỗ trợ kỹ thuật
+                5. Chính sách hỗ trợ kỹ thuật
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-2">
                 <div className="p-4 rounded-xl bg-slate-900/40 border border-emerald-500/10">
@@ -202,7 +216,7 @@ export default function SalesPolicy({ onBack }: SalesPolicyProps) {
             <section className="space-y-3">
               <h2 className="font-display font-bold text-base sm:text-lg text-white flex items-center gap-2.5">
                 <span className="w-1.5 h-6 rounded-full bg-neon-blue" />
-                5. Tài khoản thanh toán chính thức
+                6. Tài khoản thanh toán chính thức
               </h2>
 
               <div className="p-3 rounded-xl bg-red-500/5 border border-red-500/20 flex items-start gap-3">
@@ -243,7 +257,7 @@ export default function SalesPolicy({ onBack }: SalesPolicyProps) {
             <section className="pt-6 border-t border-white/5 space-y-4">
               <h2 className="font-display font-bold text-base sm:text-lg text-white flex items-center gap-2.5">
                 <span className="w-1.5 h-6 rounded-full bg-neon-pink" />
-                6. Thông tin liên hệ
+                7. Thông tin liên hệ
               </h2>
               <p>
                 Mọi thắc mắc liên quan đến chính sách bán hàng, hợp đồng, thanh toán hoặc hỗ trợ kỹ thuật, vui lòng liên hệ trực tiếp với chúng tôi:

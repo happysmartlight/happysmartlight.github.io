@@ -2,27 +2,27 @@
   "schema": 1,
   "channel": "stable",
   "latest": {
-    "version": "4.8.1",
-    "version_label": "v4.8.1 - December 2026",
+    "version": "4.8.2",
+    "version_label": "v4.8.2 - December 2026",
     "release_date": "2026-12-15",
-    "release_notes": "🪟 Cửa sổ app vừa màn laptop 1366 × 768 khi phóng to, không còn bị lẹm mất phần dưới.\n✏ Tab Vẽ sơ đồ tự do: cột công cụ bên trái tự cuộn khi cửa sổ thấp, không mất công cụ nào.\n🗂 Thanh tab hiện đủ tên cả 9 tab trên màn 1366 px, không còn mũi tên cuộn, chữ \"Update & Log\" không bị cắt.",
+    "release_notes": "🔧 Cải thiện công cụ nạp firmware qua USB.",
     "arch": "arm64",
     "min_macos": "14.0",
-    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_4.8.1_arm64.dmg",
-    "size": 214784935,
-    "sha256": "5eff32f19be3d7139bfd9800b9cf04adcdb3dcedbc060fb159b2a9420759739a"
+    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_4.8.2_arm64.dmg",
+    "size": 215254191,
+    "sha256": "4ac447e7bab1bf44b73326e340c482a60aaccc2e3d68924b3e411d0af4c5b7a3"
   },
   "builds": {
     "arm64": {
-      "version": "4.8.1",
-      "version_label": "v4.8.1 - December 2026",
+      "version": "4.8.2",
+      "version_label": "v4.8.2 - December 2026",
       "release_date": "2026-12-15",
-      "release_notes": "🪟 Cửa sổ app vừa màn laptop 1366 × 768 khi phóng to, không còn bị lẹm mất phần dưới.\n✏ Tab Vẽ sơ đồ tự do: cột công cụ bên trái tự cuộn khi cửa sổ thấp, không mất công cụ nào.\n🗂 Thanh tab hiện đủ tên cả 9 tab trên màn 1366 px, không còn mũi tên cuộn, chữ \"Update & Log\" không bị cắt.",
+      "release_notes": "🔧 Cải thiện công cụ nạp firmware qua USB.",
       "arch": "arm64",
       "min_macos": "14.0",
-      "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_4.8.1_arm64.dmg",
-      "size": 214784935,
-      "sha256": "5eff32f19be3d7139bfd9800b9cf04adcdb3dcedbc060fb159b2a9420759739a"
+      "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_4.8.2_arm64.dmg",
+      "size": 215254191,
+      "sha256": "4ac447e7bab1bf44b73326e340c482a60aaccc2e3d68924b3e411d0af4c5b7a3"
     }
   }
 }

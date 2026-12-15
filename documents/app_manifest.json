@@ -2,13 +2,13 @@
   "schema": 1,
   "channel": "stable",
   "latest": {
-    "version": "4.8.1",
-    "version_label": "v4.8.1 - December 2026",
+    "version": "4.8.2",
+    "version_label": "v4.8.2 - December 2026",
     "release_date": "2026-12-15",
-    "release_notes": "🪟 Cửa sổ app vừa màn laptop 1366 × 768 khi phóng to, không còn bị lẹm mất phần dưới.\n✏ Tab Vẽ sơ đồ tự do: cột công cụ bên trái tự cuộn khi cửa sổ thấp, không mất công cụ nào.\n🗂 Thanh tab hiện đủ tên cả 9 tab trên màn 1366 px, không còn mũi tên cuộn, chữ \"Update & Log\" không bị cắt.",
+    "release_notes": "🔧 Cải thiện công cụ nạp firmware qua USB.",
     "min_supported_version": "4.5.2",
-    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_Setup_4.8.1.exe",
-    "size": 207768296,
-    "sha256": "841f7d37030c7b190fc3027883dc6b8622bfd93ea690af2ab78905c23e4c5e0c"
+    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_Setup_4.8.2.exe",
+    "size": 207570617,
+    "sha256": "75de4e63e3cb6ef540be23d9da8ab9c8a9f153aeeb69c2384fc7cf5009c6e3c6"
   }
 }

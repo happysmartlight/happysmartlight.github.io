@@ -2,13 +2,13 @@
   "schema": 1,
   "channel": "stable",
   "latest": {
-    "version": "4.7.0",
-    "version_label": "v4.7.0 - December 2026",
-    "release_date": "2026-12-12",
-    "release_notes": "🖼 Tab Matrix Led: khung \"Đang có trên mạch\" hiện hình nhỏ của từng preset, chọn được mạch để xem preset của mạch đó.\n- Chỉ hiện preset ảnh Matrix, gọn hơn và tải hình nhanh hơn.\n- Preset có ảnh không còn trên mạch được đánh dấu đỏ. Từ 2 preset như vậy có nút \"Dọn preset mất ảnh…\".\n- Mạch đang offline: bấm \"⟳ Thử lại\" ngay trong khung.\n🌀 Tab Công cụ POI: preset trên mạch hiện hình POI khi quay, dễ nhận ra hơn. Chỉ hiện preset ảnh POI.\n✨ Tab Timecode: hình preset hiện nhanh hơn. Preset màu tĩnh là một ô màu, hình hiệu ứng đúng màu đã chọn.\n📜 Tab Update & Log: mục \"Có gì mới\" xem lại được ghi chú các phiên bản trước.",
+    "version": "4.8.0",
+    "version_label": "v4.8.0 - December 2026",
+    "release_date": "2026-12-15",
+    "release_notes": "⚡ Kích hoạt bản quyền bằng mã mua hàng: nhập mã dạng HSL-XXXX-XXXX-XXXX là dùng được ngay, không phải gửi mã máy rồi\nchờ file bản quyền. Cài lại app trên cùng máy thì nhập lại đúng mã đó.\n📨 Tab Update & Log: nút \"Gửi cho kỹ thuật HSL\" gửi báo cáo lỗi cho HSL chỉ với một lần bấm. Bạn xem trước nội dung,\nthêm ghi chú và nhận mã phiếu để trao đổi với kỹ thuật. App không gửi gì khi bạn chưa bấm.\n📢 Thông báo từ HSL (cảnh báo firmware, hướng dẫn mới…) hiện trên một dòng ở đầu cửa sổ. Bấm ✕ để ẩn.",
     "min_supported_version": "4.5.2",
-    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_Setup_4.7.0.exe",
-    "size": 207502849,
-    "sha256": "732c16b4c9c30b525cc36ed039e89bf5cb759713d616f5159fdf17c74f6071da"
+    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_Setup_4.8.0.exe",
+    "size": 207559273,
+    "sha256": "a61fa7e10f21fb77713fe4c9539bd269cf76a913361bf3b9a666c228b6db4ef3"
   }
 }

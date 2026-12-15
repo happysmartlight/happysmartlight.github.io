@@ -2,27 +2,27 @@
   "schema": 1,
   "channel": "stable",
   "latest": {
-    "version": "4.8.0",
-    "version_label": "v4.8.0 - December 2026",
+    "version": "4.8.1",
+    "version_label": "v4.8.1 - December 2026",
     "release_date": "2026-12-15",
-    "release_notes": "⚡ Kích hoạt bản quyền bằng mã mua hàng: nhập mã dạng HSL-XXXX-XXXX-XXXX là dùng được ngay, không phải gửi mã máy rồi\nchờ file bản quyền. Cài lại app trên cùng máy thì nhập lại đúng mã đó.\n📨 Tab Update & Log: nút \"Gửi cho kỹ thuật HSL\" gửi báo cáo lỗi cho HSL chỉ với một lần bấm. Bạn xem trước nội dung,\nthêm ghi chú và nhận mã phiếu để trao đổi với kỹ thuật. App không gửi gì khi bạn chưa bấm.\n📢 Thông báo từ HSL (cảnh báo firmware, hướng dẫn mới…) hiện trên một dòng ở đầu cửa sổ. Bấm ✕ để ẩn.",
+    "release_notes": "🪟 Cửa sổ app vừa màn laptop 1366 × 768 khi phóng to, không còn bị lẹm mất phần dưới.\n✏ Tab Vẽ sơ đồ tự do: cột công cụ bên trái tự cuộn khi cửa sổ thấp, không mất công cụ nào.\n🗂 Thanh tab hiện đủ tên cả 9 tab trên màn 1366 px, không còn mũi tên cuộn, chữ \"Update & Log\" không bị cắt.",
     "arch": "arm64",
     "min_macos": "14.0",
-    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_4.8.0_arm64.dmg",
-    "size": 208425367,
-    "sha256": "7a1a55dfe8f7556f502d6668bdd7cfd31a7134f7efb73f1ed50587c8309c7177"
+    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_4.8.1_arm64.dmg",
+    "size": 214784935,
+    "sha256": "5eff32f19be3d7139bfd9800b9cf04adcdb3dcedbc060fb159b2a9420759739a"
   },
   "builds": {
     "arm64": {
-      "version": "4.8.0",
-      "version_label": "v4.8.0 - December 2026",
+      "version": "4.8.1",
+      "version_label": "v4.8.1 - December 2026",
       "release_date": "2026-12-15",
-      "release_notes": "⚡ Kích hoạt bản quyền bằng mã mua hàng: nhập mã dạng HSL-XXXX-XXXX-XXXX là dùng được ngay, không phải gửi mã máy rồi\nchờ file bản quyền. Cài lại app trên cùng máy thì nhập lại đúng mã đó.\n📨 Tab Update & Log: nút \"Gửi cho kỹ thuật HSL\" gửi báo cáo lỗi cho HSL chỉ với một lần bấm. Bạn xem trước nội dung,\nthêm ghi chú và nhận mã phiếu để trao đổi với kỹ thuật. App không gửi gì khi bạn chưa bấm.\n📢 Thông báo từ HSL (cảnh báo firmware, hướng dẫn mới…) hiện trên một dòng ở đầu cửa sổ. Bấm ✕ để ẩn.",
+      "release_notes": "🪟 Cửa sổ app vừa màn laptop 1366 × 768 khi phóng to, không còn bị lẹm mất phần dưới.\n✏ Tab Vẽ sơ đồ tự do: cột công cụ bên trái tự cuộn khi cửa sổ thấp, không mất công cụ nào.\n🗂 Thanh tab hiện đủ tên cả 9 tab trên màn 1366 px, không còn mũi tên cuộn, chữ \"Update & Log\" không bị cắt.",
       "arch": "arm64",
       "min_macos": "14.0",
-      "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_4.8.0_arm64.dmg",
-      "size": 208425367,
-      "sha256": "7a1a55dfe8f7556f502d6668bdd7cfd31a7134f7efb73f1ed50587c8309c7177"
+      "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_4.8.1_arm64.dmg",
+      "size": 214784935,
+      "sha256": "5eff32f19be3d7139bfd9800b9cf04adcdb3dcedbc060fb159b2a9420759739a"
     }
   }
 }

@@ -2,27 +2,27 @@
   "schema": 1,
   "channel": "stable",
   "latest": {
-    "version": "4.8.3",
-    "version_label": "v4.8.3 - December 2026",
+    "version": "4.8.4",
+    "version_label": "v4.8.4 - December 2026",
     "release_date": "2026-12-16",
-    "release_notes": "✅ Tab Thiết bị ARGB: thẻ mạch cho biết mạch có phải mạch chính hãng HSL. Mạch mua trước đây bấm \"Đăng ký\" để HSL xác nhận.",
+    "release_notes": "⚡ App mượt hơn khi có nhiều mạch: mở và rời tab Tạo sơ đồ LED / Vẽ sơ đồ tự do không còn đứng hình, quét mạng\nnhiều mạch nhanh khoảng 3 lần.\n🖼 Tab Matrix Led: chuyển ảnh lớn nhanh khoảng 4 lần.\n✏ Tab Vẽ sơ đồ tự do: \"Tự đi dây\" với sơ đồ lớn tính ở nền, cửa sổ không đứng.\n🔋 Tốn ít CPU hơn khi để app yên.",
     "arch": "arm64",
     "min_macos": "14.0",
-    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_4.8.3_arm64.dmg",
-    "size": 214425670,
-    "sha256": "606e3ec7027faf97d6e741e48722dbabf8514078b2b25e85a34cdd112417c3b5"
+    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_4.8.4_arm64.dmg",
+    "size": 214898982,
+    "sha256": "adf4aff6ebda3a8423838031a7e8f2e3fb30daeffac2955251de3a9a7f3b3143"
   },
   "builds": {
     "arm64": {
-      "version": "4.8.3",
-      "version_label": "v4.8.3 - December 2026",
+      "version": "4.8.4",
+      "version_label": "v4.8.4 - December 2026",
       "release_date": "2026-12-16",
-      "release_notes": "✅ Tab Thiết bị ARGB: thẻ mạch cho biết mạch có phải mạch chính hãng HSL. Mạch mua trước đây bấm \"Đăng ký\" để HSL xác nhận.",
+      "release_notes": "⚡ App mượt hơn khi có nhiều mạch: mở và rời tab Tạo sơ đồ LED / Vẽ sơ đồ tự do không còn đứng hình, quét mạng\nnhiều mạch nhanh khoảng 3 lần.\n🖼 Tab Matrix Led: chuyển ảnh lớn nhanh khoảng 4 lần.\n✏ Tab Vẽ sơ đồ tự do: \"Tự đi dây\" với sơ đồ lớn tính ở nền, cửa sổ không đứng.\n🔋 Tốn ít CPU hơn khi để app yên.",
       "arch": "arm64",
       "min_macos": "14.0",
-      "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_4.8.3_arm64.dmg",
-      "size": 214425670,
-      "sha256": "606e3ec7027faf97d6e741e48722dbabf8514078b2b25e85a34cdd112417c3b5"
+      "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_4.8.4_arm64.dmg",
+      "size": 214898982,
+      "sha256": "adf4aff6ebda3a8423838031a7e8f2e3fb30daeffac2955251de3a9a7f3b3143"
     }
   }
 }

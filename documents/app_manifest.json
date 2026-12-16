@@ -2,13 +2,13 @@
   "schema": 1,
   "channel": "stable",
   "latest": {
-    "version": "4.8.2",
-    "version_label": "v4.8.2 - December 2026",
-    "release_date": "2026-12-15",
-    "release_notes": "🔧 Cải thiện công cụ nạp firmware qua USB.",
+    "version": "4.8.3",
+    "version_label": "v4.8.3 - December 2026",
+    "release_date": "2026-12-16",
+    "release_notes": "✅ Tab Thiết bị ARGB: thẻ mạch cho biết mạch có phải mạch chính hãng HSL. Mạch mua trước đây bấm \"Đăng ký\" để HSL xác nhận.",
     "min_supported_version": "4.5.2",
-    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_Setup_4.8.2.exe",
-    "size": 207570617,
-    "sha256": "75de4e63e3cb6ef540be23d9da8ab9c8a9f153aeeb69c2384fc7cf5009c6e3c6"
+    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_Setup_4.8.3.exe",
+    "size": 207586270,
+    "sha256": "6975650eeab0a0b7e7e1dbe2d9292ccd647feda4bfec870c75031e814fd8be82"
   }
 }

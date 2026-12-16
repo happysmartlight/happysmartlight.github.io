@@ -2,27 +2,27 @@
   "schema": 1,
   "channel": "stable",
   "latest": {
-    "version": "4.8.2",
-    "version_label": "v4.8.2 - December 2026",
-    "release_date": "2026-12-15",
-    "release_notes": "🔧 Cải thiện công cụ nạp firmware qua USB.",
+    "version": "4.8.3",
+    "version_label": "v4.8.3 - December 2026",
+    "release_date": "2026-12-16",
+    "release_notes": "✅ Tab Thiết bị ARGB: thẻ mạch cho biết mạch có phải mạch chính hãng HSL. Mạch mua trước đây bấm \"Đăng ký\" để HSL xác nhận.",
     "arch": "arm64",
     "min_macos": "14.0",
-    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_4.8.2_arm64.dmg",
-    "size": 215254191,
-    "sha256": "4ac447e7bab1bf44b73326e340c482a60aaccc2e3d68924b3e411d0af4c5b7a3"
+    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_4.8.3_arm64.dmg",
+    "size": 214425670,
+    "sha256": "606e3ec7027faf97d6e741e48722dbabf8514078b2b25e85a34cdd112417c3b5"
   },
   "builds": {
     "arm64": {
-      "version": "4.8.2",
-      "version_label": "v4.8.2 - December 2026",
-      "release_date": "2026-12-15",
-      "release_notes": "🔧 Cải thiện công cụ nạp firmware qua USB.",
+      "version": "4.8.3",
+      "version_label": "v4.8.3 - December 2026",
+      "release_date": "2026-12-16",
+      "release_notes": "✅ Tab Thiết bị ARGB: thẻ mạch cho biết mạch có phải mạch chính hãng HSL. Mạch mua trước đây bấm \"Đăng ký\" để HSL xác nhận.",
       "arch": "arm64",
       "min_macos": "14.0",
-      "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_4.8.2_arm64.dmg",
-      "size": 215254191,
-      "sha256": "4ac447e7bab1bf44b73326e340c482a60aaccc2e3d68924b3e411d0af4c5b7a3"
+      "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_4.8.3_arm64.dmg",
+      "size": 214425670,
+      "sha256": "606e3ec7027faf97d6e741e48722dbabf8514078b2b25e85a34cdd112417c3b5"
     }
   }
 }

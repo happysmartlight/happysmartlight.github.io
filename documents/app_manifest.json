@@ -2,13 +2,13 @@
   "schema": 1,
   "channel": "stable",
   "latest": {
-    "version": "4.8.4",
-    "version_label": "v4.8.4 - December 2026",
+    "version": "4.8.5",
+    "version_label": "v4.8.5 - December 2026",
     "release_date": "2026-12-16",
-    "release_notes": "⚡ App mượt hơn khi có nhiều mạch: mở và rời tab Tạo sơ đồ LED / Vẽ sơ đồ tự do không còn đứng hình, quét mạng\nnhiều mạch nhanh khoảng 3 lần.\n🖼 Tab Matrix Led: chuyển ảnh lớn nhanh khoảng 4 lần.\n✏ Tab Vẽ sơ đồ tự do: \"Tự đi dây\" với sơ đồ lớn tính ở nền, cửa sổ không đứng.\n🔋 Tốn ít CPU hơn khi để app yên.",
+    "release_notes": "📶 Cấu hình WiFi qua USB cho nhiều mạch cùng lúc: tick các cổng, bấm Gửi WiFi một lần. Bảng hiện trạng thái, tiến\ntrình và IP của từng mạch; bấm đúp IP để mở trang của mạch, nút \"Sao chép IP\" chép mọi IP.\n✨ Mạch vừa vào WiFi tự hiện ở Tab Thiết bị ARGB, không cần bấm Quét mạng.",
     "min_supported_version": "4.5.2",
-    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_Setup_4.8.4.exe",
-    "size": 207631496,
-    "sha256": "479a381850cc0d661ce91bd4e3e0ef0e0444fa0d14d2a5fbc3271d2ee0aa8db7"
+    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_Setup_4.8.5.exe",
+    "size": 207647399,
+    "sha256": "0c6fe049d6aca2078c05defc1f993231cc6de051b43d22d47dd500283f9b5aaf"
   }
 }

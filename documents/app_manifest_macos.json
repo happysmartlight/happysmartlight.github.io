@@ -2,27 +2,27 @@
   "schema": 1,
   "channel": "stable",
   "latest": {
-    "version": "4.8.6",
-    "version_label": "v4.8.6 - December 2026",
+    "version": "4.8.7",
+    "version_label": "v4.8.7 - December 2026",
     "release_date": "2026-12-17",
     "release_notes": "🔧 Sửa lỗi nhỏ và cải thiện độ ổn định.",
     "arch": "arm64",
     "min_macos": "14.0",
-    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_4.8.6_arm64.dmg",
-    "size": 213499793,
-    "sha256": "339acc33f659d4cbe49b433dde19a1b2e9b8b8d6402c931caed9e291487d124d"
+    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_4.8.7_arm64.dmg",
+    "size": 213498350,
+    "sha256": "54529d9040f941e99d5de381a1f7ddcd4052e7f567ab71c4247618767c0f907f"
   },
   "builds": {
     "arm64": {
-      "version": "4.8.6",
-      "version_label": "v4.8.6 - December 2026",
+      "version": "4.8.7",
+      "version_label": "v4.8.7 - December 2026",
       "release_date": "2026-12-17",
       "release_notes": "🔧 Sửa lỗi nhỏ và cải thiện độ ổn định.",
       "arch": "arm64",
       "min_macos": "14.0",
-      "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_4.8.6_arm64.dmg",
-      "size": 213499793,
-      "sha256": "339acc33f659d4cbe49b433dde19a1b2e9b8b8d6402c931caed9e291487d124d"
+      "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_4.8.7_arm64.dmg",
+      "size": 213498350,
+      "sha256": "54529d9040f941e99d5de381a1f7ddcd4052e7f567ab71c4247618767c0f907f"
     }
   }
 }

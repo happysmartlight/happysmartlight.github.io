@@ -2,27 +2,27 @@
   "schema": 1,
   "channel": "stable",
   "latest": {
-    "version": "4.8.7",
-    "version_label": "v4.8.7 - December 2026",
+    "version": "4.8.8",
+    "version_label": "v4.8.8 - December 2026",
     "release_date": "2026-12-17",
-    "release_notes": "🔧 Sửa lỗi nhỏ và cải thiện độ ổn định.",
+    "release_notes": "🔌 Nạp firmware / cấu hình WiFi qua USB: chỉ hiện cổng của mạch. Cổng máy in, chuột, Bluetooth… được ẩn để không\nchọn nhầm; dòng trạng thái cho biết đã ẩn bao nhiêu cổng.",
     "arch": "arm64",
     "min_macos": "14.0",
-    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_4.8.7_arm64.dmg",
-    "size": 213498350,
-    "sha256": "54529d9040f941e99d5de381a1f7ddcd4052e7f567ab71c4247618767c0f907f"
+    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_4.8.8_arm64.dmg",
+    "size": 211408017,
+    "sha256": "b37bce0ca6dd0931a22a42249a879be9ec80747c04338c661b4b4355e6803c81"
   },
   "builds": {
     "arm64": {
-      "version": "4.8.7",
-      "version_label": "v4.8.7 - December 2026",
+      "version": "4.8.8",
+      "version_label": "v4.8.8 - December 2026",
       "release_date": "2026-12-17",
-      "release_notes": "🔧 Sửa lỗi nhỏ và cải thiện độ ổn định.",
+      "release_notes": "🔌 Nạp firmware / cấu hình WiFi qua USB: chỉ hiện cổng của mạch. Cổng máy in, chuột, Bluetooth… được ẩn để không\nchọn nhầm; dòng trạng thái cho biết đã ẩn bao nhiêu cổng.",
       "arch": "arm64",
       "min_macos": "14.0",
-      "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_4.8.7_arm64.dmg",
-      "size": 213498350,
-      "sha256": "54529d9040f941e99d5de381a1f7ddcd4052e7f567ab71c4247618767c0f907f"
+      "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_4.8.8_arm64.dmg",
+      "size": 211408017,
+      "sha256": "b37bce0ca6dd0931a22a42249a879be9ec80747c04338c661b4b4355e6803c81"
     }
   }
 }

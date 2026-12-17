@@ -2,13 +2,13 @@
   "schema": 1,
   "channel": "stable",
   "latest": {
-    "version": "4.8.6",
-    "version_label": "v4.8.6 - December 2026",
+    "version": "4.8.7",
+    "version_label": "v4.8.7 - December 2026",
     "release_date": "2026-12-17",
     "release_notes": "🔧 Sửa lỗi nhỏ và cải thiện độ ổn định.",
     "min_supported_version": "4.5.2",
-    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_Setup_4.8.6.exe",
-    "size": 207691889,
-    "sha256": "922720f2af04f349f9e780032ad8d0ee84ee04c085c3dcfa6ac2d8c2efddc30b"
+    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_Setup_4.8.7.exe",
+    "size": 207922657,
+    "sha256": "011a2130b8aabb16cc7fb7189d52dd107fdc081a8d330c9526f277323e522a27"
   }
 }

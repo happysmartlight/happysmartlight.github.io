@@ -2,27 +2,27 @@
   "schema": 1,
   "channel": "stable",
   "latest": {
-    "version": "4.8.5",
-    "version_label": "v4.8.5 - December 2026",
-    "release_date": "2026-12-16",
-    "release_notes": "📶 Cấu hình WiFi qua USB cho nhiều mạch cùng lúc: tick các cổng, bấm Gửi WiFi một lần. Bảng hiện trạng thái, tiến\ntrình và IP của từng mạch; bấm đúp IP để mở trang của mạch, nút \"Sao chép IP\" chép mọi IP.\n✨ Mạch vừa vào WiFi tự hiện ở Tab Thiết bị ARGB, không cần bấm Quét mạng.",
+    "version": "4.8.6",
+    "version_label": "v4.8.6 - December 2026",
+    "release_date": "2026-12-17",
+    "release_notes": "🔧 Sửa lỗi nhỏ và cải thiện độ ổn định.",
     "arch": "arm64",
     "min_macos": "14.0",
-    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_4.8.5_arm64.dmg",
-    "size": 214884149,
-    "sha256": "5b7e1ced1d519f2ba7ec06be23bc83869e20ccb140237b75d9371201dec540eb"
+    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_4.8.6_arm64.dmg",
+    "size": 213499793,
+    "sha256": "339acc33f659d4cbe49b433dde19a1b2e9b8b8d6402c931caed9e291487d124d"
   },
   "builds": {
     "arm64": {
-      "version": "4.8.5",
-      "version_label": "v4.8.5 - December 2026",
-      "release_date": "2026-12-16",
-      "release_notes": "📶 Cấu hình WiFi qua USB cho nhiều mạch cùng lúc: tick các cổng, bấm Gửi WiFi một lần. Bảng hiện trạng thái, tiến\ntrình và IP của từng mạch; bấm đúp IP để mở trang của mạch, nút \"Sao chép IP\" chép mọi IP.\n✨ Mạch vừa vào WiFi tự hiện ở Tab Thiết bị ARGB, không cần bấm Quét mạng.",
+      "version": "4.8.6",
+      "version_label": "v4.8.6 - December 2026",
+      "release_date": "2026-12-17",
+      "release_notes": "🔧 Sửa lỗi nhỏ và cải thiện độ ổn định.",
       "arch": "arm64",
       "min_macos": "14.0",
-      "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_4.8.5_arm64.dmg",
-      "size": 214884149,
-      "sha256": "5b7e1ced1d519f2ba7ec06be23bc83869e20ccb140237b75d9371201dec540eb"
+      "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_4.8.6_arm64.dmg",
+      "size": 213499793,
+      "sha256": "339acc33f659d4cbe49b433dde19a1b2e9b8b8d6402c931caed9e291487d124d"
     }
   }
 }

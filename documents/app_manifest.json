@@ -2,13 +2,13 @@
   "schema": 1,
   "channel": "stable",
   "latest": {
-    "version": "4.8.8",
-    "version_label": "v4.8.8 - December 2026",
-    "release_date": "2026-12-17",
-    "release_notes": "🔌 Nạp firmware / cấu hình WiFi qua USB: chỉ hiện cổng của mạch. Cổng máy in, chuột, Bluetooth… được ẩn để không\nchọn nhầm; dòng trạng thái cho biết đã ẩn bao nhiêu cổng.",
+    "version": "4.8.9",
+    "version_label": "v4.8.9 - December 2026",
+    "release_date": "2026-12-18",
+    "release_notes": "☁ Kiểm tra bản cập nhật Tool và firmware nhanh hơn, luôn thấy ngay bản mới nhất (máy chủ mới, tự dùng máy chủ cũ\nkhi cần).\n📝 Ghi chú bản cập nhật firmware hiện tiếng Việt có dấu, mỗi ý một dòng.",
     "min_supported_version": "4.5.2",
-    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_Setup_4.8.8.exe",
-    "size": 207932566,
-    "sha256": "8180ec8c73a67d8ca0d85dec457f0f2b07bf4ab94e981209b0ec42d081855564"
+    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_Setup_4.8.9.exe",
+    "size": 207933587,
+    "sha256": "8d95928f79289a84e713553ae2ac804adb483244ee55492c0f6bb939bba9992c"
   }
 }

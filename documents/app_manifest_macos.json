@@ -2,27 +2,27 @@
   "schema": 1,
   "channel": "stable",
   "latest": {
-    "version": "4.9.0",
-    "version_label": "v4.9.0 - December 2026",
+    "version": "5.0.0",
+    "version_label": "v5.0.0 - December 2026",
     "release_date": "2026-12-19",
-    "release_notes": "✨ Tab Timecode: ô Hiệu ứng / Bảng màu chạy động như đèn thật, nhìn là biết hiệu ứng trông thế nào.\n🎞 Preset hiệu ứng cũng chạy động (ô nhỏ, ô to và khi rê chuột). Ô preset trên màn hình lớn nhỏ gọn hơn, hiện được\nnhiều preset hơn.\n🔍 Rê chuột lên hiệu ứng: hiệu ứng dải LED hiện trên một hàng LED, hiệu ứng ma trận hiện đúng hình hơn.\n↕ Đổi thứ tự mạch trên timeline: chuột phải tên mạch → \"Đưa lên trên / Đưa xuống dưới\", hoặc kéo thả / bấm ▲ ▼ trong\nhộp \"Mạch trong dự án\". Thứ tự được lưu cùng dự án.",
+    "release_notes": "🧩 Tab Tạo sơ đồ LED: ghép nhiều tấm kiểu \"Mỗi tấm một cổng\" cho cờ LED, bảng LED dùng nhiều cổng P15, P16, P17,\nP18. Các tấm đi dây giống hệt nhau: tắt / bật ô ở một tấm là mọi tấm cùng đổi, không phải vẽ lại từng cổng.\n🔌 Nhãn cổng trên từng tấm, bấm để đổi cổng. Hàng \"Thứ tự cổng\" tự lấy theo mạch đang chọn; sơ đồ khác thứ tự cổng\ncủa mạch thì báo ngay và không cho gửi, bấm \"Theo mạch\" là sửa xong.\n↪ Ghép nhiều tấm: mỗi tấm hiện đủ vòng cung quay đầu và mũi tên dây vào / ra, dễ nhìn cách đi dây.",
     "arch": "arm64",
     "min_macos": "14.0",
-    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_4.9.0_arm64.dmg",
-    "size": 214605382,
-    "sha256": "a4aaa94495c9ee9be2b44a4826f70929499eec36b62f31799c2081c4d40e7569"
+    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_5.0.0_arm64.dmg",
+    "size": 206419087,
+    "sha256": "2baf7ea8162de221ac3182f960fddc8f197118b841bf744db58485e1aa7b85b0"
   },
   "builds": {
     "arm64": {
-      "version": "4.9.0",
-      "version_label": "v4.9.0 - December 2026",
+      "version": "5.0.0",
+      "version_label": "v5.0.0 - December 2026",
       "release_date": "2026-12-19",
-      "release_notes": "✨ Tab Timecode: ô Hiệu ứng / Bảng màu chạy động như đèn thật, nhìn là biết hiệu ứng trông thế nào.\n🎞 Preset hiệu ứng cũng chạy động (ô nhỏ, ô to và khi rê chuột). Ô preset trên màn hình lớn nhỏ gọn hơn, hiện được\nnhiều preset hơn.\n🔍 Rê chuột lên hiệu ứng: hiệu ứng dải LED hiện trên một hàng LED, hiệu ứng ma trận hiện đúng hình hơn.\n↕ Đổi thứ tự mạch trên timeline: chuột phải tên mạch → \"Đưa lên trên / Đưa xuống dưới\", hoặc kéo thả / bấm ▲ ▼ trong\nhộp \"Mạch trong dự án\". Thứ tự được lưu cùng dự án.",
+      "release_notes": "🧩 Tab Tạo sơ đồ LED: ghép nhiều tấm kiểu \"Mỗi tấm một cổng\" cho cờ LED, bảng LED dùng nhiều cổng P15, P16, P17,\nP18. Các tấm đi dây giống hệt nhau: tắt / bật ô ở một tấm là mọi tấm cùng đổi, không phải vẽ lại từng cổng.\n🔌 Nhãn cổng trên từng tấm, bấm để đổi cổng. Hàng \"Thứ tự cổng\" tự lấy theo mạch đang chọn; sơ đồ khác thứ tự cổng\ncủa mạch thì báo ngay và không cho gửi, bấm \"Theo mạch\" là sửa xong.\n↪ Ghép nhiều tấm: mỗi tấm hiện đủ vòng cung quay đầu và mũi tên dây vào / ra, dễ nhìn cách đi dây.",
       "arch": "arm64",
       "min_macos": "14.0",
-      "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_4.9.0_arm64.dmg",
-      "size": 214605382,
-      "sha256": "a4aaa94495c9ee9be2b44a4826f70929499eec36b62f31799c2081c4d40e7569"
+      "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_5.0.0_arm64.dmg",
+      "size": 206419087,
+      "sha256": "2baf7ea8162de221ac3182f960fddc8f197118b841bf744db58485e1aa7b85b0"
     }
   }
 }

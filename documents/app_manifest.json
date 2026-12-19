@@ -2,13 +2,13 @@
   "schema": 1,
   "channel": "stable",
   "latest": {
-    "version": "4.8.9",
-    "version_label": "v4.8.9 - December 2026",
-    "release_date": "2026-12-18",
-    "release_notes": "☁ Kiểm tra bản cập nhật Tool và firmware nhanh hơn, luôn thấy ngay bản mới nhất (máy chủ mới, tự dùng máy chủ cũ\nkhi cần).\n📝 Ghi chú bản cập nhật firmware hiện tiếng Việt có dấu, mỗi ý một dòng.",
+    "version": "4.9.0",
+    "version_label": "v4.9.0 - December 2026",
+    "release_date": "2026-12-19",
+    "release_notes": "✨ Tab Timecode: ô Hiệu ứng / Bảng màu chạy động như đèn thật, nhìn là biết hiệu ứng trông thế nào.\n🎞 Preset hiệu ứng cũng chạy động (ô nhỏ, ô to và khi rê chuột). Ô preset trên màn hình lớn nhỏ gọn hơn, hiện được\nnhiều preset hơn.\n🔍 Rê chuột lên hiệu ứng: hiệu ứng dải LED hiện trên một hàng LED, hiệu ứng ma trận hiện đúng hình hơn.\n↕ Đổi thứ tự mạch trên timeline: chuột phải tên mạch → \"Đưa lên trên / Đưa xuống dưới\", hoặc kéo thả / bấm ▲ ▼ trong\nhộp \"Mạch trong dự án\". Thứ tự được lưu cùng dự án.",
     "min_supported_version": "4.5.2",
-    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_Setup_4.8.9.exe",
-    "size": 207933587,
-    "sha256": "8d95928f79289a84e713553ae2ac804adb483244ee55492c0f6bb939bba9992c"
+    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_Setup_4.9.0.exe",
+    "size": 207964464,
+    "sha256": "3540ff9e12023f4b875e2b0cc3c669ba14c1add9c89e6855b3bbf772f064c0b3"
   }
 }

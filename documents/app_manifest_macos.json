@@ -2,27 +2,27 @@
   "schema": 1,
   "channel": "stable",
   "latest": {
-    "version": "4.8.9",
-    "version_label": "v4.8.9 - December 2026",
-    "release_date": "2026-12-18",
-    "release_notes": "☁ Kiểm tra bản cập nhật Tool và firmware nhanh hơn, luôn thấy ngay bản mới nhất (máy chủ mới, tự dùng máy chủ cũ\nkhi cần).\n📝 Ghi chú bản cập nhật firmware hiện tiếng Việt có dấu, mỗi ý một dòng.",
+    "version": "4.9.0",
+    "version_label": "v4.9.0 - December 2026",
+    "release_date": "2026-12-19",
+    "release_notes": "✨ Tab Timecode: ô Hiệu ứng / Bảng màu chạy động như đèn thật, nhìn là biết hiệu ứng trông thế nào.\n🎞 Preset hiệu ứng cũng chạy động (ô nhỏ, ô to và khi rê chuột). Ô preset trên màn hình lớn nhỏ gọn hơn, hiện được\nnhiều preset hơn.\n🔍 Rê chuột lên hiệu ứng: hiệu ứng dải LED hiện trên một hàng LED, hiệu ứng ma trận hiện đúng hình hơn.\n↕ Đổi thứ tự mạch trên timeline: chuột phải tên mạch → \"Đưa lên trên / Đưa xuống dưới\", hoặc kéo thả / bấm ▲ ▼ trong\nhộp \"Mạch trong dự án\". Thứ tự được lưu cùng dự án.",
     "arch": "arm64",
     "min_macos": "14.0",
-    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_4.8.9_arm64.dmg",
-    "size": 212458140,
-    "sha256": "f4e59f74a1e848546ed8e56c90b042bd9dc3c0ace7e91df7a6fefc8096c1953e"
+    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_4.9.0_arm64.dmg",
+    "size": 214605382,
+    "sha256": "a4aaa94495c9ee9be2b44a4826f70929499eec36b62f31799c2081c4d40e7569"
   },
   "builds": {
     "arm64": {
-      "version": "4.8.9",
-      "version_label": "v4.8.9 - December 2026",
-      "release_date": "2026-12-18",
-      "release_notes": "☁ Kiểm tra bản cập nhật Tool và firmware nhanh hơn, luôn thấy ngay bản mới nhất (máy chủ mới, tự dùng máy chủ cũ\nkhi cần).\n📝 Ghi chú bản cập nhật firmware hiện tiếng Việt có dấu, mỗi ý một dòng.",
+      "version": "4.9.0",
+      "version_label": "v4.9.0 - December 2026",
+      "release_date": "2026-12-19",
+      "release_notes": "✨ Tab Timecode: ô Hiệu ứng / Bảng màu chạy động như đèn thật, nhìn là biết hiệu ứng trông thế nào.\n🎞 Preset hiệu ứng cũng chạy động (ô nhỏ, ô to và khi rê chuột). Ô preset trên màn hình lớn nhỏ gọn hơn, hiện được\nnhiều preset hơn.\n🔍 Rê chuột lên hiệu ứng: hiệu ứng dải LED hiện trên một hàng LED, hiệu ứng ma trận hiện đúng hình hơn.\n↕ Đổi thứ tự mạch trên timeline: chuột phải tên mạch → \"Đưa lên trên / Đưa xuống dưới\", hoặc kéo thả / bấm ▲ ▼ trong\nhộp \"Mạch trong dự án\". Thứ tự được lưu cùng dự án.",
       "arch": "arm64",
       "min_macos": "14.0",
-      "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_4.8.9_arm64.dmg",
-      "size": 212458140,
-      "sha256": "f4e59f74a1e848546ed8e56c90b042bd9dc3c0ace7e91df7a6fefc8096c1953e"
+      "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_4.9.0_arm64.dmg",
+      "size": 214605382,
+      "sha256": "a4aaa94495c9ee9be2b44a4826f70929499eec36b62f31799c2081c4d40e7569"
     }
   }
 }

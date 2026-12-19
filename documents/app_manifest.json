@@ -2,13 +2,13 @@
   "schema": 1,
   "channel": "stable",
   "latest": {
-    "version": "5.0.0",
-    "version_label": "v5.0.0 - December 2026",
+    "version": "5.0.1",
+    "version_label": "v5.0.1 - December 2026",
     "release_date": "2026-12-19",
-    "release_notes": "🧩 Tab Tạo sơ đồ LED: ghép nhiều tấm kiểu \"Mỗi tấm một cổng\" cho cờ LED, bảng LED dùng nhiều cổng P15, P16, P17,\nP18. Các tấm đi dây giống hệt nhau: tắt / bật ô ở một tấm là mọi tấm cùng đổi, không phải vẽ lại từng cổng.\n🔌 Nhãn cổng trên từng tấm, bấm để đổi cổng. Hàng \"Thứ tự cổng\" tự lấy theo mạch đang chọn; sơ đồ khác thứ tự cổng\ncủa mạch thì báo ngay và không cho gửi, bấm \"Theo mạch\" là sửa xong.\n↪ Ghép nhiều tấm: mỗi tấm hiện đủ vòng cung quay đầu và mũi tên dây vào / ra, dễ nhìn cách đi dây.",
+    "release_notes": "🔁 Tab Cấu hình phần cứng: \"Tự đặt vị trí bắt đầu cho từng cổng\". Bấm \"Mọi cổng cùng tín hiệu\" là các cổng P15, P16,\nP17, P18 sáng giống hệt nhau (cờ LED, bảng LED mỗi cổng đi dây giống nhau).\n🔆 Nguồn và độ sáng đủ như trang web của mạch: thanh trượt \"Độ sáng toàn cục\", bật / tắt giới hạn độ sáng tự động,\ngiới hạn theo từng cổng, nút \"Gợi ý\" dòng tối đa theo loại đạo cụ (POI 1.200 mA, giáp LED 4.000 mA, ma trận\n6.000 mA, cờ LED 10.000 mA).\n⏻ Tab Thiết bị ARGB: nút \"Khởi động lại\" mạch. Chuột phải thẻ mạch có menu nhanh (bật / tắt LED, LED trực tiếp, Web\nUI, khởi động lại, mở ở Tab Cấu hình phần cứng, sao chép IP).\n🗑 Xoá nhiều mạch ảo cùng lúc.",
     "min_supported_version": "5.0.0",
-    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_Setup_5.0.0.exe",
-    "size": 207979765,
-    "sha256": "9971b10aafb9c92f6936c8ec73ebfa47b8dcefae2657e6d36414d4951124ebae"
+    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_Setup_5.0.1.exe",
+    "size": 208017178,
+    "sha256": "c5ff51b2f68e0dc2c564a03af612c8e88c433300f10c847a42b4484126b6c634"
   }
 }

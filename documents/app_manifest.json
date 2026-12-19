@@ -2,13 +2,13 @@
   "schema": 1,
   "channel": "stable",
   "latest": {
-    "version": "4.9.0",
-    "version_label": "v4.9.0 - December 2026",
+    "version": "5.0.0",
+    "version_label": "v5.0.0 - December 2026",
     "release_date": "2026-12-19",
-    "release_notes": "✨ Tab Timecode: ô Hiệu ứng / Bảng màu chạy động như đèn thật, nhìn là biết hiệu ứng trông thế nào.\n🎞 Preset hiệu ứng cũng chạy động (ô nhỏ, ô to và khi rê chuột). Ô preset trên màn hình lớn nhỏ gọn hơn, hiện được\nnhiều preset hơn.\n🔍 Rê chuột lên hiệu ứng: hiệu ứng dải LED hiện trên một hàng LED, hiệu ứng ma trận hiện đúng hình hơn.\n↕ Đổi thứ tự mạch trên timeline: chuột phải tên mạch → \"Đưa lên trên / Đưa xuống dưới\", hoặc kéo thả / bấm ▲ ▼ trong\nhộp \"Mạch trong dự án\". Thứ tự được lưu cùng dự án.",
-    "min_supported_version": "4.5.2",
-    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_Setup_4.9.0.exe",
-    "size": 207964464,
-    "sha256": "3540ff9e12023f4b875e2b0cc3c669ba14c1add9c89e6855b3bbf772f064c0b3"
+    "release_notes": "🧩 Tab Tạo sơ đồ LED: ghép nhiều tấm kiểu \"Mỗi tấm một cổng\" cho cờ LED, bảng LED dùng nhiều cổng P15, P16, P17,\nP18. Các tấm đi dây giống hệt nhau: tắt / bật ô ở một tấm là mọi tấm cùng đổi, không phải vẽ lại từng cổng.\n🔌 Nhãn cổng trên từng tấm, bấm để đổi cổng. Hàng \"Thứ tự cổng\" tự lấy theo mạch đang chọn; sơ đồ khác thứ tự cổng\ncủa mạch thì báo ngay và không cho gửi, bấm \"Theo mạch\" là sửa xong.\n↪ Ghép nhiều tấm: mỗi tấm hiện đủ vòng cung quay đầu và mũi tên dây vào / ra, dễ nhìn cách đi dây.",
+    "min_supported_version": "5.0.0",
+    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_Setup_5.0.0.exe",
+    "size": 207979765,
+    "sha256": "9971b10aafb9c92f6936c8ec73ebfa47b8dcefae2657e6d36414d4951124ebae"
   }
 }

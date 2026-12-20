@@ -2,13 +2,13 @@
   "schema": 1,
   "channel": "stable",
   "latest": {
-    "version": "5.0.1",
-    "version_label": "v5.0.1 - December 2026",
-    "release_date": "2026-12-19",
-    "release_notes": "🔁 Tab Cấu hình phần cứng: \"Tự đặt vị trí bắt đầu cho từng cổng\". Bấm \"Mọi cổng cùng tín hiệu\" là các cổng P15, P16,\nP17, P18 sáng giống hệt nhau (cờ LED, bảng LED mỗi cổng đi dây giống nhau).\n🔆 Nguồn và độ sáng đủ như trang web của mạch: thanh trượt \"Độ sáng toàn cục\", bật / tắt giới hạn độ sáng tự động,\ngiới hạn theo từng cổng, nút \"Gợi ý\" dòng tối đa theo loại đạo cụ (POI 1.200 mA, giáp LED 4.000 mA, ma trận\n6.000 mA, cờ LED 10.000 mA).\n⏻ Tab Thiết bị ARGB: nút \"Khởi động lại\" mạch. Chuột phải thẻ mạch có menu nhanh (bật / tắt LED, LED trực tiếp, Web\nUI, khởi động lại, mở ở Tab Cấu hình phần cứng, sao chép IP).\n🗑 Xoá nhiều mạch ảo cùng lúc.",
+    "version": "5.0.2",
+    "version_label": "v5.0.2 - December 2026",
+    "release_date": "2026-12-20",
+    "release_notes": "🔢 Số LED trên Tab Tạo sơ đồ LED và Tab Vẽ sơ đồ tự do giờ đếm từ 1 (LED 1, cột 1, hàng 1), dễ hình dung hơn. Ô gõ số\ncủa Vẽ sơ đồ tự do cũng nhận số từ 1. File sơ đồ xuất ra và gửi lên mạch không đổi.\n🇻🇳 Preset do Tab Timecode tạo ra hiện tên hiệu ứng / bảng màu tiếng Việt (\"TMP Tung hứng + Mặc định\") ở Tab Thiết bị\nARGB và Tab Timecode; tìm được bằng cả tên tiếng Việt lẫn tên gốc.\n🔘 Tab Cấu hình phần cứng: chân nút bấm chỉ còn P40 (chân nút thật của mạch), tránh chọn nhầm.\n🔌 Các mức gợi ý \"Dòng tối đa của nguồn\" hiện thẳng thành nút bấm theo loại đạo cụ. Bấm đúp \"Tổng số LED\" để sang\ntab Port LED sửa số LED.",
     "min_supported_version": "5.0.0",
-    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_Setup_5.0.1.exe",
-    "size": 208017178,
-    "sha256": "c5ff51b2f68e0dc2c564a03af612c8e88c433300f10c847a42b4484126b6c634"
+    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_Setup_5.0.2.exe",
+    "size": 208015768,
+    "sha256": "05a0fc95fce0b33ef23fd0bb3c20ca312d8c9039eb8787336600584a7fefb0a5"
   }
 }

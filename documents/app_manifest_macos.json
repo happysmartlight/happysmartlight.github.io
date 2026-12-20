@@ -2,27 +2,27 @@
   "schema": 1,
   "channel": "stable",
   "latest": {
-    "version": "5.0.2",
-    "version_label": "v5.0.2 - December 2026",
+    "version": "5.0.3",
+    "version_label": "v5.0.3 - December 2026",
     "release_date": "2026-12-20",
-    "release_notes": "🔢 Số LED trên Tab Tạo sơ đồ LED và Tab Vẽ sơ đồ tự do giờ đếm từ 1 (LED 1, cột 1, hàng 1), dễ hình dung hơn. Ô gõ số\ncủa Vẽ sơ đồ tự do cũng nhận số từ 1. File sơ đồ xuất ra và gửi lên mạch không đổi.\n🇻🇳 Preset do Tab Timecode tạo ra hiện tên hiệu ứng / bảng màu tiếng Việt (\"TMP Tung hứng + Mặc định\") ở Tab Thiết bị\nARGB và Tab Timecode; tìm được bằng cả tên tiếng Việt lẫn tên gốc.\n🔘 Tab Cấu hình phần cứng: chân nút bấm chỉ còn P40 (chân nút thật của mạch), tránh chọn nhầm.\n🔌 Các mức gợi ý \"Dòng tối đa của nguồn\" hiện thẳng thành nút bấm theo loại đạo cụ. Bấm đúp \"Tổng số LED\" để sang\ntab Port LED sửa số LED.",
+    "release_notes": "⏻ \"Preset khi khởi động\" giờ có tác dụng: chọn preset (vd Show 1 = 249) rồi Lưu cấu hình là cắm điện mạch chạy đúng\npreset đó. Trước đây mạch luôn chạy lại hình lúc tắt (tự lưu trạng thái - Autosave) nên bỏ qua preset này. Tool tự\ntắt \"Tự chạy lại hình lúc tắt\" khi bạn chọn preset, bật lại khi chọn \"Không gán\". Mạch đã đặt bằng Tool cũ: mở Tab\nCấu hình phần cứng, bấm Lưu cấu hình một lần.\n☑ Tab Thiết bị ARGB: \"Chạy khi khởi động\" (menu chuột phải, hộp lưu / sửa preset) cũng có tác dụng như trên.",
     "arch": "arm64",
     "min_macos": "14.0",
-    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_5.0.2_arm64.dmg",
-    "size": 213602950,
-    "sha256": "67cb7a0bbcab88cea390a0a5639c8be11c2f6491f0cce8bf4ea0a14de2da2c27"
+    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_5.0.3_arm64.dmg",
+    "size": 212561726,
+    "sha256": "1c64008181de0734e265e7467cd98665d87ef8b00e17d1eaad823086b06c5eb6"
   },
   "builds": {
     "arm64": {
-      "version": "5.0.2",
-      "version_label": "v5.0.2 - December 2026",
+      "version": "5.0.3",
+      "version_label": "v5.0.3 - December 2026",
       "release_date": "2026-12-20",
-      "release_notes": "🔢 Số LED trên Tab Tạo sơ đồ LED và Tab Vẽ sơ đồ tự do giờ đếm từ 1 (LED 1, cột 1, hàng 1), dễ hình dung hơn. Ô gõ số\ncủa Vẽ sơ đồ tự do cũng nhận số từ 1. File sơ đồ xuất ra và gửi lên mạch không đổi.\n🇻🇳 Preset do Tab Timecode tạo ra hiện tên hiệu ứng / bảng màu tiếng Việt (\"TMP Tung hứng + Mặc định\") ở Tab Thiết bị\nARGB và Tab Timecode; tìm được bằng cả tên tiếng Việt lẫn tên gốc.\n🔘 Tab Cấu hình phần cứng: chân nút bấm chỉ còn P40 (chân nút thật của mạch), tránh chọn nhầm.\n🔌 Các mức gợi ý \"Dòng tối đa của nguồn\" hiện thẳng thành nút bấm theo loại đạo cụ. Bấm đúp \"Tổng số LED\" để sang\ntab Port LED sửa số LED.",
+      "release_notes": "⏻ \"Preset khi khởi động\" giờ có tác dụng: chọn preset (vd Show 1 = 249) rồi Lưu cấu hình là cắm điện mạch chạy đúng\npreset đó. Trước đây mạch luôn chạy lại hình lúc tắt (tự lưu trạng thái - Autosave) nên bỏ qua preset này. Tool tự\ntắt \"Tự chạy lại hình lúc tắt\" khi bạn chọn preset, bật lại khi chọn \"Không gán\". Mạch đã đặt bằng Tool cũ: mở Tab\nCấu hình phần cứng, bấm Lưu cấu hình một lần.\n☑ Tab Thiết bị ARGB: \"Chạy khi khởi động\" (menu chuột phải, hộp lưu / sửa preset) cũng có tác dụng như trên.",
       "arch": "arm64",
       "min_macos": "14.0",
-      "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_5.0.2_arm64.dmg",
-      "size": 213602950,
-      "sha256": "67cb7a0bbcab88cea390a0a5639c8be11c2f6491f0cce8bf4ea0a14de2da2c27"
+      "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_5.0.3_arm64.dmg",
+      "size": 212561726,
+      "sha256": "1c64008181de0734e265e7467cd98665d87ef8b00e17d1eaad823086b06c5eb6"
     }
   }
 }

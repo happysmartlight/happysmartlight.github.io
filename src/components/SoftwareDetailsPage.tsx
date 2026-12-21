@@ -117,7 +117,7 @@ const POI_SCREENSHOTS: (ZoomGalleryItem & { desc: string })[] = [
   {
     url: "/img/poi-hsl-studio/poi-hsl-studio-cong-cu-poi.webp",
     label: "Công cụ POI & bảng tất cả gậy",
-    desc: "Kéo-thả ảnh, chỉnh tốc độ quay, xem trước vòng quay, theo dõi sóng / bộ nhớ / nhiệt độ từng gậy.",
+    desc: "Kéo-thả ảnh, chỉnh tốc độ quay, xem trước vòng quay; preset trên gậy hiện hình khi quay; bảng sóng / bộ nhớ / nhiệt độ từng gậy.",
     alt: "Giao diện Công cụ POI của POI HSL Studio với bảng trạng thái nhiều gậy POI",
   },
   {
@@ -134,9 +134,9 @@ const POI_SCREENSHOTS: (ZoomGalleryItem & { desc: string })[] = [
   },
   {
     url: "/img/poi-hsl-studio/poi-hsl-studio-timecode.webp",
-    label: "Timecode theo nhạc",
-    desc: "Sắp xếp ảnh và hiệu ứng theo bài nhạc, cả đội POI chạy đồng bộ.",
-    alt: "Tab Timecode của POI HSL Studio: nhạc và chuỗi hiệu ứng cho từng gậy POI",
+    label: "Timecode & khung Mô phỏng",
+    desc: "Dải thư viện gọn phía trên, khung Mô phỏng xem gậy quay ngay trong app, timeline ảnh và hiệu ứng theo nhạc cho cả đội.",
+    alt: "Tab Timecode của POI HSL Studio 2.0: dải thư viện hiệu ứng, bảng màu, preset; khung Mô phỏng các gậy POI đang xoay; timeline theo nhạc cho từng gậy",
   },
 ];
 

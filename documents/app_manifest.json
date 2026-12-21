@@ -2,13 +2,13 @@
   "schema": 1,
   "channel": "stable",
   "latest": {
-    "version": "5.0.3",
-    "version_label": "v5.0.3 - December 2026",
-    "release_date": "2026-12-20",
-    "release_notes": "⏻ \"Preset khi khởi động\" giờ có tác dụng: chọn preset (vd Show 1 = 249) rồi Lưu cấu hình là cắm điện mạch chạy đúng\npreset đó. Trước đây mạch luôn chạy lại hình lúc tắt (tự lưu trạng thái - Autosave) nên bỏ qua preset này. Tool tự\ntắt \"Tự chạy lại hình lúc tắt\" khi bạn chọn preset, bật lại khi chọn \"Không gán\". Mạch đã đặt bằng Tool cũ: mở Tab\nCấu hình phần cứng, bấm Lưu cấu hình một lần.\n☑ Tab Thiết bị ARGB: \"Chạy khi khởi động\" (menu chuột phải, hộp lưu / sửa preset) cũng có tác dụng như trên.",
+    "version": "5.0.4",
+    "version_label": "v5.0.4 - December 2026",
+    "release_date": "2026-12-21",
+    "release_notes": "🛡 Chế độ biểu diễn (cần firmware 2612210): khi show Timecode đang chạy, mạch khoá nút bấm. Nhấn ngắn, nhấn đôi hay lỡ\ncấn nút không còn làm show chạy lại từ đầu; dừng khẩn cấp bằng cách giữ nút 2 giây. Tab Cấu hình phần cứng, phần Nút\nbấm: bật / tắt \"Khoá nút khi đang diễn\", chọn giữ 2 hoặc 3 giây.\n🔒 Thẻ nút cho biết lúc này nút đang bị khoá (show đang chạy, đã chặn bao nhiêu lần bấm) hay hoạt động bình thường.\n🆕 Ô Firmware của từng mạch: bấm Kiểm tra cập nhật là xem được điểm mới của bản cập nhật, hoặc nội dung bản mạch đang\nchạy.",
     "min_supported_version": "5.0.0",
-    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_Setup_5.0.3.exe",
-    "size": 208030387,
-    "sha256": "2a2aac6726f3c222a75507bc0cf34df6db01056e82d5b1b91e2bce7ae8c6e1c2"
+    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_Setup_5.0.4.exe",
+    "size": 208021183,
+    "sha256": "8bd2495be75a51128871084bf14527fd0d3c8f338e49a900f4cdea75d8bc10b0"
   }
 }

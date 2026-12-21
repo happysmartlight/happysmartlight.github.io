@@ -23,6 +23,10 @@ interface ProjectEstimatorProps {
   preFilledProduct: string;
 }
 
+// Cloudflare Worker nhận form rồi gửi vào Telegram (mã nguồn: worker/contact).
+// Token bot nằm trong Secret của Worker, không được đưa vào code web.
+const CONTACT_API = "https://hsl-contact.firmware-worker.workers.dev/";
+
 // Anti-spam config
 const SUBMIT_COOLDOWN_MS = 60_000; // tối thiểu 60s giữa 2 lần gửi
 const MIN_FILL_MS = 3_000; // gửi nhanh hơn 3s sau khi mở form -> nghi là bot
@@ -209,35 +213,16 @@ export default function ProjectEstimator({ preFilledProduct }: ProjectEstimatorP
 
     setSubmitting(true);
 
-    const token = import.meta.env.VITE_TELEGRAM_BOT_TOKEN;
-    const chatId = import.meta.env.VITE_TELEGRAM_CHAT_ID;
-
-    const text =
-      `🔔 YÊU CẦU TƯ VẤN MỚI\n\n` +
-      `👤 Họ tên: ${name}\n` +
-      `📞 SĐT: ${phone}\n` +
-      (email ? `✉️ Email: ${email}\n` : "") +
-      (rec ? `🧩 Combo quan tâm: ${rec.heading}\n` : "") +
-      `\n📝 Yêu cầu:\n${message || "(không có lời nhắn)"}\n` +
-      `\n⏰ ${new Date().toLocaleString("vi-VN")}`;
-
     try {
-      if (!token || !chatId) {
-        throw new Error(
-          "Chưa cấu hình Telegram. Hãy đặt VITE_TELEGRAM_BOT_TOKEN và VITE_TELEGRAM_CHAT_ID trong file .env"
-        );
-      }
-
-      const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+      const res = await fetch(CONTACT_API, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ chat_id: chatId, text }),
+        body: JSON.stringify({ name, phone, email, message, combo: rec?.heading ?? "", website: honeypot }),
       });
 
-      if (!res.ok) {
-        const err = await res.json().catch(() => ({}));
-        throw new Error(err.description || `Telegram trả về lỗi ${res.status}`);
-      }
+      if (res.status === 429) throw new Error("Đang có quá nhiều yêu cầu, bạn thử lại sau 1 phút nhé.");
+      if (res.status === 400 || res.status === 413) throw new Error("Vui lòng kiểm tra lại số điện thoại và nội dung.");
+      if (!res.ok) throw new Error(`Mã lỗi ${res.status}`);
 
       localStorage.setItem(LAST_SUBMIT_KEY, String(Date.now()));
       setSubmitted(true);
@@ -466,6 +451,7 @@ export default function ProjectEstimator({ preFilledProduct }: ProjectEstimatorP
                           type="text"
                           required
                           placeholder="Nguyễn Văn A"
+                          maxLength={100}
                           value={name}
                           onChange={(e) => setName(e.target.value)}
                           className="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-white/5 focus:border-neon-pink/50 text-white text-xs sm:text-sm focus:outline-hidden transition-all"
@@ -477,6 +463,7 @@ export default function ProjectEstimator({ preFilledProduct }: ProjectEstimatorP
                           type="tel"
                           required
                           placeholder="0912xxxxxx"
+                          maxLength={30}
                           value={phone}
                           onChange={(e) => setPhone(e.target.value)}
                           className="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-white/5 focus:border-neon-pink/50 text-white text-xs sm:text-sm focus:outline-hidden transition-all"
@@ -489,6 +476,7 @@ export default function ProjectEstimator({ preFilledProduct }: ProjectEstimatorP
                       <input
                         type="email"
                         placeholder="buyer@gmail.com"
+                        maxLength={200}
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         className="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-white/5 focus:border-neon-pink/50 text-white text-xs sm:text-sm focus:outline-hidden transition-all"
@@ -499,6 +487,7 @@ export default function ProjectEstimator({ preFilledProduct }: ProjectEstimatorP
                       <label className="text-xs text-slate-400 font-mono uppercase tracking-wider">Mô tả hoặc yêu cầu thiết lập của bạn</label>
                       <textarea
                         rows={4}
+                        maxLength={2000}
                         placeholder="Hãy thông tin cho chúng tôi biết về mặt bằng thi công thiết bị hoặc dòng chip LED bạn định lắp đặt..."
                         value={message}
                         onChange={(e) => setMessage(e.target.value)}

@@ -62,7 +62,7 @@ const FAQS = [
   },
   {
     q: "Làm sao để nạp logo, hình ảnh riêng vào đạo cụ POI?",
-    a: "Dùng app POI HSL Studio (miễn phí, cho máy tính Windows): kéo-thả ảnh, chỉnh số pixel và độ sáng rồi gửi thẳng lên một hoặc nhiều gậy cùng lúc. Gậy dùng mạch ARGB HSL Controller 2X Pro nên dùng được app này; firmware cần build 2611050 trở lên, nếu thấp hơn thì nâng cấp ngay trong app. Mạch chưa bật mode POI thì thiết lập một lần bằng phần mềm ARGB HSL Windows Tool (Tab Cấu hình phần cứng, tick chọn mode Poi). Xem chi tiết từng bước trong bài hướng dẫn cấu hình POI.",
+    a: "Dùng app POI HSL Studio (miễn phí, cho máy tính Windows và macOS): kéo-thả ảnh, chỉnh số pixel và độ sáng rồi gửi thẳng lên một hoặc nhiều gậy cùng lúc. Gậy dùng mạch ARGB HSL Controller 2X Pro nên dùng được app này; firmware cần build 2611050 trở lên, nếu thấp hơn thì nâng cấp ngay trong app. Mạch chưa bật mode POI thì thiết lập một lần bằng phần mềm ARGB HSL Windows Tool (Tab Cấu hình phần cứng, tick chọn mode Poi). Xem chi tiết từng bước trong bài hướng dẫn cấu hình POI.",
   },
   {
     q: "Giá đạo cụ POI Happy Smart Light là bao nhiêu?",

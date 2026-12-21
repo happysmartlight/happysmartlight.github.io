@@ -18,7 +18,7 @@ export default function PoiStudioDetailsRoute() {
     >
       <Seo
         title={`POI HSL Studio ${POI_STUDIO_VERSION} — App Nạp Ảnh Gậy POI Cho ${POI_STUDIO_MAC ? "Windows & macOS" : "Windows"} | Happy Smart Light`}
-        description={`POI HSL Studio — app ${POI_STUDIO_MAC ? "Windows / macOS" : "Windows"} cho gậy POI dùng mạch ARGB HSL Controller 2X Pro: kéo-thả ảnh hoặc chọn từ 306 ảnh mẫu, chỉnh tốc độ quay, gửi ảnh cho cả đội, lập trình Timecode theo nhạc. Tải bản ${POI_STUDIO_VERSION} cho Windows 10/11${POI_STUDIO_MAC ? ` và macOS (Mac ${macChips(POI_STUDIO_MAC_BUILDS, true)})` : ""}.`}
+        description={`POI HSL Studio — app ${POI_STUDIO_MAC ? "Windows / macOS" : "Windows"} cho gậy POI dùng mạch ARGB HSL Controller 2X Pro: kéo-thả ảnh hoặc chọn từ 306 ảnh mẫu, chỉnh tốc độ quay, gửi ảnh cho cả đội, lập trình Timecode theo nhạc và xem trước cả show không cần bật gậy. Tải bản ${POI_STUDIO_VERSION} cho Windows 10/11${POI_STUDIO_MAC ? ` và macOS (Mac ${macChips(POI_STUDIO_MAC_BUILDS, true)})` : ""}.`}
         path="/poi-hsl-studio-pc/"
       />
       <SoftwareDetailsPage type="poi" onBack={onBack} />

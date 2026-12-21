@@ -546,14 +546,14 @@ export default function AppAndToolSection({ onViewPrivacy, onViewAppDetails, onV
                 </h3>
 
                 <p className="font-sans text-xs sm:text-sm text-slate-400 font-light leading-relaxed">
-                  Bản gọn nhẹ dành riêng cho đội biểu diễn POI: chỉ gồm Công cụ POI, Timecode và Cập nhật phần mềm. Cài song song với ARGB HSL Windows Tool, dùng chung bản quyền — máy đã kích hoạt Windows Tool thì mở là dùng. Dành cho mạch ARGB HSL Controller 2X Pro, firmware build 2611050 trở lên.
+                  Bản gọn nhẹ dành riêng cho đội biểu diễn POI: gồm Công cụ POI, Timecode và Cập nhật & Log. Bản 2.0 xem trước cả show ngay trong app, không cần bật gậy. Cài song song với ARGB HSL Windows Tool, dùng chung bản quyền — máy đã kích hoạt Windows Tool thì mở là dùng. Dành cho mạch ARGB HSL Controller 2X Pro, firmware build 2611050 trở lên.
                 </p>
 
                 <div className="grid sm:grid-cols-3 gap-3" id="poi-studio-specs">
                   {[
                     { icon: ImageUp, title: "Kéo-thả hoặc chọn mẫu", desc: "Kéo-thả ảnh hoặc chọn từ 306 ảnh mẫu, xem trước vòng quay, chỉnh tốc độ RPM, tự kiểm tra dung lượng." },
                     { icon: Users, title: "Cả đội gậy một lần", desc: "Gửi nhiều ảnh lên nhiều gậy, nút Nháy nhận diện từng cây." },
-                    { icon: Music, title: "Timecode theo nhạc", desc: "Lập trình kịch bản theo bài nhạc, cả đội chạy đồng bộ." },
+                    { icon: Music, title: "Timecode & Mô phỏng", desc: "Lập trình theo nhạc, xem trước show không cần bật gậy, cả đội chạy khớp nhau." },
                   ].map((f) => (
                     <div key={f.title} className="p-3 rounded-xl bg-slate-900/60 border border-white/5">
                       <f.icon className="w-4 h-4 text-emerald-400 mb-2" />

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Images, Wrench, ArrowLeft, Smartphone, Laptop, Download, CheckCircle2, Wifi, Sliders, Music, Camera, ShieldCheck, Mail, Phone, PlayCircle, Sparkles, Eye, WandSparkles, ImageUp, Users, Thermometer, Gauge, BatteryCharging, Trash2, SlidersHorizontal, Clapperboard, Tv, Timer, Layers, Rocket, Menu, Orbit, Grid3x3, LayoutGrid, Copy, PenTool, RefreshCw, BookOpen, ArrowDown, type LucideIcon } from "lucide-react";
+import { Images, Wrench, ArrowLeft, Smartphone, Laptop, Download, CheckCircle2, Wifi, Sliders, Music, Camera, ShieldCheck, Mail, Phone, PlayCircle, Sparkles, Eye, WandSparkles, ImageUp, Users, Thermometer, SlidersHorizontal, Clapperboard, Tv, Timer, Layers, Rocket, Menu, Orbit, Grid3x3, LayoutGrid, Copy, PenTool, RefreshCw, BookOpen, ArrowDown, type LucideIcon } from "lucide-react";
 import { motion } from "motion/react";
 import ImageZoomLightbox, { type ZoomGalleryItem } from "./ImageZoomLightbox";
 import { WINDOWS_TOOL_URL, WINDOWS_TOOL_VERSION, WINDOWS_TOOL_FILE, WINDOWS_TOOL_SIZE, WINDOWS_TOOL_SHA256 } from "../windowsTool";
@@ -362,15 +362,18 @@ export default function SoftwareDetailsPage({ type, onBack }: SoftwareDetailsPag
     { icon: Laptop, title: mac ? "Vừa laptop 1366×768, có bản macOS" : "Vừa màn laptop 1366×768", desc: mac ? `Cửa sổ thu gọn vừa màn 1366×768, hàng nút tự rút gọn khi hẹp. Chạy trên Windows 10/11 64-bit và macOS ${mac.minOs} trở lên cho máy Mac ${macChips(macBuilds)}.` : "Cửa sổ thu gọn vừa màn 1366×768, hàng nút tự rút gọn khi hẹp. Chạy trên Windows 10/11 64-bit." },
   ];
 
+  // Tính năng POI HSL Studio 2.0 (nguồn: changelog poi_config.py). Không ghi đuôi file ảnh (.bmp / .gif).
   const poiFeatures: Feature[] = [
-    { icon: Images, title: "Thư viện 306 ảnh mẫu", desc: "Xem sẵn hình khi gậy quay thay vì ảnh gốc khó đoán: rê chuột để xem quay, bấm 1 lần là dùng ngay. Mỗi mẫu tự chọn kiểu hình phù hợp; có nhóm, tìm kiếm không cần gõ dấu và mục Yêu thích." },
-    { icon: ImageUp, title: "Nạp ảnh POI kéo-thả", desc: "Kéo-thả ảnh, xem trước vòng quay như khi múa thật; tự kiểm tra dung lượng (tới 512 KB mỗi ảnh) và gợi ý số pixel phù hợp trước khi gửi." },
-    { icon: Gauge, title: "Tốc độ quay & kiểu hình", desc: "Thanh trượt RPM: đang chạy preset thì mạch đổi ngay, bấm Lưu mới ghi vào preset. Kiểu Đúng hình hiện logo đúng dáng, chiếm cả vòng tròn; kiểu Uốn theo vòng chọn được số ảnh mỗi vòng; có Đảo chiều khi quay ngược lại." },
-    { icon: Users, title: "Gửi một lần cho cả đội gậy", desc: "Chọn nhiều gậy, gửi nhiều ảnh cùng lúc; tên ảnh tiếng Việt tự bỏ dấu, không ghi đè ảnh của preset khác." },
-    { icon: Music, title: "Timecode theo nhạc", desc: "Lập trình kịch bản ánh sáng theo bài nhạc trên timeline, cả đội POI chạy đồng bộ khi biểu diễn. Cột Preset mẫu lọc theo loại (ảnh POI, Timecode, Playlist…) và tìm theo tên hoặc ID. Gậy nguồn có badge ★ NGUỒN, kéo-thả báo trước app sẽ làm gì; gậy firmware 2611091 dùng được tới 1024 preset." },
-    { icon: Trash2, title: "Xoá preset kèm ảnh", desc: "Một nút xoá preset cùng ảnh BMP của nó và dọn ảnh thừa trên gậy; ảnh mà preset khác còn dùng được giữ lại." },
-    { icon: Thermometer, title: "Theo dõi từng gậy", desc: "Bảng tất cả gậy: sóng Wi-Fi, bộ nhớ, nhiệt độ chip, mode quay POI; cảnh báo gậy cần chú ý và nút Nháy để nhận diện từng cây." },
-    { icon: BatteryCharging, title: "Độ sáng an toàn cho pin", desc: "Thanh độ sáng giới hạn ở mức an toàn cho pin POI (hiển thị 0-100%), tránh sụt áp giữa buổi diễn." },
+    { icon: Clapperboard, title: "Tab Timecode thiết kế lại", desc: "Timeline chiếm phần lớn màn hình, thư viện hiệu ứng / bảng màu / preset gom thành một dải gọn phía trên, kéo cao thấp tuỳ ý. Ô hiệu ứng chạy động như đèn thật, tên tiếng Việt; clip trên timeline có hình, clip ảnh POI hiện chính ảnh của gậy. Thả clip là nằm đúng chỗ con trỏ." },
+    { icon: Eye, title: "Mô phỏng cả show, không cần bật gậy", desc: `Khung Mô phỏng chạy show đang soạn ngay trong app theo đầu phát: xem kiểu Gậy đứng, Xoay tròn như khi múa, hoặc Sân khấu theo đội hình. Bấm một hiệu ứng hay ảnh là xem thử liền.${mac ? " Bản macOS hiện ảnh mẫu." : ""}` },
+    { icon: Tv, title: "Chạy show: Live view & Camera ngay trên timeline", desc: "Lúc diễn chuyển sang Chạy show: timeline khoá để không sửa nhầm, Live view và Camera (webcam, điện thoại làm webcam, camera IP) nằm ngay phía trên. Live view có Tổng quan cho đội nhiều gậy và Sân khấu 2D với 15 mẫu đội hình đổi theo nhạc." },
+    { icon: Timer, title: "Bấm Phát là cả đội chạy khớp nhau", desc: "Gậy bắt đầu gần như ngay khi bấm, các gậy chạy theo cùng một đồng hồ (lệch khoảng 1 ms, cần firmware 2611260 trở lên). Nhạc không vấp khi phóng to / thu nhỏ timeline; app tự dò nhịp (BPM), clip bám theo phách khi kéo." },
+    { icon: Layers, title: "Tới 7 show trong một gậy", desc: "Lưu nhiều show vào gậy, tạo preset \"Show kế tiếp\" để gán cho nút bấm: mỗi lần bấm gậy chuyển sang show kế. Dự án tự lưu phiên đang soạn; mang sang máy khác app tự tìm lại bài nhạc." },
+    { icon: Images, title: "Thư viện 306 ảnh mẫu", desc: "Xem sẵn hình khi gậy quay thay vì ảnh gốc khó đoán: rê chuột để xem quay, bấm 1 lần là dùng ngay. Có nhóm, tìm kiếm không cần gõ dấu và mục Yêu thích." },
+    { icon: ImageUp, title: "Nạp ảnh kéo-thả, chỉnh tốc độ quay", desc: "Kéo-thả ảnh, xem trước vòng quay như khi múa thật; gậy 15-160 LED mỗi cánh, thanh dung lượng báo trước ảnh có vừa không. Thanh RPM đổi ngay trên gậy; kiểu Đúng hình hoặc Uốn theo vòng, có Đảo chiều." },
+    { icon: Users, title: "Gửi một lần cho cả đội gậy", desc: "Chọn nhiều gậy, gửi nhiều ảnh cùng lúc. Preset trên gậy hiện hình khi quay, nhìn là nhận ra; xoá preset thì xoá luôn ảnh của nó, ảnh preset khác còn dùng được giữ lại." },
+    { icon: Wifi, title: "WiFi qua USB cho nhiều gậy cùng lúc", desc: "Cắm nhiều gậy vào máy, tick các cổng rồi bấm Gửi WiFi một lần. App chỉ hiện cổng của mạch, cổng máy in, chuột, Bluetooth được ẩn để không chọn nhầm." },
+    { icon: Thermometer, title: "Theo dõi từng gậy, an toàn cho pin", desc: "Bảng tất cả gậy: sóng Wi-Fi, bộ nhớ, nhiệt độ chip, mode quay POI; nút Nháy nhận diện từng cây. Độ sáng giới hạn ở mức an toàn cho pin POI, tránh sụt áp giữa buổi diễn." },
   ];
 
   // ---- Usage steps ----
@@ -392,10 +395,10 @@ export default function SoftwareDetailsPage({ type, onBack }: SoftwareDetailsPag
 
   const poiSteps: Step[] = [
     { title: "Tải & cài đặt", desc: installDesc(POI_STUDIO_FILE, POI_STUDIO_MAC_BUILDS, " App cài song song, không ảnh hưởng ARGB HSL Windows Tool.") },
-    { title: "Bật gậy POI & quét mạng", desc: "Bật gậy POI, để máy tính và gậy cùng mạng Wi-Fi; app tự tìm gậy (hoặc bấm Quét mạng). Thanh thiết bị hiện 'Quay POI: Có' là gậy đã sẵn sàng. Mạch 2X Pro firmware cũ sẽ có cảnh báo kèm nút Nạp firmware ngay trong app." },
+    { title: "Bật gậy POI & quét mạng", desc: "Để máy tính và gậy cùng mạng Wi-Fi; app tự tìm gậy (hoặc bấm Quét mạng). Thanh thiết bị hiện 'Quay POI: Có' là gậy đã sẵn sàng. Gậy chưa vào Wi-Fi: cắm USB, vào Công cụ → Nạp firmware / WiFi qua USB, gửi Wi-Fi cho nhiều gậy cùng lúc. Gậy 2X Pro firmware cũ có cảnh báo kèm nút Nạp firmware ngay trong app." },
     { title: "Chọn ảnh & thông số", desc: "Kéo-thả ảnh vào app hoặc chọn từ Thư viện mẫu, chỉnh số pixel LED, độ sáng, kiểu hình và tốc độ quay (RPM); thanh dung lượng báo ngay ảnh có vừa với gậy không." },
     { title: "Gửi ảnh lên gậy", desc: "Bấm 'Gửi ảnh này' để ghi vào ID trống kế tiếp, hoặc 'Gửi nhiều…' để nạp cho cả đội gậy cùng lúc." },
-    { title: "Lập trình Timecode (tuỳ chọn)", desc: "Mở Tab Timecode, nạp bài nhạc và sắp xếp hiệu ứng theo nhịp để cả đội POI chạy đồng bộ." },
+    { title: "Lập trình & chạy show (tuỳ chọn)", desc: "Mở Tab Timecode, nạp bài nhạc, kéo hiệu ứng / ảnh xuống timeline của từng gậy và xem trước ở khung Mô phỏng. Bấm Ghi vào mạch, rồi chuyển sang Chạy show khi biểu diễn." },
   ];
 
   const features = isApp ? appFeatures : isPoi ? poiFeatures : toolFeatures;
@@ -551,7 +554,7 @@ export default function SoftwareDetailsPage({ type, onBack }: SoftwareDetailsPag
               {isApp
                 ? "ARGB HSL là ứng dụng điều khiển LED thông minh theo triết lý 'Offline-First': nhanh, mượt, bảo mật tuyệt đối. Phù hợp cho trang trí nhà cửa, phòng gaming, quán cà phê và các không gian sáng tạo."
                 : isPoi
-                  ? "POI HSL Studio là app máy tính miễn phí, gọn nhẹ, dành riêng cho gậy POI: chỉ gồm Công cụ POI, Timecode và Cập nhật phần mềm — giao diện tập trung, thao tác nhanh cho đội biểu diễn. Cài song song với ARGB HSL Windows Tool và dùng chung bản quyền: máy đã kích hoạt Windows Tool thì mở là dùng. App dành cho mạch ARGB HSL Controller 2X Pro, firmware build 2611050 trở lên."
+                  ? "POI HSL Studio là app máy tính miễn phí dành riêng cho gậy POI, gồm 3 tab: Công cụ POI, Timecode và Cập nhật & Log. Bản 2.0 làm lại Tab Timecode: timeline rộng hơn, xem trước cả show ngay trong app mà không cần bật gậy, chế độ Chạy show có Live view và Camera cho buổi diễn. Cài song song với ARGB HSL Windows Tool và dùng chung bản quyền: máy đã kích hoạt Windows Tool thì mở là dùng. App dành cho mạch ARGB HSL Controller 2X Pro, firmware build 2611050 trở lên."
                   : "Tool ARGB HSL là phần mềm máy tính miễn phí cho mạch ARGB HSL Controller (2X Pro, 4X, 16X): tìm và điều khiển mọi mạch trong mạng, cấu hình phần cứng, cập nhật firmware, nạp ảnh POI và Matrix, tạo sơ đồ LED, lập trình show ánh sáng theo nhạc cho cả đội hình. Từ bản 4.0, cả 9 tab đều có giao diện mới."}
             </p>
           </div>
@@ -696,7 +699,7 @@ export default function SoftwareDetailsPage({ type, onBack }: SoftwareDetailsPag
                   <p className="flex items-start gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" /> Chỉ hỗ trợ mạch ARGB HSL Controller 2X Pro, firmware build 2611050 trở lên (nâng cấp qua USB ngay trong app)</p>
                   <p className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> Gậy POI cùng mạng Wi-Fi với máy tính</p>
                   <p className="flex items-start gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" /> Mạch đã bật mode POI — thiết lập 1 lần bằng ARGB HSL Windows Tool (Tab Cấu hình phần cứng)</p>
-                  <p className="flex items-start gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" /> Kích hoạt bản quyền 1 lần: gửi mã máy cho HSL qua Zalo ngay trong app</p>
+                  <p className="flex items-start gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" /> Kích hoạt bản quyền 1 lần: nhập mã mua hàng, hoặc gửi mã máy cho HSL qua Zalo ngay trong app</p>
                   {macBuilds.map((build) => <MacRequirement key={build.arch} mac={build} />)}
                   <p className="break-all pt-1 text-[10px] text-slate-500">SHA256{mac ? " Windows" : ""}: {POI_STUDIO_SHA256}</p>
                   {macBuilds.map((build) => (

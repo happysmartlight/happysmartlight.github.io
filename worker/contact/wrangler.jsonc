@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "hsl-contact",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-21",
+  "workers_dev": true,
+  "preview_urls": false,
+  // Trang được phép gọi, cách nhau bằng dấu phẩy.
+  "vars": { "ALLOWED_ORIGINS": "https://happysmartlight.com,https://www.happysmartlight.com" },
+  // KHÔNG ghi giá trị ở đây. Đặt trên Cloudflare dạng Secret.
+  "secrets": { "required": ["TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID"] },
+  "ratelimits": [
+    // Mỗi IP: 5 lần / phút.
+    { "name": "IP_LIMIT", "namespace_id": "41001", "simple": { "limit": 5, "period": 60 } },
+    // Cả form: 30 tin / phút, để bot đổi IP cũng không làm ngập nhóm Telegram.
+    { "name": "TOTAL_LIMIT", "namespace_id": "41002", "simple": { "limit": 30, "period": 60 } }
+  ],
+  "observability": { "enabled": true, "traces": { "enabled": true } }
+}

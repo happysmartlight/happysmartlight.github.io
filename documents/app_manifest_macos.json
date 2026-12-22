@@ -2,27 +2,27 @@
   "schema": 1,
   "channel": "stable",
   "latest": {
-    "version": "5.0.4",
-    "version_label": "v5.0.4 - December 2026",
-    "release_date": "2026-12-21",
-    "release_notes": "🛡 Chế độ biểu diễn (cần firmware 2612210): khi show Timecode đang chạy, mạch khoá nút bấm. Nhấn ngắn, nhấn đôi hay lỡ\ncấn nút không còn làm show chạy lại từ đầu; dừng khẩn cấp bằng cách giữ nút 2 giây. Tab Cấu hình phần cứng, phần Nút\nbấm: bật / tắt \"Khoá nút khi đang diễn\", chọn giữ 2 hoặc 3 giây.\n🔒 Thẻ nút cho biết lúc này nút đang bị khoá (show đang chạy, đã chặn bao nhiêu lần bấm) hay hoạt động bình thường.\n🆕 Ô Firmware của từng mạch: bấm Kiểm tra cập nhật là xem được điểm mới của bản cập nhật, hoặc nội dung bản mạch đang\nchạy.",
+    "version": "5.0.5",
+    "version_label": "v5.0.5 - December 2026",
+    "release_date": "2026-12-22",
+    "release_notes": "🎨 Tab Timecode: bấm vào clip trên timeline là sửa được màu, bảng màu, tốc độ và các thông số của chính clip đó, khung\nMô phỏng hiện ngay kết quả. Giữ Ctrl bấm nhiều clip để sửa cùng lúc. Muốn đổi hiệu ứng: chọn clip rồi kéo hiệu ứng\nmới thả đè lên.\n🖌 Chuột phải clip: \"Chép kiểu\" rồi \"Dán kiểu\" để các clip khác có cùng màu và thông số.\n⚡ Đổi Nguồn preset ở Tab Matrix Led và Tab Timecode hiện ngay với mạch đã xem trước đó, vì Tool nhớ sẵn trên máy tính.\nTab Matrix Led xem được preset cả khi mạch đang offline.\n🛠 Sửa lỗi app tự tắt khi đóng app hoặc xoá cache mạng lúc đang quét mạng, và lỗi app đứng hẳn lúc quét mạng xong.",
     "arch": "arm64",
     "min_macos": "14.0",
-    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_5.0.4_arm64.dmg",
-    "size": 214631437,
-    "sha256": "2711fcbb2c9350d98a32a500fb6ffb7de4406f0a8d6c7cdd85b316c6e51874c0"
+    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_5.0.5_arm64.dmg",
+    "size": 207513661,
+    "sha256": "57bb2d922110b99fbf5c6f46a491f18fd4ec12f17d00686ed48e0ead8ca8fc3e"
   },
   "builds": {
     "arm64": {
-      "version": "5.0.4",
-      "version_label": "v5.0.4 - December 2026",
-      "release_date": "2026-12-21",
-      "release_notes": "🛡 Chế độ biểu diễn (cần firmware 2612210): khi show Timecode đang chạy, mạch khoá nút bấm. Nhấn ngắn, nhấn đôi hay lỡ\ncấn nút không còn làm show chạy lại từ đầu; dừng khẩn cấp bằng cách giữ nút 2 giây. Tab Cấu hình phần cứng, phần Nút\nbấm: bật / tắt \"Khoá nút khi đang diễn\", chọn giữ 2 hoặc 3 giây.\n🔒 Thẻ nút cho biết lúc này nút đang bị khoá (show đang chạy, đã chặn bao nhiêu lần bấm) hay hoạt động bình thường.\n🆕 Ô Firmware của từng mạch: bấm Kiểm tra cập nhật là xem được điểm mới của bản cập nhật, hoặc nội dung bản mạch đang\nchạy.",
+      "version": "5.0.5",
+      "version_label": "v5.0.5 - December 2026",
+      "release_date": "2026-12-22",
+      "release_notes": "🎨 Tab Timecode: bấm vào clip trên timeline là sửa được màu, bảng màu, tốc độ và các thông số của chính clip đó, khung\nMô phỏng hiện ngay kết quả. Giữ Ctrl bấm nhiều clip để sửa cùng lúc. Muốn đổi hiệu ứng: chọn clip rồi kéo hiệu ứng\nmới thả đè lên.\n🖌 Chuột phải clip: \"Chép kiểu\" rồi \"Dán kiểu\" để các clip khác có cùng màu và thông số.\n⚡ Đổi Nguồn preset ở Tab Matrix Led và Tab Timecode hiện ngay với mạch đã xem trước đó, vì Tool nhớ sẵn trên máy tính.\nTab Matrix Led xem được preset cả khi mạch đang offline.\n🛠 Sửa lỗi app tự tắt khi đóng app hoặc xoá cache mạng lúc đang quét mạng, và lỗi app đứng hẳn lúc quét mạng xong.",
       "arch": "arm64",
       "min_macos": "14.0",
-      "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_5.0.4_arm64.dmg",
-      "size": 214631437,
-      "sha256": "2711fcbb2c9350d98a32a500fb6ffb7de4406f0a8d6c7cdd85b316c6e51874c0"
+      "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_macOS_5.0.5_arm64.dmg",
+      "size": 207513661,
+      "sha256": "57bb2d922110b99fbf5c6f46a491f18fd4ec12f17d00686ed48e0ead8ca8fc3e"
     }
   }
 }

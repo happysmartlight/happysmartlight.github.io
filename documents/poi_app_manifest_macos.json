@@ -2,27 +2,27 @@
   "schema": 1,
   "channel": "stable",
   "latest": {
-    "version": "2.0.0",
-    "version_label": "v2.0.0 - December 2026",
-    "release_date": "2026-12-21",
-    "release_notes": "🎬 Tab Timecode thiết kế lại: timeline chiếm phần lớn màn hình, thư viện hiệu ứng / bảng màu / preset gom thành\nmột dải gọn phía trên, kéo cao thấp tuỳ ý.\n- Clip có hình: hiệu ứng và bảng màu hiện hình quay từ firmware HSL, clip ảnh POI hiện chính ảnh của preset.\n- Ô Hiệu ứng / Bảng màu chạy động như đèn thật, tên tiếng Việt. Ô preset hiện hình khi quay.\n- Kéo thả: clip nằm đúng chỗ thả chuột, không còn nhảy về đầu hàng.\n👁 Khung Mô phỏng: xem trước cả show ngay trong app, không cần bật gậy. Chọn Gậy đứng, Xoay tròn hoặc Sân khấu\n(bản macOS hiện ảnh mẫu).\n🎥 Chế độ Chạy show: Live view và Camera nằm ngay trên timeline, timeline được khoá để không sửa nhầm lúc diễn.\n- Camera: xem gậy thật qua webcam, điện thoại làm webcam hoặc camera IP.\n- Live view có Tổng quan cho đội nhiều gậy và Sân khấu 2D để dàn đội hình, có 15 mẫu đội hình đổi theo nhạc.\n🎵 Nhạc và phát show:\n- Bấm Phát là gậy chạy gần như ngay, các gậy bắt đầu cùng lúc và chạy khớp nhau.\n- Nhạc không còn vấp khi phóng to / thu nhỏ timeline lúc đang phát, đầu phát chạy mượt.\n- App tự dò nhịp nhạc (BPM) và các đoạn nhạc, clip bám theo phách khi kéo.\n- Mở dự án có nhạc không còn hộp chờ; chuyển dự án sang máy khác thì app tự tìm lại bài nhạc.\n🗂 Lưu tới 7 show trong một gậy, tạo preset \"Show kế tiếp\" để chuyển show (cần firmware mới).\n📁 Dự án an toàn hơn: tự lưu phiên đang soạn, chọn gậy nào nằm trong dự án, nhớ thứ tự hàng.\n🌀 Tab Công cụ POI: preset trên mạch hiện hình POI khi quay, nhìn là nhận ra.\n📶 Cấu hình WiFi qua USB cho nhiều gậy cùng lúc: tick các cổng, bấm Gửi WiFi một lần.\n- Chỉ hiện cổng của mạch, cổng máy in, chuột, Bluetooth được ẩn để không chọn nhầm.\n⚡ Kích hoạt bản quyền bằng mã mua hàng: nhập mã là dùng được ngay. Bản quyền đang có vẫn dùng như cũ.\n🧭 Tab Cập nhật & Log làm mới: xem lại các phiên bản, lọc nhật ký, nút gửi báo cáo lỗi cho kỹ thuật HSL.\n- Mỗi lần mở, app tự kiểm tra và báo khi có bản mới. Thanh menu đổi theo tab đang mở.",
+    "version": "2.0.1",
+    "version_label": "v2.0.1 - December 2026",
+    "release_date": "2026-12-22",
+    "release_notes": "🎨 Tab Timecode: bấm vào clip trên timeline là sửa được màu, bảng màu, tốc độ và các thông số của chính clip đó, khung\nMô phỏng hiện ngay kết quả. Giữ Ctrl bấm nhiều clip để sửa cùng lúc. Muốn đổi hiệu ứng: chọn clip rồi kéo hiệu ứng\nmới thả đè lên.\n🖌 Chuột phải clip: \"Chép kiểu\" rồi \"Dán kiểu\" để các clip khác có cùng màu và thông số.\n⚡ Đổi Nguồn preset ở Tab Timecode hiện ngay với gậy đã xem trước đó, vì app nhớ sẵn trên máy tính.\n🛠 Sửa lỗi app tự tắt khi đóng app hoặc bị đứng trong lúc đang Quét mạng.",
     "arch": "arm64",
     "min_macos": "14.0",
-    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_POI_HSL_Studio/POI_HSL_Studio_macOS_2.0.0_arm64.dmg",
-    "size": 201687817,
-    "sha256": "cde1309669f4259fb81bc7b50b5760281a3fb966f89116ed38fa043b4a99a70d"
+    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_POI_HSL_Studio/POI_HSL_Studio_macOS_2.0.1_arm64.dmg",
+    "size": 201711008,
+    "sha256": "8071669356bd6609ce70d8a669a09d0a109f435073f917d245da4677cf0c5f54"
   },
   "builds": {
     "arm64": {
-      "version": "2.0.0",
-      "version_label": "v2.0.0 - December 2026",
-      "release_date": "2026-12-21",
-      "release_notes": "🎬 Tab Timecode thiết kế lại: timeline chiếm phần lớn màn hình, thư viện hiệu ứng / bảng màu / preset gom thành\nmột dải gọn phía trên, kéo cao thấp tuỳ ý.\n- Clip có hình: hiệu ứng và bảng màu hiện hình quay từ firmware HSL, clip ảnh POI hiện chính ảnh của preset.\n- Ô Hiệu ứng / Bảng màu chạy động như đèn thật, tên tiếng Việt. Ô preset hiện hình khi quay.\n- Kéo thả: clip nằm đúng chỗ thả chuột, không còn nhảy về đầu hàng.\n👁 Khung Mô phỏng: xem trước cả show ngay trong app, không cần bật gậy. Chọn Gậy đứng, Xoay tròn hoặc Sân khấu\n(bản macOS hiện ảnh mẫu).\n🎥 Chế độ Chạy show: Live view và Camera nằm ngay trên timeline, timeline được khoá để không sửa nhầm lúc diễn.\n- Camera: xem gậy thật qua webcam, điện thoại làm webcam hoặc camera IP.\n- Live view có Tổng quan cho đội nhiều gậy và Sân khấu 2D để dàn đội hình, có 15 mẫu đội hình đổi theo nhạc.\n🎵 Nhạc và phát show:\n- Bấm Phát là gậy chạy gần như ngay, các gậy bắt đầu cùng lúc và chạy khớp nhau.\n- Nhạc không còn vấp khi phóng to / thu nhỏ timeline lúc đang phát, đầu phát chạy mượt.\n- App tự dò nhịp nhạc (BPM) và các đoạn nhạc, clip bám theo phách khi kéo.\n- Mở dự án có nhạc không còn hộp chờ; chuyển dự án sang máy khác thì app tự tìm lại bài nhạc.\n🗂 Lưu tới 7 show trong một gậy, tạo preset \"Show kế tiếp\" để chuyển show (cần firmware mới).\n📁 Dự án an toàn hơn: tự lưu phiên đang soạn, chọn gậy nào nằm trong dự án, nhớ thứ tự hàng.\n🌀 Tab Công cụ POI: preset trên mạch hiện hình POI khi quay, nhìn là nhận ra.\n📶 Cấu hình WiFi qua USB cho nhiều gậy cùng lúc: tick các cổng, bấm Gửi WiFi một lần.\n- Chỉ hiện cổng của mạch, cổng máy in, chuột, Bluetooth được ẩn để không chọn nhầm.\n⚡ Kích hoạt bản quyền bằng mã mua hàng: nhập mã là dùng được ngay. Bản quyền đang có vẫn dùng như cũ.\n🧭 Tab Cập nhật & Log làm mới: xem lại các phiên bản, lọc nhật ký, nút gửi báo cáo lỗi cho kỹ thuật HSL.\n- Mỗi lần mở, app tự kiểm tra và báo khi có bản mới. Thanh menu đổi theo tab đang mở.",
+      "version": "2.0.1",
+      "version_label": "v2.0.1 - December 2026",
+      "release_date": "2026-12-22",
+      "release_notes": "🎨 Tab Timecode: bấm vào clip trên timeline là sửa được màu, bảng màu, tốc độ và các thông số của chính clip đó, khung\nMô phỏng hiện ngay kết quả. Giữ Ctrl bấm nhiều clip để sửa cùng lúc. Muốn đổi hiệu ứng: chọn clip rồi kéo hiệu ứng\nmới thả đè lên.\n🖌 Chuột phải clip: \"Chép kiểu\" rồi \"Dán kiểu\" để các clip khác có cùng màu và thông số.\n⚡ Đổi Nguồn preset ở Tab Timecode hiện ngay với gậy đã xem trước đó, vì app nhớ sẵn trên máy tính.\n🛠 Sửa lỗi app tự tắt khi đóng app hoặc bị đứng trong lúc đang Quét mạng.",
       "arch": "arm64",
       "min_macos": "14.0",
-      "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_POI_HSL_Studio/POI_HSL_Studio_macOS_2.0.0_arm64.dmg",
-      "size": 201687817,
-      "sha256": "cde1309669f4259fb81bc7b50b5760281a3fb966f89116ed38fa043b4a99a70d"
+      "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_POI_HSL_Studio/POI_HSL_Studio_macOS_2.0.1_arm64.dmg",
+      "size": 201711008,
+      "sha256": "8071669356bd6609ce70d8a669a09d0a109f435073f917d245da4677cf0c5f54"
     },
     "x86_64": {
       "version": "2.0.0",

@@ -3,12 +3,12 @@
   "channel": "stable",
   "instructions": "Moi file firmware co product, bootloaderSHA256 va build vid rieng. App doc /json/info.product de chon firmware, so khop bootloaderSHA256, sau do moi compare vid cua file da match. Thay url, size va sha256 bang file bin that truoc khi upload len server.",
   "latest": {
-    "notes": "Build 2612210 cho ESP32-S3 N8R8. Có 3 file riêng cho các mạch ARGB HSL Controller 4X, ARGB HSL Controller 2X Pro và ARGB HSL Controller 16X.",
+    "notes": "Build 2612230 cho ESP32-S3 N8R8. Có 3 file riêng cho các mạch ARGB HSL Controller 4X, ARGB HSL Controller 2X Pro và ARGB HSL Controller 16X.",
     "files": [
       {
         "version": "3.0.0",
-        "notes": "Build 2612210 cho ARGB HSL Controller 4X: Chế độ biểu diễn: khi show Timecode đang chạy, mạch khoá nút bấm. Nhấn ngắn, nhấn đôi hay lỡ cấn nút không còn làm show chạy lại từ đầu; dừng khẩn cấp bằng cách giữ nút 2 giây (chỉnh 2 hoặc 3 giây trên Tool). Show kết thúc thì nút hoạt động lại bình thường. Mạch báo cho Tool ARGB HSL biết nút đang bị khoá hay không.",
-        "vid": 2612210,
+        "notes": "Build 2612230 cho ARGB HSL Controller 4X: Sửa các lỗi có thể làm mạch tự khởi động lại khi đổi vùng LED cùng lúc với đổi hiệu ứng, hoặc khi chạy một số hiệu ứng trên đoạn LED rất ngắn; Dừng show xong, mạch trở lại đúng preset đang chạy trước khi phát show; Show Timecode: từng clip có sáng dần, tối dần và chớp (đặt trên Tool ARGB HSL 5.1.0); Bấm vào clip trên Tool là mạch chạy thử đúng clip đó, thôi chọn thì mạch trở lại như trước; 6 hiệu ứng mới do HSL làm: Lan sáng, Chớp nhiều điểm, Lấp lánh theo nhịp, Chấm sáng rải rác, Hiện dần rồi tan dần, Nổ từ giữa theo nhịp; Bỏ nhóm hiệu ứng có biểu tượng 💡; preset và show cũ đang dùng chúng sẽ tự chuyển sang hiệu ứng gần giống nhất.",
+        "vid": 2612230,
         "target": [
           "esp32s3",
           "esp32-s3",
@@ -21,8 +21,8 @@
         "hw_version": "v1.0.0",
         "repo": "any",
         "url": "https://raw.githubusercontent.com/happysmartlight/happysmartlight.github.io/refs/heads/master/documents/firmware/firmware-4x.bin",
-        "size": 1363968,
-        "sha256": "b121899aec59610eb9e840321931ce9d524aea70f0c800f92444f5a08013a5f9",
+        "size": 1339392,
+        "sha256": "855eb8421abe6dba3b76dc2d944d9a3f5892856c535a2f594ec7881038c20322",
         "signed": true,
         "secureBootloaderSHA256": [
           "6aa9f1171dac63dd5d801da1c61b1868c9d2d6cd0daf082134e5c19f3e0f1398",
@@ -31,9 +31,9 @@
       },
       {
         "product": "ARGB HSL Controller",
-        "notes": "Build 2612210 cho ARGB HSL Controller: Chế độ biểu diễn: khi show Timecode đang chạy, mạch khoá nút bấm. Nhấn ngắn, nhấn đôi hay lỡ cấn nút không còn làm show chạy lại từ đầu; dừng khẩn cấp bằng cách giữ nút 2 giây (chỉnh 2 hoặc 3 giây trên Tool). Show kết thúc thì nút hoạt động lại bình thường. Mạch báo cho Tool ARGB HSL biết nút đang bị khoá hay không. Mạch ARGB HSL Controller đời đầu: sau khi cập nhật, mạch đổi tên thành ARGB HSL Controller 4X.",
+        "notes": "Build 2612230 cho ARGB HSL Controller: Sửa các lỗi có thể làm mạch tự khởi động lại khi đổi vùng LED cùng lúc với đổi hiệu ứng, hoặc khi chạy một số hiệu ứng trên đoạn LED rất ngắn; Dừng show xong, mạch trở lại đúng preset đang chạy trước khi phát show; Show Timecode: từng clip có sáng dần, tối dần và chớp (đặt trên Tool ARGB HSL 5.1.0); Bấm vào clip trên Tool là mạch chạy thử đúng clip đó, thôi chọn thì mạch trở lại như trước; 6 hiệu ứng mới do HSL làm: Lan sáng, Chớp nhiều điểm, Lấp lánh theo nhịp, Chấm sáng rải rác, Hiện dần rồi tan dần, Nổ từ giữa theo nhịp; Bỏ nhóm hiệu ứng có biểu tượng 💡; preset và show cũ đang dùng chúng sẽ tự chuyển sang hiệu ứng gần giống nhất. Mạch ARGB HSL Controller đời đầu: sau khi cập nhật, mạch đổi tên thành ARGB HSL Controller 4X.",
         "version": "3.0.0",
-        "vid": 2612210,
+        "vid": 2612230,
         "target": [
           "esp32s3",
           "esp32-s3",
@@ -45,8 +45,8 @@
         "hw_version": "v1.0.0",
         "repo": "any",
         "url": "https://raw.githubusercontent.com/happysmartlight/happysmartlight.github.io/refs/heads/master/documents/firmware/firmware-4x.bin",
-        "size": 1363968,
-        "sha256": "b121899aec59610eb9e840321931ce9d524aea70f0c800f92444f5a08013a5f9",
+        "size": 1339392,
+        "sha256": "855eb8421abe6dba3b76dc2d944d9a3f5892856c535a2f594ec7881038c20322",
         "signed": true,
         "secureBootloaderSHA256": [
           "6aa9f1171dac63dd5d801da1c61b1868c9d2d6cd0daf082134e5c19f3e0f1398",
@@ -55,8 +55,8 @@
       },
       {
         "version": "3.0.0",
-        "notes": "Build 2612210 cho ARGB HSL Controller 2X Pro: Chế độ biểu diễn: khi show Timecode đang chạy, mạch khoá nút bấm. Nhấn ngắn, nhấn đôi hay lỡ cấn nút không còn làm show chạy lại từ đầu; dừng khẩn cấp bằng cách giữ nút 2 giây (chỉnh 2 hoặc 3 giây trên Tool). Show kết thúc thì nút hoạt động lại bình thường. Mạch báo cho Tool ARGB HSL biết nút đang bị khoá hay không. POI HSL Studio cần build 2611050 trở lên.",
-        "vid": 2612210,
+        "notes": "Build 2612230 cho ARGB HSL Controller 2X Pro: Sửa các lỗi có thể làm mạch tự khởi động lại khi đổi vùng LED cùng lúc với đổi hiệu ứng, hoặc khi chạy một số hiệu ứng trên đoạn LED rất ngắn; Dừng show xong, mạch trở lại đúng preset đang chạy trước khi phát show; Show Timecode: từng clip có sáng dần, tối dần và chớp (đặt trên Tool ARGB HSL 5.1.0); Bấm vào clip trên Tool là mạch chạy thử đúng clip đó, thôi chọn thì mạch trở lại như trước; 6 hiệu ứng mới do HSL làm: Lan sáng, Chớp nhiều điểm, Lấp lánh theo nhịp, Chấm sáng rải rác, Hiện dần rồi tan dần, Nổ từ giữa theo nhịp; Bỏ nhóm hiệu ứng có biểu tượng 💡; preset và show cũ đang dùng chúng sẽ tự chuyển sang hiệu ứng gần giống nhất. POI HSL Studio cần build 2611050 trở lên.",
+        "vid": 2612230,
         "target": [
           "esp32s3",
           "esp32-s3",
@@ -69,8 +69,8 @@
         "hw_version": "v1.0.0",
         "repo": "any",
         "url": "https://raw.githubusercontent.com/happysmartlight/happysmartlight.github.io/refs/heads/master/documents/firmware/firmware-2x-pro.bin",
-        "size": 1363968,
-        "sha256": "e90d303c9ff0e521379d5682566a79c51934594f080cea1c416503ebdfcff206",
+        "size": 1335296,
+        "sha256": "caacf64fcaba285a8f18b0459fec4e214f0188cd947322bc13db9e57548915c2",
         "signed": true,
         "secureBootloaderSHA256": [
           "6aa9f1171dac63dd5d801da1c61b1868c9d2d6cd0daf082134e5c19f3e0f1398",
@@ -79,8 +79,8 @@
       },
       {
         "version": "3.0.0",
-        "notes": "Build 2612210 cho ARGB HSL Controller 16X: Chế độ biểu diễn: khi show Timecode đang chạy, mạch khoá nút bấm. Nhấn ngắn, nhấn đôi hay lỡ cấn nút không còn làm show chạy lại từ đầu; dừng khẩn cấp bằng cách giữ nút 2 giây (chỉnh 2 hoặc 3 giây trên Tool). Show kết thúc thì nút hoạt động lại bình thường. Mạch báo cho Tool ARGB HSL biết nút đang bị khoá hay không.",
-        "vid": 2612210,
+        "notes": "Build 2612230 cho ARGB HSL Controller 16X: Sửa các lỗi có thể làm mạch tự khởi động lại khi đổi vùng LED cùng lúc với đổi hiệu ứng, hoặc khi chạy một số hiệu ứng trên đoạn LED rất ngắn; Dừng show xong, mạch trở lại đúng preset đang chạy trước khi phát show; Show Timecode: từng clip có sáng dần, tối dần và chớp (đặt trên Tool ARGB HSL 5.1.0); Bấm vào clip trên Tool là mạch chạy thử đúng clip đó, thôi chọn thì mạch trở lại như trước; 6 hiệu ứng mới do HSL làm: Lan sáng, Chớp nhiều điểm, Lấp lánh theo nhịp, Chấm sáng rải rác, Hiện dần rồi tan dần, Nổ từ giữa theo nhịp; Bỏ nhóm hiệu ứng có biểu tượng 💡; preset và show cũ đang dùng chúng sẽ tự chuyển sang hiệu ứng gần giống nhất.",
+        "vid": 2612230,
         "target": [
           "esp32s3",
           "esp32-s3",
@@ -93,8 +93,8 @@
         "hw_version": "v1.0.0",
         "repo": "any",
         "url": "https://raw.githubusercontent.com/happysmartlight/happysmartlight.github.io/refs/heads/master/documents/firmware/firmware-16x.bin",
-        "size": 1368064,
-        "sha256": "99f14dfeb2dae4f8c89faa036f4f021863f90b2802f266536e7a6a747a871e5a",
+        "size": 1343488,
+        "sha256": "352a2aa2fec594350a6f79dfd6b4a60ec5aa30f87a5b19813eff2301f4d19215",
         "signed": true,
         "secureBootloaderSHA256": [
           "6aa9f1171dac63dd5d801da1c61b1868c9d2d6cd0daf082134e5c19f3e0f1398",

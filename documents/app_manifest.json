@@ -2,13 +2,13 @@
   "schema": 1,
   "channel": "stable",
   "latest": {
-    "version": "5.1.0",
-    "version_label": "v5.1.0 - December 2026",
-    "release_date": "2026-12-23",
-    "release_notes": "⚠ Bản này đi cùng firmware 2612230. Hãy cập nhật cả firmware cho mạch: sửa các lỗi có thể làm mạch tự khởi động lại, và\ncác tính năng mới bên dưới cần firmware này.\n🗂 Hiệu ứng xếp theo nhóm, dễ chọn hơn: mỗi ô là một kiểu hình, bên trong có các kiểu nhỏ để đổi nhanh. Hiệu ứng trùng\nnhau hoặc ít dùng được ẩn bớt, muốn xem lại thì chọn \"Hiện cả hiệu ứng ẩn\".\n✨ 6 hiệu ứng mới do HSL làm (có nhãn HSL): Lan sáng, Chớp nhiều điểm, Lấp lánh theo nhịp, Chấm sáng rải rác, Hiện dần\nrồi tan dần, Nổ từ giữa theo nhịp. \"Lan sáng\" cho đèn sáng lan từ đầu dây tới cuối dây trong đúng số giây bạn đặt.\n🌗 Tab Timecode: từng clip chỉnh được sáng dần, tối dần và chớp, kéo ngay trên clip.\n🎞 Clip trên timeline vẽ đúng hình hiệu ứng sẽ chạy: đúng màu, bảng màu, tốc độ và độ dài của clip.\n👆 Bật \"Gửi lên mạch\" rồi bấm vào clip: mạch chạy thử đúng clip đó. Thôi chọn thì mạch trở lại như trước.\n🛠 Sửa lỗi Tab Timecode vẫn hiện danh sách hiệu ứng cũ sau khi cập nhật firmware cho mạch.\n🧹 Bỏ nhóm hiệu ứng có biểu tượng 💡. Dự án cũ đang dùng chúng vẫn mở và phát được, tự chuyển sang hiệu ứng gần giống.",
+    "version": "5.2.0",
+    "version_label": "v5.2.0 - December 2026",
+    "release_date": "2026-12-24",
+    "release_notes": "🔥 Tab Timecode: \"Ngọn lửa\" đổi được màu. Chọn nhanh một trong 8 kiểu ở hàng \"Màu lửa\", hoặc tự chọn màu \"Ngọn\" và \"Tâm\nlửa\". Cần cập nhật firmware 2612240 cho mạch; mạch chưa cập nhật vẫn phát được show, lửa cháy màu như cũ.\n⌨ \"Chữ chạy\" có ô gõ chữ ngay trong Tab Timecode, gõ tới đâu clip đổi tới đó. Clip chưa có chữ được nhắc \"chưa gõ chữ\".\n↕ \"Lan sáng\": tick \"Đảo chiều\" là đèn lan ngược từ cuối dây về đầu dây, hình trên timeline đảo theo.\n🎨 Đổi màu chính của clip là hình trên timeline đổi màu theo ngay, kể cả lúc đang phát.\n🎞 Hình trên clip sát với đèn thật hơn: đúng màu từng bóng, thấy rõ hiệu ứng nhiều chấm nhỏ và chớp. \"Nổ từ giữa theo nhịp\"\nvẽ bung ra hai phía.\n⬆ LED đầu dây nằm ở dưới trong khung Mô phỏng và hình trên clip, nên lửa cháy từ dưới lên. Pháo hoa chọn mới bay từ dưới\nlên, clip pháo hoa cũ giữ nguyên.\n📌 Hàng ô hiệu ứng nhanh có 9 ô ghim sẵn, thêm \"Lan sáng\", \"Nổ từ giữa theo nhịp\" và \"Ngọn lửa\".\n🛠 Sửa lỗi hoàn tác (Ctrl+Z) hai lần liền khi đang sửa clip có thể làm mất clip.",
     "min_supported_version": "5.1.0",
-    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_Setup_5.1.0.exe",
-    "size": 208640159,
-    "sha256": "af3a8d9e38890dddf3b770e962f9c9c937128a4fd192c4d787cc9927b961c9c6"
+    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_Setup_5.2.0.exe",
+    "size": 208682178,
+    "sha256": "fc13f05e1cbc0423453cb202527dd37eccc6cddfa0e57087e2f3d21131b26b85"
   }
 }

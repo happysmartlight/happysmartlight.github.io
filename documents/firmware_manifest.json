@@ -3,12 +3,12 @@
   "channel": "stable",
   "instructions": "Moi file firmware co product, bootloaderSHA256 va build vid rieng. App doc /json/info.product de chon firmware, so khop bootloaderSHA256, sau do moi compare vid cua file da match. Thay url, size va sha256 bang file bin that truoc khi upload len server.",
   "latest": {
-    "notes": "Build 2612230 cho ESP32-S3 N8R8. Có 3 file riêng cho các mạch ARGB HSL Controller 4X, ARGB HSL Controller 2X Pro và ARGB HSL Controller 16X.",
+    "notes": "Build 2612240 cho ESP32-S3 N8R8. Có 3 file riêng cho các mạch ARGB HSL Controller 4X, ARGB HSL Controller 2X Pro và ARGB HSL Controller 16X.",
     "files": [
       {
         "version": "3.0.0",
-        "notes": "Build 2612230 cho ARGB HSL Controller 4X: Sửa các lỗi có thể làm mạch tự khởi động lại khi đổi vùng LED cùng lúc với đổi hiệu ứng, hoặc khi chạy một số hiệu ứng trên đoạn LED rất ngắn; Dừng show xong, mạch trở lại đúng preset đang chạy trước khi phát show; Show Timecode: từng clip có sáng dần, tối dần và chớp (đặt trên Tool ARGB HSL 5.1.0); Bấm vào clip trên Tool là mạch chạy thử đúng clip đó, thôi chọn thì mạch trở lại như trước; 6 hiệu ứng mới do HSL làm: Lan sáng, Chớp nhiều điểm, Lấp lánh theo nhịp, Chấm sáng rải rác, Hiện dần rồi tan dần, Nổ từ giữa theo nhịp; Bỏ nhóm hiệu ứng có biểu tượng 💡; preset và show cũ đang dùng chúng sẽ tự chuyển sang hiệu ứng gần giống nhất.",
-        "vid": 2612230,
+        "notes": "Build 2612240 cho ARGB HSL Controller 4X: Hiệu ứng \"Ngọn lửa\" đổi được màu: chọn riêng màu ngọn lửa và màu tâm lửa (xanh dương, xanh lá, tím, hồng, trắng băng hoặc màu tự chọn). Không chọn thì lửa vẫn cháy như trước; Show Timecode: clip không còn dính thông số của clip phát ngay trước nó; Các ô màu mới của \"Ngọn lửa\" trên Tab Timecode cần Tool ARGB HSL 5.2.0.",
+        "vid": 2612240,
         "target": [
           "esp32s3",
           "esp32-s3",
@@ -22,7 +22,7 @@
         "repo": "any",
         "url": "https://raw.githubusercontent.com/happysmartlight/happysmartlight.github.io/refs/heads/master/documents/firmware/firmware-4x.bin",
         "size": 1339392,
-        "sha256": "855eb8421abe6dba3b76dc2d944d9a3f5892856c535a2f594ec7881038c20322",
+        "sha256": "89ff1d24e7acb250d474278bf9a0b1f7ed39668cd57c87b3cc1ead1e3fd0aee6",
         "signed": true,
         "secureBootloaderSHA256": [
           "6aa9f1171dac63dd5d801da1c61b1868c9d2d6cd0daf082134e5c19f3e0f1398",
@@ -31,9 +31,9 @@
       },
       {
         "product": "ARGB HSL Controller",
-        "notes": "Build 2612230 cho ARGB HSL Controller: Sửa các lỗi có thể làm mạch tự khởi động lại khi đổi vùng LED cùng lúc với đổi hiệu ứng, hoặc khi chạy một số hiệu ứng trên đoạn LED rất ngắn; Dừng show xong, mạch trở lại đúng preset đang chạy trước khi phát show; Show Timecode: từng clip có sáng dần, tối dần và chớp (đặt trên Tool ARGB HSL 5.1.0); Bấm vào clip trên Tool là mạch chạy thử đúng clip đó, thôi chọn thì mạch trở lại như trước; 6 hiệu ứng mới do HSL làm: Lan sáng, Chớp nhiều điểm, Lấp lánh theo nhịp, Chấm sáng rải rác, Hiện dần rồi tan dần, Nổ từ giữa theo nhịp; Bỏ nhóm hiệu ứng có biểu tượng 💡; preset và show cũ đang dùng chúng sẽ tự chuyển sang hiệu ứng gần giống nhất. Mạch ARGB HSL Controller đời đầu: sau khi cập nhật, mạch đổi tên thành ARGB HSL Controller 4X.",
+        "notes": "Build 2612240 cho ARGB HSL Controller: Hiệu ứng \"Ngọn lửa\" đổi được màu: chọn riêng màu ngọn lửa và màu tâm lửa (xanh dương, xanh lá, tím, hồng, trắng băng hoặc màu tự chọn). Không chọn thì lửa vẫn cháy như trước; Show Timecode: clip không còn dính thông số của clip phát ngay trước nó; Các ô màu mới của \"Ngọn lửa\" trên Tab Timecode cần Tool ARGB HSL 5.2.0. Mạch ARGB HSL Controller đời đầu: sau khi cập nhật, mạch đổi tên thành ARGB HSL Controller 4X.",
         "version": "3.0.0",
-        "vid": 2612230,
+        "vid": 2612240,
         "target": [
           "esp32s3",
           "esp32-s3",
@@ -46,7 +46,7 @@
         "repo": "any",
         "url": "https://raw.githubusercontent.com/happysmartlight/happysmartlight.github.io/refs/heads/master/documents/firmware/firmware-4x.bin",
         "size": 1339392,
-        "sha256": "855eb8421abe6dba3b76dc2d944d9a3f5892856c535a2f594ec7881038c20322",
+        "sha256": "89ff1d24e7acb250d474278bf9a0b1f7ed39668cd57c87b3cc1ead1e3fd0aee6",
         "signed": true,
         "secureBootloaderSHA256": [
           "6aa9f1171dac63dd5d801da1c61b1868c9d2d6cd0daf082134e5c19f3e0f1398",
@@ -55,8 +55,8 @@
       },
       {
         "version": "3.0.0",
-        "notes": "Build 2612230 cho ARGB HSL Controller 2X Pro: Sửa các lỗi có thể làm mạch tự khởi động lại khi đổi vùng LED cùng lúc với đổi hiệu ứng, hoặc khi chạy một số hiệu ứng trên đoạn LED rất ngắn; Dừng show xong, mạch trở lại đúng preset đang chạy trước khi phát show; Show Timecode: từng clip có sáng dần, tối dần và chớp (đặt trên Tool ARGB HSL 5.1.0); Bấm vào clip trên Tool là mạch chạy thử đúng clip đó, thôi chọn thì mạch trở lại như trước; 6 hiệu ứng mới do HSL làm: Lan sáng, Chớp nhiều điểm, Lấp lánh theo nhịp, Chấm sáng rải rác, Hiện dần rồi tan dần, Nổ từ giữa theo nhịp; Bỏ nhóm hiệu ứng có biểu tượng 💡; preset và show cũ đang dùng chúng sẽ tự chuyển sang hiệu ứng gần giống nhất. POI HSL Studio cần build 2611050 trở lên.",
-        "vid": 2612230,
+        "notes": "Build 2612240 cho ARGB HSL Controller 2X Pro: Hiệu ứng \"Ngọn lửa\" đổi được màu: chọn riêng màu ngọn lửa và màu tâm lửa (xanh dương, xanh lá, tím, hồng, trắng băng hoặc màu tự chọn). Không chọn thì lửa vẫn cháy như trước; Show Timecode: clip không còn dính thông số của clip phát ngay trước nó; Các ô màu mới của \"Ngọn lửa\" trên Tab Timecode cần Tool ARGB HSL 5.2.0. POI HSL Studio cần build 2611050 trở lên.",
+        "vid": 2612240,
         "target": [
           "esp32s3",
           "esp32-s3",
@@ -69,8 +69,8 @@
         "hw_version": "v1.0.0",
         "repo": "any",
         "url": "https://raw.githubusercontent.com/happysmartlight/happysmartlight.github.io/refs/heads/master/documents/firmware/firmware-2x-pro.bin",
-        "size": 1335296,
-        "sha256": "caacf64fcaba285a8f18b0459fec4e214f0188cd947322bc13db9e57548915c2",
+        "size": 1339392,
+        "sha256": "9c5c03432f2938f5064da9eb8f793b0c2b7269c3bf9db20e90ed57b234365cc3",
         "signed": true,
         "secureBootloaderSHA256": [
           "6aa9f1171dac63dd5d801da1c61b1868c9d2d6cd0daf082134e5c19f3e0f1398",
@@ -79,8 +79,8 @@
       },
       {
         "version": "3.0.0",
-        "notes": "Build 2612230 cho ARGB HSL Controller 16X: Sửa các lỗi có thể làm mạch tự khởi động lại khi đổi vùng LED cùng lúc với đổi hiệu ứng, hoặc khi chạy một số hiệu ứng trên đoạn LED rất ngắn; Dừng show xong, mạch trở lại đúng preset đang chạy trước khi phát show; Show Timecode: từng clip có sáng dần, tối dần và chớp (đặt trên Tool ARGB HSL 5.1.0); Bấm vào clip trên Tool là mạch chạy thử đúng clip đó, thôi chọn thì mạch trở lại như trước; 6 hiệu ứng mới do HSL làm: Lan sáng, Chớp nhiều điểm, Lấp lánh theo nhịp, Chấm sáng rải rác, Hiện dần rồi tan dần, Nổ từ giữa theo nhịp; Bỏ nhóm hiệu ứng có biểu tượng 💡; preset và show cũ đang dùng chúng sẽ tự chuyển sang hiệu ứng gần giống nhất.",
-        "vid": 2612230,
+        "notes": "Build 2612240 cho ARGB HSL Controller 16X: Hiệu ứng \"Ngọn lửa\" đổi được màu: chọn riêng màu ngọn lửa và màu tâm lửa (xanh dương, xanh lá, tím, hồng, trắng băng hoặc màu tự chọn). Không chọn thì lửa vẫn cháy như trước; Show Timecode: clip không còn dính thông số của clip phát ngay trước nó; Các ô màu mới của \"Ngọn lửa\" trên Tab Timecode cần Tool ARGB HSL 5.2.0.",
+        "vid": 2612240,
         "target": [
           "esp32s3",
           "esp32-s3",
@@ -94,7 +94,7 @@
         "repo": "any",
         "url": "https://raw.githubusercontent.com/happysmartlight/happysmartlight.github.io/refs/heads/master/documents/firmware/firmware-16x.bin",
         "size": 1343488,
-        "sha256": "352a2aa2fec594350a6f79dfd6b4a60ec5aa30f87a5b19813eff2301f4d19215",
+        "sha256": "476a82cf2a9504aabcf8c09516f1e5837c654596d9ba7b9dcc3fa7b082163370",
         "signed": true,
         "secureBootloaderSHA256": [
           "6aa9f1171dac63dd5d801da1c61b1868c9d2d6cd0daf082134e5c19f3e0f1398",

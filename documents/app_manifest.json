@@ -2,13 +2,13 @@
   "schema": 1,
   "channel": "stable",
   "latest": {
-    "version": "5.2.0",
-    "version_label": "v5.2.0 - December 2026",
-    "release_date": "2026-12-24",
-    "release_notes": "🔥 Tab Timecode: \"Ngọn lửa\" đổi được màu. Chọn nhanh một trong 8 kiểu ở hàng \"Màu lửa\", hoặc tự chọn màu \"Ngọn\" và \"Tâm\nlửa\". Cần cập nhật firmware 2612240 cho mạch; mạch chưa cập nhật vẫn phát được show, lửa cháy màu như cũ.\n⌨ \"Chữ chạy\" có ô gõ chữ ngay trong Tab Timecode, gõ tới đâu clip đổi tới đó. Clip chưa có chữ được nhắc \"chưa gõ chữ\".\n↕ \"Lan sáng\": tick \"Đảo chiều\" là đèn lan ngược từ cuối dây về đầu dây, hình trên timeline đảo theo.\n🎨 Đổi màu chính của clip là hình trên timeline đổi màu theo ngay, kể cả lúc đang phát.\n🎞 Hình trên clip sát với đèn thật hơn: đúng màu từng bóng, thấy rõ hiệu ứng nhiều chấm nhỏ và chớp. \"Nổ từ giữa theo nhịp\"\nvẽ bung ra hai phía.\n⬆ LED đầu dây nằm ở dưới trong khung Mô phỏng và hình trên clip, nên lửa cháy từ dưới lên. Pháo hoa chọn mới bay từ dưới\nlên, clip pháo hoa cũ giữ nguyên.\n📌 Hàng ô hiệu ứng nhanh có 9 ô ghim sẵn, thêm \"Lan sáng\", \"Nổ từ giữa theo nhịp\" và \"Ngọn lửa\".\n🛠 Sửa lỗi hoàn tác (Ctrl+Z) hai lần liền khi đang sửa clip có thể làm mất clip.",
-    "min_supported_version": "5.1.0",
-    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_Setup_5.2.0.exe",
-    "size": 208682178,
-    "sha256": "fc13f05e1cbc0423453cb202527dd37eccc6cddfa0e57087e2f3d21131b26b85"
+    "version": "5.3.0",
+    "version_label": "v5.3.0 - December 2026",
+    "release_date": "2026-12-27",
+    "release_notes": "⚠ Bản này đi cùng firmware 2612272. Hãy cập nhật cả firmware cho mạch: sửa lỗi có thể làm mạch tự khởi động lại sau nhiều giờ\nchạy. Dàn diễn cần firmware này, và bấm Phát cũng nhanh nhất với firmware này.\n🎬 Dàn diễn: chạm nút trên mạch Trưởng nhóm là cả dàn cùng chạy show, giữ 2 giây là tắt cả dàn. Lúc diễn không cần máy\ntính, chỉ cần các mạch dùng chung một router. Mạch mất điện giữa bài, cắm lại là tự vào đúng chỗ.\n⚡ Bấm Phát là đèn chạy nhanh hơn hẳn, rõ nhất ở \"Phát bản đã ghi\".\n✨ Trợ lý biên đạo AI mạnh hơn nhiều, giao diện mới: dựng cả bài cho nhiều mạch, biết để dành màu và khoảng tối cho chỗ\nbung. Kết quả là bản nháp, ưng mới áp dụng.\n🎟 Dùng trợ lý ngay với AI của HSL, không cần tự tạo key: mỗi license được dùng thử một lần (số suất mỗi tháng có hạn), sau\nđó mua gói theo nhu cầu. Vẫn dùng được key Claude của riêng bạn. Giá ước của mỗi lượt hiện bằng tiền Việt trước khi gửi.\n👀 Trợ lý có \"Xem thử\": bản nháp chạy theo nhạc ngay trên Tool, đèn thật không nhận gì. Bản nháp chia theo đoạn nhạc, ưng\nđoạn nào bấm Giữ, chưa ưng thì Viết lại riêng đoạn đó.\n⏯ Tạm dừng khi đang phát bản đã ghi rồi Tiếp tục: mạch chạy tiếp đúng bản đó, kể cả khi timeline đang mở một show khác.\n🛡 Hỏi lại trước khi gộp hai đoạn LED làm mất clip, và trước khi xoá trên mạch đang phát show.\n🛠 Sửa lỗi chia đoạn LED và đổi số LED mỗi cổng có thể làm sai cấu hình cổng trên mạch.\n🛠 Sửa lỗi gõ dấu cách trong ô chat của trợ lý làm timeline bấm Phát.",
+    "min_supported_version": "5.3.0",
+    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_Setup_5.3.0.exe",
+    "size": 209838819,
+    "sha256": "b760d84c0ade0231944b6404dccf1877aab2b9eeda747693d811649d67b3cda6"
   }
 }

@@ -3,12 +3,12 @@
   "channel": "stable",
   "instructions": "Moi file firmware co product, bootloaderSHA256 va build vid rieng. App doc /json/info.product de chon firmware, so khop bootloaderSHA256, sau do moi compare vid cua file da match. Thay url, size va sha256 bang file bin that truoc khi upload len server.",
   "latest": {
-    "notes": "Build 2612240 cho ESP32-S3 N8R8. Có 3 file riêng cho các mạch ARGB HSL Controller 4X, ARGB HSL Controller 2X Pro và ARGB HSL Controller 16X.",
+    "notes": "Build 2612272 cho ESP32-S3 N8R8. Có 3 file riêng cho các mạch ARGB HSL Controller 4X, ARGB HSL Controller 2X Pro và ARGB HSL Controller 16X.",
     "files": [
       {
         "version": "3.0.0",
-        "notes": "Build 2612240 cho ARGB HSL Controller 4X: Hiệu ứng \"Ngọn lửa\" đổi được màu: chọn riêng màu ngọn lửa và màu tâm lửa (xanh dương, xanh lá, tím, hồng, trắng băng hoặc màu tự chọn). Không chọn thì lửa vẫn cháy như trước; Show Timecode: clip không còn dính thông số của clip phát ngay trước nó; Các ô màu mới của \"Ngọn lửa\" trên Tab Timecode cần Tool ARGB HSL 5.2.0.",
-        "vid": 2612240,
+        "notes": "Build 2612272 cho ARGB HSL Controller 4X: Sửa lỗi mạch có thể tự khởi động lại sau nhiều giờ chạy, khi đóng phần xem LED trực tiếp hoặc khi chỉnh độ sáng dồn dập; Thêm \"Dàn diễn\": một mạch làm Trưởng nhóm, bấm nút trên mạch đó là cả dàn cùng chạy show. Cần Tool ARGB HSL 5.3.0 để ghép dàn; Bấm Phát là đèn chạy nhanh hơn; File show bị hỏng thì mạch từ chối phát thay vì chạy sai; Đứt mạng giữa lúc gửi preset thì mạch tự lấy lại bản cũ; Lưu cấu hình hai lần sát nhau không còn làm sai cổng LED.",
+        "vid": 2612272,
         "target": [
           "esp32s3",
           "esp32-s3",
@@ -21,8 +21,8 @@
         "hw_version": "v1.0.0",
         "repo": "any",
         "url": "https://raw.githubusercontent.com/happysmartlight/happysmartlight.github.io/refs/heads/master/documents/firmware/firmware-4x.bin",
-        "size": 1339392,
-        "sha256": "89ff1d24e7acb250d474278bf9a0b1f7ed39668cd57c87b3cc1ead1e3fd0aee6",
+        "size": 1359872,
+        "sha256": "969326b3d8974a3f18a8e917734594faa54965757532415a7437465c32c95ed0",
         "signed": true,
         "secureBootloaderSHA256": [
           "6aa9f1171dac63dd5d801da1c61b1868c9d2d6cd0daf082134e5c19f3e0f1398",
@@ -31,9 +31,9 @@
       },
       {
         "product": "ARGB HSL Controller",
-        "notes": "Build 2612240 cho ARGB HSL Controller: Hiệu ứng \"Ngọn lửa\" đổi được màu: chọn riêng màu ngọn lửa và màu tâm lửa (xanh dương, xanh lá, tím, hồng, trắng băng hoặc màu tự chọn). Không chọn thì lửa vẫn cháy như trước; Show Timecode: clip không còn dính thông số của clip phát ngay trước nó; Các ô màu mới của \"Ngọn lửa\" trên Tab Timecode cần Tool ARGB HSL 5.2.0. Mạch ARGB HSL Controller đời đầu: sau khi cập nhật, mạch đổi tên thành ARGB HSL Controller 4X.",
+        "notes": "Build 2612272 cho ARGB HSL Controller: Sửa lỗi mạch có thể tự khởi động lại sau nhiều giờ chạy, khi đóng phần xem LED trực tiếp hoặc khi chỉnh độ sáng dồn dập; Thêm \"Dàn diễn\": một mạch làm Trưởng nhóm, bấm nút trên mạch đó là cả dàn cùng chạy show. Cần Tool ARGB HSL 5.3.0 để ghép dàn; Bấm Phát là đèn chạy nhanh hơn; File show bị hỏng thì mạch từ chối phát thay vì chạy sai; Đứt mạng giữa lúc gửi preset thì mạch tự lấy lại bản cũ; Lưu cấu hình hai lần sát nhau không còn làm sai cổng LED. Mạch ARGB HSL Controller đời đầu: sau khi cập nhật, mạch đổi tên thành ARGB HSL Controller 4X.",
         "version": "3.0.0",
-        "vid": 2612240,
+        "vid": 2612272,
         "target": [
           "esp32s3",
           "esp32-s3",
@@ -45,8 +45,8 @@
         "hw_version": "v1.0.0",
         "repo": "any",
         "url": "https://raw.githubusercontent.com/happysmartlight/happysmartlight.github.io/refs/heads/master/documents/firmware/firmware-4x.bin",
-        "size": 1339392,
-        "sha256": "89ff1d24e7acb250d474278bf9a0b1f7ed39668cd57c87b3cc1ead1e3fd0aee6",
+        "size": 1359872,
+        "sha256": "969326b3d8974a3f18a8e917734594faa54965757532415a7437465c32c95ed0",
         "signed": true,
         "secureBootloaderSHA256": [
           "6aa9f1171dac63dd5d801da1c61b1868c9d2d6cd0daf082134e5c19f3e0f1398",
@@ -55,8 +55,8 @@
       },
       {
         "version": "3.0.0",
-        "notes": "Build 2612240 cho ARGB HSL Controller 2X Pro: Hiệu ứng \"Ngọn lửa\" đổi được màu: chọn riêng màu ngọn lửa và màu tâm lửa (xanh dương, xanh lá, tím, hồng, trắng băng hoặc màu tự chọn). Không chọn thì lửa vẫn cháy như trước; Show Timecode: clip không còn dính thông số của clip phát ngay trước nó; Các ô màu mới của \"Ngọn lửa\" trên Tab Timecode cần Tool ARGB HSL 5.2.0. POI HSL Studio cần build 2611050 trở lên.",
-        "vid": 2612240,
+        "notes": "Build 2612272 cho ARGB HSL Controller 2X Pro: Sửa lỗi mạch có thể tự khởi động lại sau nhiều giờ chạy, khi đóng phần xem LED trực tiếp hoặc khi chỉnh độ sáng dồn dập; Thêm \"Dàn diễn\": một mạch làm Trưởng nhóm, bấm nút trên mạch đó là cả dàn cùng chạy show. Cần Tool ARGB HSL 5.3.0 để ghép dàn; Bấm Phát là đèn chạy nhanh hơn; File show bị hỏng thì mạch từ chối phát thay vì chạy sai; Đứt mạng giữa lúc gửi preset thì mạch tự lấy lại bản cũ; Lưu cấu hình hai lần sát nhau không còn làm sai cổng LED. POI HSL Studio cần build 2611050 trở lên.",
+        "vid": 2612272,
         "target": [
           "esp32s3",
           "esp32-s3",
@@ -69,8 +69,8 @@
         "hw_version": "v1.0.0",
         "repo": "any",
         "url": "https://raw.githubusercontent.com/happysmartlight/happysmartlight.github.io/refs/heads/master/documents/firmware/firmware-2x-pro.bin",
-        "size": 1339392,
-        "sha256": "9c5c03432f2938f5064da9eb8f793b0c2b7269c3bf9db20e90ed57b234365cc3",
+        "size": 1359872,
+        "sha256": "cd20e9c2ef4e2c2e3f2bd664c7efbab4fa7dbef62f90c8ae6f6d13ad60b3879f",
         "signed": true,
         "secureBootloaderSHA256": [
           "6aa9f1171dac63dd5d801da1c61b1868c9d2d6cd0daf082134e5c19f3e0f1398",
@@ -79,8 +79,8 @@
       },
       {
         "version": "3.0.0",
-        "notes": "Build 2612240 cho ARGB HSL Controller 16X: Hiệu ứng \"Ngọn lửa\" đổi được màu: chọn riêng màu ngọn lửa và màu tâm lửa (xanh dương, xanh lá, tím, hồng, trắng băng hoặc màu tự chọn). Không chọn thì lửa vẫn cháy như trước; Show Timecode: clip không còn dính thông số của clip phát ngay trước nó; Các ô màu mới của \"Ngọn lửa\" trên Tab Timecode cần Tool ARGB HSL 5.2.0.",
-        "vid": 2612240,
+        "notes": "Build 2612272 cho ARGB HSL Controller 16X: Sửa lỗi mạch có thể tự khởi động lại sau nhiều giờ chạy, khi đóng phần xem LED trực tiếp hoặc khi chỉnh độ sáng dồn dập; Thêm \"Dàn diễn\": một mạch làm Trưởng nhóm, bấm nút trên mạch đó là cả dàn cùng chạy show. Cần Tool ARGB HSL 5.3.0 để ghép dàn; Bấm Phát là đèn chạy nhanh hơn; File show bị hỏng thì mạch từ chối phát thay vì chạy sai; Đứt mạng giữa lúc gửi preset thì mạch tự lấy lại bản cũ; Lưu cấu hình hai lần sát nhau không còn làm sai cổng LED.",
+        "vid": 2612272,
         "target": [
           "esp32s3",
           "esp32-s3",
@@ -93,8 +93,8 @@
         "hw_version": "v1.0.0",
         "repo": "any",
         "url": "https://raw.githubusercontent.com/happysmartlight/happysmartlight.github.io/refs/heads/master/documents/firmware/firmware-16x.bin",
-        "size": 1343488,
-        "sha256": "476a82cf2a9504aabcf8c09516f1e5837c654596d9ba7b9dcc3fa7b082163370",
+        "size": 1363968,
+        "sha256": "49105cb1aa08ffca4614e384837867064b60587e661ef1f5f67807b33b924a3e",
         "signed": true,
         "secureBootloaderSHA256": [
           "6aa9f1171dac63dd5d801da1c61b1868c9d2d6cd0daf082134e5c19f3e0f1398",

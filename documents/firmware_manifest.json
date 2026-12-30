@@ -3,12 +3,12 @@
   "channel": "stable",
   "instructions": "Moi file firmware co product, bootloaderSHA256 va build vid rieng. App doc /json/info.product de chon firmware, so khop bootloaderSHA256, sau do moi compare vid cua file da match. Thay url, size va sha256 bang file bin that truoc khi upload len server.",
   "latest": {
-    "notes": "Build 2612272 cho ESP32-S3 N8R8. Có 3 file riêng cho các mạch ARGB HSL Controller 4X, ARGB HSL Controller 2X Pro và ARGB HSL Controller 16X.",
+    "notes": "Build 2612300 cho ESP32-S3 N8R8. Có 3 file riêng cho các mạch ARGB HSL Controller 4X, ARGB HSL Controller 2X Pro và ARGB HSL Controller 16X.",
     "files": [
       {
         "version": "3.0.0",
-        "notes": "Build 2612272 cho ARGB HSL Controller 4X: Sửa lỗi mạch có thể tự khởi động lại sau nhiều giờ chạy, khi đóng phần xem LED trực tiếp hoặc khi chỉnh độ sáng dồn dập; Thêm \"Dàn diễn\": một mạch làm Trưởng nhóm, bấm nút trên mạch đó là cả dàn cùng chạy show. Cần Tool ARGB HSL 5.3.0 để ghép dàn; Bấm Phát là đèn chạy nhanh hơn; File show bị hỏng thì mạch từ chối phát thay vì chạy sai; Đứt mạng giữa lúc gửi preset thì mạch tự lấy lại bản cũ; Lưu cấu hình hai lần sát nhau không còn làm sai cổng LED.",
-        "vid": 2612272,
+        "notes": "Build 2612300 cho ARGB HSL Controller 4X: Dùng nhiều mạch cùng lúc (từ khoảng 10 mạch trở lên) nhẹ sóng WiFi hơn hẳn: trước đây các mạch nhắn cho nhau quá nhiều để giữ hiệu ứng cùng nhịp, làm Tool quét thiếu mạch hoặc báo mạch lúc có lúc mất; Nên cập nhật hết các mạch trong cùng một dàn. Mạch cũ và mạch mới vẫn chạy chung được, nhưng mạch cũ vẫn làm nặng sóng; Dàn trên 33 mạch cũng về chung một nhịp hiệu ứng; Bật đèn một mạch không còn làm lệch nhịp hiệu ứng của các mạch khác.",
+        "vid": 2612300,
         "target": [
           "esp32s3",
           "esp32-s3",
@@ -21,8 +21,8 @@
         "hw_version": "v1.0.0",
         "repo": "any",
         "url": "https://raw.githubusercontent.com/happysmartlight/happysmartlight.github.io/refs/heads/master/documents/firmware/firmware-4x.bin",
-        "size": 1359872,
-        "sha256": "969326b3d8974a3f18a8e917734594faa54965757532415a7437465c32c95ed0",
+        "size": 1363968,
+        "sha256": "5284056034ab41492e7c5920855f2acf6862d6baf07d0da8d6c4045a90881d02",
         "signed": true,
         "secureBootloaderSHA256": [
           "6aa9f1171dac63dd5d801da1c61b1868c9d2d6cd0daf082134e5c19f3e0f1398",
@@ -31,9 +31,9 @@
       },
       {
         "product": "ARGB HSL Controller",
-        "notes": "Build 2612272 cho ARGB HSL Controller: Sửa lỗi mạch có thể tự khởi động lại sau nhiều giờ chạy, khi đóng phần xem LED trực tiếp hoặc khi chỉnh độ sáng dồn dập; Thêm \"Dàn diễn\": một mạch làm Trưởng nhóm, bấm nút trên mạch đó là cả dàn cùng chạy show. Cần Tool ARGB HSL 5.3.0 để ghép dàn; Bấm Phát là đèn chạy nhanh hơn; File show bị hỏng thì mạch từ chối phát thay vì chạy sai; Đứt mạng giữa lúc gửi preset thì mạch tự lấy lại bản cũ; Lưu cấu hình hai lần sát nhau không còn làm sai cổng LED. Mạch ARGB HSL Controller đời đầu: sau khi cập nhật, mạch đổi tên thành ARGB HSL Controller 4X.",
+        "notes": "Build 2612300 cho ARGB HSL Controller: Dùng nhiều mạch cùng lúc (từ khoảng 10 mạch trở lên) nhẹ sóng WiFi hơn hẳn: trước đây các mạch nhắn cho nhau quá nhiều để giữ hiệu ứng cùng nhịp, làm Tool quét thiếu mạch hoặc báo mạch lúc có lúc mất; Nên cập nhật hết các mạch trong cùng một dàn. Mạch cũ và mạch mới vẫn chạy chung được, nhưng mạch cũ vẫn làm nặng sóng; Dàn trên 33 mạch cũng về chung một nhịp hiệu ứng; Bật đèn một mạch không còn làm lệch nhịp hiệu ứng của các mạch khác. Mạch ARGB HSL Controller đời đầu: sau khi cập nhật, mạch đổi tên thành ARGB HSL Controller 4X.",
         "version": "3.0.0",
-        "vid": 2612272,
+        "vid": 2612300,
         "target": [
           "esp32s3",
           "esp32-s3",
@@ -45,8 +45,8 @@
         "hw_version": "v1.0.0",
         "repo": "any",
         "url": "https://raw.githubusercontent.com/happysmartlight/happysmartlight.github.io/refs/heads/master/documents/firmware/firmware-4x.bin",
-        "size": 1359872,
-        "sha256": "969326b3d8974a3f18a8e917734594faa54965757532415a7437465c32c95ed0",
+        "size": 1363968,
+        "sha256": "5284056034ab41492e7c5920855f2acf6862d6baf07d0da8d6c4045a90881d02",
         "signed": true,
         "secureBootloaderSHA256": [
           "6aa9f1171dac63dd5d801da1c61b1868c9d2d6cd0daf082134e5c19f3e0f1398",
@@ -55,8 +55,8 @@
       },
       {
         "version": "3.0.0",
-        "notes": "Build 2612272 cho ARGB HSL Controller 2X Pro: Sửa lỗi mạch có thể tự khởi động lại sau nhiều giờ chạy, khi đóng phần xem LED trực tiếp hoặc khi chỉnh độ sáng dồn dập; Thêm \"Dàn diễn\": một mạch làm Trưởng nhóm, bấm nút trên mạch đó là cả dàn cùng chạy show. Cần Tool ARGB HSL 5.3.0 để ghép dàn; Bấm Phát là đèn chạy nhanh hơn; File show bị hỏng thì mạch từ chối phát thay vì chạy sai; Đứt mạng giữa lúc gửi preset thì mạch tự lấy lại bản cũ; Lưu cấu hình hai lần sát nhau không còn làm sai cổng LED. POI HSL Studio cần build 2611050 trở lên.",
-        "vid": 2612272,
+        "notes": "Build 2612300 cho ARGB HSL Controller 2X Pro: Dùng nhiều mạch cùng lúc (từ khoảng 10 mạch trở lên) nhẹ sóng WiFi hơn hẳn: trước đây các mạch nhắn cho nhau quá nhiều để giữ hiệu ứng cùng nhịp, làm Tool quét thiếu mạch hoặc báo mạch lúc có lúc mất; Nên cập nhật hết các mạch trong cùng một dàn. Mạch cũ và mạch mới vẫn chạy chung được, nhưng mạch cũ vẫn làm nặng sóng; Dàn trên 33 mạch cũng về chung một nhịp hiệu ứng; Bật đèn một mạch không còn làm lệch nhịp hiệu ứng của các mạch khác. POI HSL Studio cần build 2611050 trở lên.",
+        "vid": 2612300,
         "target": [
           "esp32s3",
           "esp32-s3",
@@ -69,8 +69,8 @@
         "hw_version": "v1.0.0",
         "repo": "any",
         "url": "https://raw.githubusercontent.com/happysmartlight/happysmartlight.github.io/refs/heads/master/documents/firmware/firmware-2x-pro.bin",
-        "size": 1359872,
-        "sha256": "cd20e9c2ef4e2c2e3f2bd664c7efbab4fa7dbef62f90c8ae6f6d13ad60b3879f",
+        "size": 1363968,
+        "sha256": "3916f03634d050bf49c2a4333fa79c33d5dda35086ab3a0876ae5bc9b34a72ce",
         "signed": true,
         "secureBootloaderSHA256": [
           "6aa9f1171dac63dd5d801da1c61b1868c9d2d6cd0daf082134e5c19f3e0f1398",
@@ -79,8 +79,8 @@
       },
       {
         "version": "3.0.0",
-        "notes": "Build 2612272 cho ARGB HSL Controller 16X: Sửa lỗi mạch có thể tự khởi động lại sau nhiều giờ chạy, khi đóng phần xem LED trực tiếp hoặc khi chỉnh độ sáng dồn dập; Thêm \"Dàn diễn\": một mạch làm Trưởng nhóm, bấm nút trên mạch đó là cả dàn cùng chạy show. Cần Tool ARGB HSL 5.3.0 để ghép dàn; Bấm Phát là đèn chạy nhanh hơn; File show bị hỏng thì mạch từ chối phát thay vì chạy sai; Đứt mạng giữa lúc gửi preset thì mạch tự lấy lại bản cũ; Lưu cấu hình hai lần sát nhau không còn làm sai cổng LED.",
-        "vid": 2612272,
+        "notes": "Build 2612300 cho ARGB HSL Controller 16X: Dùng nhiều mạch cùng lúc (từ khoảng 10 mạch trở lên) nhẹ sóng WiFi hơn hẳn: trước đây các mạch nhắn cho nhau quá nhiều để giữ hiệu ứng cùng nhịp, làm Tool quét thiếu mạch hoặc báo mạch lúc có lúc mất; Nên cập nhật hết các mạch trong cùng một dàn. Mạch cũ và mạch mới vẫn chạy chung được, nhưng mạch cũ vẫn làm nặng sóng; Dàn trên 33 mạch cũng về chung một nhịp hiệu ứng; Bật đèn một mạch không còn làm lệch nhịp hiệu ứng của các mạch khác.",
+        "vid": 2612300,
         "target": [
           "esp32s3",
           "esp32-s3",
@@ -93,8 +93,8 @@
         "hw_version": "v1.0.0",
         "repo": "any",
         "url": "https://raw.githubusercontent.com/happysmartlight/happysmartlight.github.io/refs/heads/master/documents/firmware/firmware-16x.bin",
-        "size": 1363968,
-        "sha256": "49105cb1aa08ffca4614e384837867064b60587e661ef1f5f67807b33b924a3e",
+        "size": 1368064,
+        "sha256": "99f1e7a96e3ff243662826eeb0d7c2b91d3a3295d3383e7cf0b9b84c03e012ff",
         "signed": true,
         "secureBootloaderSHA256": [
           "6aa9f1171dac63dd5d801da1c61b1868c9d2d6cd0daf082134e5c19f3e0f1398",

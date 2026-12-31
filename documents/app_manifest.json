@@ -2,13 +2,13 @@
   "schema": 1,
   "channel": "stable",
   "latest": {
-    "version": "5.3.0",
-    "version_label": "v5.3.0 - December 2026",
-    "release_date": "2026-12-27",
-    "release_notes": "⚠ Bản này đi cùng firmware 2612272. Hãy cập nhật cả firmware cho mạch: sửa lỗi có thể làm mạch tự khởi động lại sau nhiều giờ\nchạy. Dàn diễn cần firmware này, và bấm Phát cũng nhanh nhất với firmware này.\n🎬 Dàn diễn: chạm nút trên mạch Trưởng nhóm là cả dàn cùng chạy show, giữ 2 giây là tắt cả dàn. Lúc diễn không cần máy\ntính, chỉ cần các mạch dùng chung một router. Mạch mất điện giữa bài, cắm lại là tự vào đúng chỗ.\n⚡ Bấm Phát là đèn chạy nhanh hơn hẳn, rõ nhất ở \"Phát bản đã ghi\".\n✨ Trợ lý biên đạo AI mạnh hơn nhiều, giao diện mới: dựng cả bài cho nhiều mạch, biết để dành màu và khoảng tối cho chỗ\nbung. Kết quả là bản nháp, ưng mới áp dụng.\n🎟 Dùng trợ lý ngay với AI của HSL, không cần tự tạo key: mỗi license được dùng thử một lần (số suất mỗi tháng có hạn), sau\nđó mua gói theo nhu cầu. Vẫn dùng được key Claude của riêng bạn. Giá ước của mỗi lượt hiện bằng tiền Việt trước khi gửi.\n👀 Trợ lý có \"Xem thử\": bản nháp chạy theo nhạc ngay trên Tool, đèn thật không nhận gì. Bản nháp chia theo đoạn nhạc, ưng\nđoạn nào bấm Giữ, chưa ưng thì Viết lại riêng đoạn đó.\n⏯ Tạm dừng khi đang phát bản đã ghi rồi Tiếp tục: mạch chạy tiếp đúng bản đó, kể cả khi timeline đang mở một show khác.\n🛡 Hỏi lại trước khi gộp hai đoạn LED làm mất clip, và trước khi xoá trên mạch đang phát show.\n🛠 Sửa lỗi chia đoạn LED và đổi số LED mỗi cổng có thể làm sai cấu hình cổng trên mạch.\n🛠 Sửa lỗi gõ dấu cách trong ô chat của trợ lý làm timeline bấm Phát.",
+    "version": "5.3.1",
+    "version_label": "v5.3.1 - December 2026",
+    "release_date": "2026-12-31",
+    "release_notes": "📡 Dùng nhiều mạch cùng lúc (30 - 40 mạch): Quét mạng tìm đủ hơn nhiều, không còn mỗi lần quét ra một nhóm mạch khác. Mạch\nbật muộn thì Tool tự tìm thêm trong khoảng 2 phút rưỡi sau khi quét.\n⚠ Từ 10 mạch trở lên, hãy cập nhật cả firmware 2612300 cho mạch để nhẹ sóng WiFi, mạch đỡ rớt mạng.\n🟢 Bấm Quét mạng không làm mất mạch đang có trong danh sách. Mạch trả lời chậm hiện \"Yếu sóng\", không báo offline vội.\n🔎 Danh sách mạch lọc được Tất cả / Online / Offline, xếp theo tên A→Z hoặc Z→A (Tab Thiết bị ARGB và Tab Cấu hình phần\ncứng).\n🧹 Nút \"Dọn\" ở Tab Thiết bị ARGB: bỏ các mạch offline khỏi danh sách, hoặc xoá hết rồi quét lại. Clip trong dự án vẫn còn.\n☑ Tab Timecode: \"Chọn hết\" (hoặc Ctrl + A) chọn mọi mạch, thả hiệu ứng một lần là các mạch đang chọn cùng nhận. Bấm mạch\nđầu, giữ Shift bấm mạch cuối để chọn một đoạn.\n⇅ Tab Timecode: tự xếp các hàng theo tên mạch A→Z hoặc Z→A, vẫn xếp tay được như trước.\n⚡ Thả hiệu ứng xuống nhiều mạch cùng lúc nhanh hơn hẳn.",
     "min_supported_version": "5.3.0",
-    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_Setup_5.3.0.exe",
-    "size": 209838819,
-    "sha256": "b760d84c0ade0231944b6404dccf1877aab2b9eeda747693d811649d67b3cda6"
+    "url": "https://github.com/happysmartlight/happysmartlight.github.io/releases/download/App_ARGB_HSL/ToolARGB_HSL_Setup_5.3.1.exe",
+    "size": 209933391,
+    "sha256": "724b7bd776a55c39145b8509fab7620e3f156c6ec5d62fce82e73e989c3d820b"
   }
 }

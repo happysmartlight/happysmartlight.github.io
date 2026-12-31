@@ -120,8 +120,8 @@
       },
       {
         "version": "3.0.0",
-        "notes": "Build 2612020 cho ARGB HSL Controller Lucky (ESP32-S3 N16R8): Lucky v1.2.4 - Mach nap moi qua USB (Tool ARGB HSL, che do Admin) tu vao WiFi SpectrumSetup-D9, khong can cai WiFi bang tay. - Mach cap nhat qua WiFi van giu WiFi dang dung.",
-        "vid": 2612020,
+        "notes": "Build 2612150 cho ARGB HSL Controller Lucky (ESP32-S3 N16R8): Lucky v1.3.0 - Cho ngoi: khach bam nut A tren qua cau de tham gia, nut B de huy. Vong quay van chay qua tat ca qua cau, nhung dung o cho trong thi khong trung. - Hu cong don (tien ao): moi luot quay gop vao hu, khi hu du muc thi co the no hu, sau do hu ve lai muc khoi dau. - Truoc moi luot quay nguoi quan ly chot danh sach roi duyet va quay (bam Quay 2 lan). Sau 2 phut khong duyet thi tu huy. - Trang TV: mo http://<IP cua remote>/tv tren TV de hien vong quay, hu va ket qua. - Ma QR cho khach: khach quet ma de nhan cho bang dien thoai. - Remote cam tay cung tao duoc link quay tu xa. Co the cho bot qua cau nghi (chon so qua cau dung).",
+        "vid": 2612150,
         "target": [
           "esp32s3",
           "esp32-s3",
@@ -134,8 +134,8 @@
         "hw_version": "v1.0.0",
         "repo": "any",
         "url": "https://raw.githubusercontent.com/happysmartlight/happysmartlight.github.io/refs/heads/master/documents/firmware/firmware-lucky-esp32s3.bin",
-        "size": 1343984,
-        "sha256": "8d8bd8d948a635b86a3e0cce76a60784c574b28092a5ea2a98eb6aacd314b944"
+        "size": 1389312,
+        "sha256": "d61ae4a3258705900fa79e064cb167a183ddc0b5355938aaadedc450a2eadbac"
       }
     ]
   }

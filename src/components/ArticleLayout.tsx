@@ -1,8 +1,55 @@
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { motion } from "motion/react";
 import { ArrowLeft, Phone, Mail, MessageCircle } from "lucide-react";
+import { Head } from "vite-react-ssg";
 import Seo from "./Seo";
 import ShareButton from "./ShareButton";
+import { COLLECTIONS, COLLECTION_META, type CollectionKey } from "../content/collections";
+
+const SITE = "https://happysmartlight.com";
+const ORG = {
+  "@type": "Organization",
+  name: "Happy Smart Light",
+  url: `${SITE}/`,
+  logo: { "@type": "ImageObject", url: `${SITE}/android-chrome-512x512.png` },
+};
+
+/**
+ * Dữ liệu có cấu trúc cho bài viết / trang đối tác: Article + BreadcrumbList.
+ * Ngày đăng lấy từ `date` của bài trong `content/collections.ts` (bài không có ngày thì bỏ trống).
+ */
+function articleJsonLd(path: string, title: string, description: string, bannerImg?: string) {
+  const key = path.split("/")[1] as CollectionKey;
+  const meta = COLLECTION_META[key];
+  const item = COLLECTIONS[key]?.find((i) => i.url === path);
+  const url = `${SITE}${path}`;
+  const image = bannerImg ? (bannerImg.startsWith("http") ? bannerImg : `${SITE}${bannerImg}`) : undefined;
+  const article = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: title,
+    description,
+    url,
+    mainEntityOfPage: url,
+    inLanguage: "vi",
+    ...(image ? { image } : {}),
+    ...(item?.date ? { datePublished: item.date } : {}),
+    author: ORG,
+    publisher: ORG,
+  };
+  const breadcrumb = meta
+    ? {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Trang chủ", item: `${SITE}/` },
+          { "@type": "ListItem", position: 2, name: meta.heading, item: `${SITE}${meta.path}/` },
+          { "@type": "ListItem", position: 3, name: title, item: url },
+        ],
+      }
+    : undefined;
+  return { article, breadcrumb };
+}
 
 type AccentColor = "pink" | "blue" | "emerald" | "purple";
 
@@ -76,6 +123,7 @@ export default function ArticleLayout({
   const navigate = useNavigate();
   const location = useLocation();
   const a = ACCENT[accent];
+  const ld = articleJsonLd(path, title, description, bannerImg);
 
   const handleBack = () => {
     if (location.key !== "default") navigate(-1);
@@ -90,6 +138,10 @@ export default function ArticleLayout({
       transition={{ duration: 0.35, ease: "easeOut" }}
     >
       <Seo title={metaTitle || title} description={description} path={path} image={bannerImg} />
+      <Head>
+        <script type="application/ld+json">{JSON.stringify(ld.article)}</script>
+        {ld.breadcrumb && <script type="application/ld+json">{JSON.stringify(ld.breadcrumb)}</script>}
+      </Head>
 
       <div className="relative min-h-screen bg-[#020204] text-[#f8fafc] pt-24 pb-16 font-sans">
         {/* Decorative Glow Orbs */}

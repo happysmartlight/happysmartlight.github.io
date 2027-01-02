@@ -136,7 +136,7 @@ export default function ArticleTabVeSoDoTuDo() {
       title="Tab Vẽ Sơ Đồ Tự Do Trong Tool ARGB HSL: Vẽ LED Theo Hình Bất Kỳ, Gửi Thẳng Lên Mạch Hoặc Xuất Cho xLights"
       metaTitle="Tab Vẽ Sơ Đồ Tự Do Tool ARGB HSL | Vẽ Sơ Đồ LED Theo Hình Bất Kỳ"
       eyebrow="HAPPY SMART LIGHT — HƯỚNG DẪN SỬ DỤNG"
-      description="Hướng dẫn dùng tab Vẽ sơ đồ tự do (tên cũ xLights Model) của Tool ARGB HSL v4.0.0: vẽ LED theo hình robot, chữ, logo, đạo cụ, mỗi hình thành một đoạn dây liền; chia cổng, nhóm, vẽ đối xứng, dò theo ảnh nền, nhập file OneLED, gửi sơ đồ thẳng lên mạch có lớp chặn an toàn, chạy thử thứ tự dây, soi từng bóng và xuất cho xLights."
+      description="Tab Vẽ sơ đồ tự do Tool ARGB HSL: vẽ LED theo hình robot, chữ, logo, đạo cụ; chia cổng, vẽ đối xứng, dò theo ảnh nền, gửi thẳng lên mạch hoặc xuất cho xLights."
       bannerImg={`${IMG}/banner.webp`}
       accent={ACCENT}
       path="/post-news/tab-ve-so-do-tu-do-tool-argb-hsl/"

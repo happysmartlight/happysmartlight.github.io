@@ -14,7 +14,7 @@ const IMG = "/img/post-news/hsl2x-pro-1s";
 const BANNER = `${IMG}/banner.webp`;
 const TITLE = "HSL 2X Pro 1S Sắp Ra Mắt Quý 1/2027: Mạch Điều Khiển LED Chạy Pin Li-ion 1S, Sạc Type-C, Ăng-ten Liền Mạch";
 const DESCRIPTION =
-  "HSL 2X Pro 1S ra mắt quý 1/2027: hàn một cell pin Li-ion 1S vào là dùng, sạc qua cổng Type-C, ăng-ten liền mạch, nút nguồn tắt hẳn mạch và LED, bảo vệ pin nhiều lớp, báo phần trăm pin. Giá dự kiến 1.800.000 VND đã gồm VAT. Có bảng so sánh ưu nhược điểm với 2X Pro và mô hình 3D xoay được ngay trên trang.";
+  "HSL 2X Pro 1S ra mắt quý 1/2027: mạch LED chạy một cell pin Li-ion 1S, sạc Type-C, báo phần trăm pin, bảo vệ pin nhiều lớp. Giá dự kiến 1.800.000 VND gồm VAT.";
 const PRICE = "1.800.000 VND";
 
 const VIEWER_CHIP = "bg-emerald-500/20 text-emerald-300 border border-emerald-400/40";
@@ -260,7 +260,7 @@ export default function ArticleHsl2xPro1s() {
   return (
     <ArticleLayout
       title={TITLE}
-      metaTitle="HSL 2X Pro 1S: Mạch Điều Khiển LED Chạy Pin 1S, Sạc Type-C | Happy Smart Light"
+      metaTitle="HSL 2X Pro 1S: Mạch Điều Khiển LED Chạy Pin 1S, Sạc Type-C | HSL"
       description={DESCRIPTION}
       eyebrow="HAPPY SMART LIGHT — SẮP RA MẮT QUÝ 1/2027"
       bannerImg={BANNER}

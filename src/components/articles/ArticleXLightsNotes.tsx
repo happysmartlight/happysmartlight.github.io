@@ -80,7 +80,7 @@ export default function ArticleXLightsNotes() {
     <ArticleLayout
       title="Lưu Ý Khi Sử Dụng xLights Với ARGB HSL — Điều Kiện Để Nhận Tín Hiệu Điều Khiển"
       metaTitle="Lưu Ý Khi Dùng xLights Với ARGB HSL | Happy Smart Light"
-      description="Năm điều kiện bắt buộc để ARGB HSL nhận tín hiệu từ xLights: tắt Mode 2D và 2D Mapping, thiết bị cùng lớp mạng, Port Mapping 1024/1200 pixel mỗi port, Discover đúng thứ tự (sóng lên trước khi cấp nguồn), và chọn đúng Controller — ESPixelStick-4X (DDP) cho 4.096 LED hoặc Falcon F16V2X (ArtNet) cho 16.000 LED."
+      description="5 điều kiện để ARGB HSL nhận tín hiệu xLights: tắt Mode 2D, cùng lớp mạng, Port Mapping đúng số pixel, Discover đúng thứ tự, chọn đúng Controller DDP/ArtNet."
       eyebrow="HAPPY SMART LIGHT — LƯU Ý KỸ THUẬT xLIGHTS"
       bannerImg="/img/partner/partner-xlights-banner.jpg"
       accent="blue"

@@ -141,7 +141,7 @@ export default function ArticleTabTimecode() {
       title="Tab Timecode Trong Tool ARGB HSL: Lập Trình Và Chạy Show Ánh Sáng Theo Nhạc Cho Nhiều Mạch"
       metaTitle="Tab Timecode Tool ARGB HSL | Lập Trình Và Chạy Show Ánh Sáng Theo Nhạc"
       eyebrow="HAPPY SMART LIGHT — HƯỚNG DẪN SỬ DỤNG"
-      description="Hướng dẫn tab Timecode của Tool ARGB HSL v4.0.0: dựng show theo nhạc, chia phân đoạn, chế độ Chạy show có Live view và Camera, Tổng quan cho buổi diễn nhiều mạch, đồng hồ show giữ các mạch lệch nhau khoảng 1 ms, lưu tới 7 show trong một mạch, quản lý mạch trong dự án."
+      description="Tab Timecode Tool ARGB HSL: dựng show ánh sáng theo nhạc, chia phân đoạn, Chạy show có Live view, các mạch lệch nhau khoảng 1 ms, lưu tới 7 show mỗi mạch."
       bannerImg={`${IMG}/banner.webp`}
       accent={ACCENT}
       path="/post-news/tab-timecode-tool-argb-hsl/"

@@ -16,7 +16,7 @@ export default function AppDetailsRoute() {
       transition={{ duration: 0.35, ease: "easeOut" }}
     >
       <Seo
-        title="Ứng Dụng Di Động ARGB HSL — Điều Khiển LED Từ Điện Thoại | Happy Smart Light"
+        title="Ứng Dụng Di Động ARGB HSL — Điều Khiển LED Từ Điện Thoại | HSL"
         description="ARGB HSL — ứng dụng Android điều khiển dải LED ARGB: 300+ hiệu ứng, đồng bộ âm thanh, kết nối WiFi tức thì, bảo mật offline-first. Tải trên Google Play (ứng dụng trả phí)."
         path="/argb-hsl-tool-mobile/"
       />

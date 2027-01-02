@@ -145,7 +145,7 @@ export default function ArticleGiaoDienSuperNova() {
       title="Giao Diện SuperNova Mới Của Mạch ARGB HSL: Làm Quen Từng Vùng Màn Hình"
       metaTitle="Giao Diện SuperNova Mạch ARGB HSL | Hướng Dẫn Sử Dụng"
       eyebrow="HAPPY SMART LIGHT — HƯỚNG DẪN SỬ DỤNG"
-      description="Làm quen giao diện SuperNova trên trang điều khiển của mạch ARGB HSL: thanh trên cùng, dải LED xem trước, nút nguồn và độ sáng, các tab Màu sắc, Hiệu ứng, Phân đoạn, Presets, bảng Thông tin, Cổng LED và các trang cài đặt Đèn LED, Giao diện, WiFi, Ma trận 2D, Usermod, Bảo mật, trên cả điện thoại lẫn máy tính."
+      description="Làm quen giao diện SuperNova mạch ARGB HSL: thanh trên cùng, dải LED xem trước, tab Màu sắc, Hiệu ứng, Phân đoạn, Presets, trang cài đặt WiFi, Ma trận 2D."
       bannerImg={`${IMG}/banner.webp`}
       accent={ACCENT}
       path="/post-news/giao-dien-supernova-argb-hsl/"

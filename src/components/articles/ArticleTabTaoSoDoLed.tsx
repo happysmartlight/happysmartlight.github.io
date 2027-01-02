@@ -132,7 +132,7 @@ export default function ArticleTabTaoSoDoLed() {
       title="Tab Tạo Sơ Đồ LED Trong Tool ARGB HSL: Vẽ Sơ Đồ Ma Trận, Gửi Lên Mạch An Toàn"
       metaTitle="Tab Tạo Sơ Đồ LED Tool ARGB HSL | Sơ Đồ Ma Trận ledmap.json"
       eyebrow="HAPPY SMART LIGHT — HƯỚNG DẪN SỬ DỤNG"
-      description="Hướng dẫn dùng tab Tạo sơ đồ LED của Tool ARGB HSL v4.0.0: nhập kích thước, chọn cách đi dây bằng hình, đọc chiều tín hiệu ngay trên sơ đồ, ghép nhiều tấm, gửi sơ đồ lên nhiều mạch, chạy thử vạch quét, và vì sao Tool chặn sơ đồ quá lớn để mạch không lỗi khi khởi động."
+      description="Tab Tạo sơ đồ LED của Tool ARGB HSL: nhập kích thước ma trận, chọn cách đi dây bằng hình, ghép nhiều tấm, gửi sơ đồ lên nhiều mạch, chạy thử vạch quét."
       bannerImg={`${IMG}/banner.webp`}
       accent={ACCENT}
       path="/post-news/tab-tao-so-do-led-tool-argb-hsl/"
